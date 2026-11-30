@@ -83,7 +83,16 @@
 
 .sv-rail nav a:hover {
   color: #fff;
-  border-left-color: #ff4d1c;
+  border-left-color: var(--accent-orange);
+}
+
+.sv-rail nav a.is-active {
+  color: var(--accent-orange);
+  border-left-color: var(--accent-orange);
+}
+
+.sv-rail nav a.is-active span {
+  color: var(--accent-orange);
 }
 
 .sv-rail-cta {
@@ -150,7 +159,15 @@
 }
 
 .sv-item h2 a:hover {
-  color: #ff4d1c;
+  color: var(--accent-orange);
+}
+
+.sv-item.is-active .sv-code {
+  color: var(--accent-orange);
+}
+
+.sv-item.is-active h2 a {
+  color: var(--accent-orange);
 }
 
 .sv-item p {

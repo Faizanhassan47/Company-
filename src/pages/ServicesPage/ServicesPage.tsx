@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { buildServicesItemListSchema } from '../../data/aiSeo';
@@ -87,7 +87,49 @@ const SPECIALIST_SLUGS = new Set([
 ]);
 const SPECIALIST_SERVICES = SERVICES_DATA.filter(service => SPECIALIST_SLUGS.has(service.slug));
 
+function useActiveService(slugs: readonly string[]) {
+  const [active, setActive] = useState(slugs[0] ?? '');
+
+  useEffect(() => {
+    const nodes = slugs
+      .map(slug => document.getElementById(slug))
+      .filter((node): node is HTMLElement => Boolean(node));
+
+    if (!nodes.length) return;
+
+    const ratios = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        let best = slugs[0];
+        let bestRatio = -1;
+        slugs.forEach(slug => {
+          const ratio = ratios.get(slug) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            best = slug;
+          }
+        });
+        if (bestRatio > 0) setActive(best);
+      },
+      { threshold: [0.15, 0.35, 0.55, 0.75], rootMargin: '-18% 0px -42% 0px' }
+    );
+
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, [slugs]);
+
+  return active;
+}
+
 export const ServicesPage: React.FC = () => {
+  const serviceSlugs = useMemo(() => SHOWCASE.map(item => item.slug), []);
+  const activeSlug = useActiveService(serviceSlugs);
+
   return (
     <main className="services-page" id="main-content">
       <SEOHead
@@ -103,7 +145,12 @@ export const ServicesPage: React.FC = () => {
             <p className="sv-rail-label">/services</p>
             <nav>
               {SHOWCASE.map(item => (
-                <a key={item.slug} href={`#${item.slug}`}>
+                <a
+                  key={item.slug}
+                  href={`#${item.slug}`}
+                  className={activeSlug === item.slug ? 'is-active' : undefined}
+                  aria-current={activeSlug === item.slug ? 'location' : undefined}
+                >
                   <span>{item.code}</span>
                   {item.title}
                 </a>
@@ -128,7 +175,11 @@ export const ServicesPage: React.FC = () => {
 
             <div className="sv-list">
               {SHOWCASE.map(item => (
-                <article className="sv-item" key={item.slug} id={item.slug}>
+                <article
+                  className={`sv-item${activeSlug === item.slug ? ' is-active' : ''}`}
+                  key={item.slug}
+                  id={item.slug}
+                >
                   <div className="sv-item-top">
                     <span className="sv-code">{item.code}</span>
                     <span className="sv-stack">{item.examples}</span>

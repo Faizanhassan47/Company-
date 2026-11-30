@@ -24,10 +24,10 @@ const STAGE_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS = [
-  { id: '10k-25k', label: '$10,000 – $25,000' },
-  { id: '25k-50k', label: '$25,000 – $50,000' },
-  { id: '50k-100k', label: '$50,000 – $100,000' },
-  { id: '100k+', label: '$100,000+' }
+  { id: '500-1k', label: '$5000 – $1000' },
+  { id: '2k-3k', label: '$2,000 – $3,000' },
+  { id: '4k-5k', label: '$4,000 – $5,000' },
+  { id: '5k+', label: '$5000+' }
 ];
 
 export const ProjectInquirySection: React.FC = () => {

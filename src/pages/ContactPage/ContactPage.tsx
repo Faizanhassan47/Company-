@@ -24,10 +24,10 @@ const STAGES = [
 
 const BUDGETS = [
   'Not sure yet',
-  'Under $15,000',
-  '$15,000 — $35,000',
-  '$35,000 — $75,000',
-  '$75,000+'
+  'Under $500',
+  '$1,000 — $2,000',
+  '$2,000 — $4,000',
+  '$5,000+'
 ];
 
 export const ContactPage: React.FC = () => {
@@ -78,8 +78,20 @@ export const ContactPage: React.FC = () => {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       });
+
+      let apiError = '';
+      try {
+        const body = await response.json() as { error?: string; success?: boolean };
+        if (!response.ok) apiError = body.error || '';
+      } catch {
+        // Non-JSON error body — fall through to generic message
+      }
+
       if (!response.ok) {
-        setErrorMessage('The contact service is temporarily unavailable. Please email info@tekmorasolution.com.');
+        setErrorMessage(
+          apiError ||
+            'The contact service is temporarily unavailable. Please email info@tekmorasolution.com.'
+        );
         return;
       }
 

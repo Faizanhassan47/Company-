@@ -90,13 +90,27 @@ test('fails safely when production rate-limit configuration is missing', async (
   assert.equal(sent.length, 0);
 });
 
-test('fails safely when SMTP configuration is missing', async () => {
+test('fails safely when SMTP and Formspree are both missing', async () => {
   delete process.env.SMTP_USER;
   delete process.env.SMTP_PASS;
   delete process.env.MAIL_FROM_EMAIL;
+  delete process.env.FORMSPREE_ENDPOINT_ID;
+  delete process.env.VITE_FORMSPREE_ENDPOINT_ID;
   const result = await invoke();
   assert.equal(result.status, 503);
-  assert.deepEqual(result.body, { error: 'Email service is not configured.' });
+  assert.deepEqual(result.body, { error: 'Contact service is temporarily unavailable.' });
+  assert.equal(sent.length, 0);
+});
+
+test('falls back to Formspree when SMTP is not configured', async () => {
+  delete process.env.SMTP_USER;
+  delete process.env.SMTP_PASS;
+  delete process.env.MAIL_FROM_EMAIL;
+  process.env.VITE_FORMSPREE_ENDPOINT_ID = 'testform';
+  globalThis.fetch = (async () => new Response(JSON.stringify({ ok: true }), { status: 200 })) as typeof fetch;
+  const result = await invoke();
+  assert.equal(result.status, 200);
+  assert.equal(result.body.success, true);
   assert.equal(sent.length, 0);
 });
 
@@ -143,13 +157,27 @@ test('escapes HTML injection in every generated message', async () => {
   assert.match(String(sent[0].html), /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
 });
 
-test('returns a safe error when SMTP delivery fails', async () => {
+test('falls back to Formspree when SMTP delivery fails', async () => {
+  process.env.VITE_FORMSPREE_ENDPOINT_ID = 'testform';
   setTransportFactoryForTests((() => ({
     sendMail: async () => { throw new Error('SMTP credentials rejected: secret detail'); }
   })) as never);
+  globalThis.fetch = (async () => new Response(JSON.stringify({ ok: true }), { status: 200 })) as typeof fetch;
   const result = await invoke();
-  assert.equal(result.status, 500);
-  assert.deepEqual(result.body, { error: 'Failed to process inquiry.' });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.success, true);
+  assert.equal(sent.length, 0);
+});
+
+test('returns a safe error when SMTP and Formspree both fail', async () => {
+  process.env.VITE_FORMSPREE_ENDPOINT_ID = 'testform';
+  setTransportFactoryForTests((() => ({
+    sendMail: async () => { throw new Error('SMTP credentials rejected: secret detail'); }
+  })) as never);
+  globalThis.fetch = (async () => new Response('fail', { status: 500 })) as typeof fetch;
+  const result = await invoke();
+  assert.equal(result.status, 503);
+  assert.deepEqual(result.body, { error: 'Contact service is temporarily unavailable.' });
 });
 
 test('accepts a valid mocked submission and sends both messages', async () => {

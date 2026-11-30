@@ -60,11 +60,17 @@ section,
   min-width: 0;
 }
 
+@media (max-width: 959px) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
 @media (max-width: 600px) {
   :root {
     --page-edge: 16px;
     --container-padding: var(--page-edge);
-    --header-height: 68px;
+    --header-height: 56px;
   }
 
   .section {

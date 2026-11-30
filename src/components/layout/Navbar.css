@@ -113,11 +113,12 @@
 
 .nav-dropdown-panel {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(6px);
   min-width: 240px;
   padding: 8px;
+  margin-top: 8px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: #121214;
@@ -127,6 +128,16 @@
   pointer-events: none;
   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
   z-index: 40;
+}
+
+/* Invisible hover bridge so the menu stays open across the gap */
+.nav-dropdown-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
 }
 
 .nav-dropdown.is-open .nav-dropdown-panel {
@@ -165,8 +176,8 @@
   left: 0;
   transform: translateX(0) translateY(6px);
   min-width: 300px;
-  max-height: min(70vh, 520px);
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .nav-dropdown.is-open .nav-dropdown-panel--services {
@@ -495,28 +506,65 @@
   width: 100%;
 }
 
-@media (max-width: 600px) {
+/* Mobile: logo + menu only — CTA lives in the drawer */
+@media (max-width: 959px) {
   .site-header {
-    height: 68px;
+    height: 60px;
   }
 
   .header-container {
     gap: 12px;
   }
 
-  .brand-lockup {
-    min-width: 0;
+  .header-actions .magnetic-wrap {
+    display: none;
   }
 
-  .brand-lockup svg {
-    width: min(128px, 36vw);
-    height: auto;
+  .header-actions {
+    gap: 0;
+    flex: 0 0 auto;
+  }
+
+  .brand-lockup {
+    min-width: 0;
+    max-width: calc(100% - 52px);
+    overflow: hidden;
+  }
+
+  .brand-lockup .tekmora-brand-lockup {
+    gap: 8px !important;
+  }
+
+  /* Icon only — never stretch the mark like a wide wordmark SVG */
+  .brand-lockup .tekmora-icon {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px;
+  }
+
+  .brand-lockup .tekmora-brand-text {
+    font-size: 17px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-menu-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    height: 56px;
   }
 
   .header-search-btn {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
     justify-content: center;
     padding: 0;
   }
@@ -526,19 +574,6 @@
     display: none;
   }
 
-  .header-primary-cta {
-    min-height: 42px;
-    padding: 8px 13px;
-    font-size: 11px;
-    line-height: 1.15;
-  }
-
-  .mobile-menu-toggle {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
-  }
-
   .theme-toggle-label {
     display: none;
   }
@@ -546,26 +581,17 @@
   .theme-toggle {
     padding: 8px;
   }
-
-  .header-actions {
-    gap: 6px;
-    flex: 0 0 auto;
-  }
 }
 
 @media (max-width: 360px) {
-  .brand-lockup svg {
-    width: 112px;
+  .brand-lockup .tekmora-icon {
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px;
   }
 
-  .header-primary-cta span {
-    display: none;
-  }
-
-  .header-primary-cta {
-    width: 42px;
-    padding: 0;
-    justify-content: center;
+  .brand-lockup .tekmora-brand-text {
+    font-size: 15px !important;
   }
 }
 

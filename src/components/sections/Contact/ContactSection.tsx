@@ -25,7 +25,7 @@ export const ContactSection: React.FC = () => {
     email: '',
     projectType: urlType || (urlTier ? `${urlTier} Architecture` : 'Web Platform'),
     timeline: urlTimeline || '1-3 Months',
-    budget: urlScope || '$15k — $35k',
+    budget: urlScope || '$1k — $15k',
     requestNDA: true,
     details: urlTier ? `Pre-configured from Scope Calculator:\n• Complexity: ${urlTier}\n• Delivery Window: ${urlTimeline}\n• Target Bracket: ${urlScope}` : '',
     projectStage: urlTier ? 'Architecture & SOW' : 'Idea'
@@ -394,10 +394,10 @@ export const ContactSection: React.FC = () => {
                             value={formData.budget}
                             onChange={e => setFormData({ ...formData, budget: e.target.value })}
                           >
-                            <option>Under $5,000</option>
-                            <option>$5k - $15k</option>
-                            <option>$15k — $35k</option>
-                            <option>$35k — $75k+</option>
+                            <option>Under $500</option>
+                            <option>$500 - $1k</option>
+                            <option>$1k — $1.5k</option>
+                            <option>$2k — $2.5k+</option>
                             <option>Dedicated Monthly Engineering Squad</option>
                             <option>Not determined yet</option>
                           </select>

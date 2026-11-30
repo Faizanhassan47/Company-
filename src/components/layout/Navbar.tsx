@@ -71,15 +71,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   useEffect(() => {
     if (!servicesOpen && !workOpen) return;
 
-    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      const target = event.target as Node;
-      const insideServices = servicesDropdownRef.current?.contains(target);
-      const insideWork = workDropdownRef.current?.contains(target);
-
-      if (!insideServices) setServicesOpen(false);
-      if (!insideWork) setWorkOpen(false);
-    };
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setServicesOpen(false);
@@ -87,16 +78,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       }
     };
 
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('touchstart', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('touchstart', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [servicesOpen, workOpen]);
+
+  const openServicesMenu = () => {
+    setServicesOpen(true);
+    setWorkOpen(false);
+  };
+
+  const openWorkMenu = () => {
+    setWorkOpen(true);
+    setServicesOpen(false);
+  };
 
   const navLabels: Record<string, string> = {
     home: t('nav.home', 'Home'),
@@ -142,16 +136,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                     key={link.id}
                     ref={servicesDropdownRef}
                     className={`nav-dropdown ${servicesOpen ? 'is-open' : ''} ${servicesActive ? 'nav-pill--active' : ''}`}
+                    onMouseEnter={openServicesMenu}
+                    onMouseLeave={() => setServicesOpen(false)}
                   >
                     <button
                       type="button"
                       className={`nav-pill-item nav-dropdown-trigger ${servicesActive ? 'nav-pill--active' : ''}`}
                       aria-expanded={servicesOpen}
                       aria-haspopup="true"
-                      onClick={() => {
-                        setServicesOpen(open => !open);
-                        setWorkOpen(false);
-                      }}
+                      onFocus={openServicesMenu}
                     >
                       <span className="nav-pill-text">{link.label}</span>
                       <ChevronDown size={14} className="nav-dropdown-caret" aria-hidden="true" />
@@ -187,16 +180,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                     key={link.id}
                     ref={workDropdownRef}
                     className={`nav-dropdown ${workOpen ? 'is-open' : ''} ${workActive ? 'nav-pill--active' : ''}`}
+                    onMouseEnter={openWorkMenu}
+                    onMouseLeave={() => setWorkOpen(false)}
                   >
                     <button
                       type="button"
                       className={`nav-pill-item nav-dropdown-trigger ${workActive ? 'nav-pill--active' : ''}`}
                       aria-expanded={workOpen}
                       aria-haspopup="true"
-                      onClick={() => {
-                        setWorkOpen(open => !open);
-                        setServicesOpen(false);
-                      }}
+                      onFocus={openWorkMenu}
                     >
                       <span className="nav-pill-text">{link.label}</span>
                       <ChevronDown size={14} className="nav-dropdown-caret" aria-hidden="true" />
