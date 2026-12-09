@@ -9,6 +9,7 @@ import {
 import { SEOHead } from '../../components/seo/SEOHead';
 import { buildServiceSchema } from '../../data/aiSeo';
 import { trackEvent } from '../../utils/analytics';
+import { toDisplayHeadline } from '../../utils/copyFormat';
 import './ServiceDetailPage.css';
 
 const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
@@ -160,8 +161,8 @@ export const ServiceDetailPage: React.FC = () => {
           </div>
 
           <div className="sd-header-content">
-            <span className="sd-kicker">DISCIPLINE {service.number}</span>
-            <h1 className="sd-title">{service.heroHeadline}</h1>
+            <span className="sd-kicker">Service {service.number}</span>
+            <h1 className="sd-title">{toDisplayHeadline(service.heroHeadline)}</h1>
             <p className="sd-tagline">{service.tagline}</p>
             <p className="sd-overview">{service.overview}</p>
 

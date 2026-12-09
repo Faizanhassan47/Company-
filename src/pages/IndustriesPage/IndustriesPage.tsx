@@ -90,7 +90,7 @@ export const IndustriesPage: React.FC = () => {
 
                     <div className="ind-action font-mono">
                       <Link to={`/industries/${industry.slug}`} className="btn btn-sm btn-orange">
-                        <span>EXPLORE {industry.title.toUpperCase()} SOLUTIONS</span>
+                        <span>Explore {industry.title} solutions</span>
                         <ArrowUpRight size={14} />
                       </Link>
                     </div>

@@ -12,10 +12,7 @@ export const CookieBanner: React.FC = () => {
   useEffect(() => {
     const consent = localStorage.getItem('tekmora_cookie_consent');
     if (!consent) {
-      // Delay showing banner slightly so it doesn't interrupt initial page load animations
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 2000);
+      const timer = setTimeout(() => setIsVisible(true), 600);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -45,20 +42,20 @@ export const CookieBanner: React.FC = () => {
           <FocusTrap>
             <div className="cookie-banner-content" role="dialog" aria-modal="true" aria-labelledby="cookie-banner-title">
               <div className="cookie-banner-info">
-                <div className="cookie-banner-title font-mono" id="cookie-banner-title">
-                  <ShieldCheck size={16} className="text-orange" />
-                  <span>DATA PRIVACY & ANALYTICS</span>
+                <div className="cookie-banner-title" id="cookie-banner-title">
+                  <ShieldCheck size={14} className="text-orange" />
+                  <span>Cookies & analytics</span>
                 </div>
                 <p className="cookie-banner-text">
-                  Tekmora uses minimal tracking cookies to measure site performance and understand technical engagement. We prioritize your privacy and do not sell data.
+                  We use minimal analytics cookies to understand site performance. We do not sell your data.
                 </p>
               </div>
-              <div className="cookie-banner-actions font-mono">
+              <div className="cookie-banner-actions">
                 <button className="btn btn-secondary btn-sm" onClick={handleDecline}>
-                  DECLINE
+                  Decline
                 </button>
                 <button className="btn btn-orange btn-sm" onClick={handleAccept}>
-                  ACCEPT & CONTINUE
+                  Accept
                 </button>
                 <button
                   className="cookie-close-btn"
