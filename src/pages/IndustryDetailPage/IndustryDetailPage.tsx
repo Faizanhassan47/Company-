@@ -5,6 +5,7 @@ import { PROJECTS } from '../../data/projects';
 import { SERVICES_DATA } from '../../data/services';
 import { ArrowLeft, ArrowUpRight, AlertCircle, CheckCircle2, HelpCircle } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
+import { toDisplayHeadline } from '../../utils/copyFormat';
 import './IndustryDetailPage.css';
 
 export const IndustryDetailPage: React.FC = () => {
@@ -75,8 +76,8 @@ export const IndustryDetailPage: React.FC = () => {
           </div>
 
           <div className="industry-header-content">
-            <div className="ind-kicker font-mono">OPERATIONAL VERTICAL // {industry.number}</div>
-            <h1 className="ind-headline font-display">{industry.heroHeadline}</h1>
+            <div className="ind-kicker">Industry {industry.number}</div>
+            <h1 className="ind-headline font-display">{toDisplayHeadline(industry.heroHeadline)}</h1>
             <p className="ind-lead-tagline">{industry.overview}</p>
 
             {/* Metrics Chips */}
@@ -149,7 +150,7 @@ export const IndustryDetailPage: React.FC = () => {
             <span>// APPLICABLE DISCIPLINES</span>
           </div>
 
-          <h2 className="ind-subhead font-display">CORE SERVICES FOR {industry.title.toUpperCase()}</h2>
+          <h2 className="ind-subhead font-display">Core services for {industry.title}</h2>
 
           <div className="related-services-grid">
             {relatedServices.map(srv => (
@@ -177,7 +178,7 @@ export const IndustryDetailPage: React.FC = () => {
               <span className="meta-sep font-mono">PROVEN IN PRODUCTION</span>
             </div>
 
-            <h2 className="ind-subhead font-display">VERIFIED CASE STUDIES IN THIS VERTICAL</h2>
+            <h2 className="ind-subhead font-display">Related case studies</h2>
 
             <div className="ind-projects-grid">
               {relevantProjects.map(p => (
@@ -210,7 +211,7 @@ export const IndustryDetailPage: React.FC = () => {
             <span>// INDUSTRY FAQS</span>
           </div>
 
-          <h2 className="ind-subhead font-display">TECHNICAL & DEPLOYMENT QUESTIONS</h2>
+          <h2 className="ind-subhead font-display">Technical and deployment questions</h2>
 
           <div className="ind-faq-list">
             {industry.faqs.map((faq, idx) => (
@@ -231,14 +232,13 @@ export const IndustryDetailPage: React.FC = () => {
         <div className="container">
           <div className="ind-cta-box">
             <h2 className="cta-box-title font-display">
-              DISCUSS YOUR<br />
-              <span className="italic-accent">{industry.title.toUpperCase()} REQUIREMENTS.</span>
+              Discuss your {industry.title.toLowerCase()} requirements
             </h2>
             <p className="cta-box-desc">
-              We begin with understanding the physical workflow, system constraints, and operator realities.
+              We start by understanding the workflow, system constraints, and how operators actually work day to day.
             </p>
-            <Link to="/contact" className="btn btn-orange btn-lg font-mono">
-              <span>START A PROJECT INQUIRY ↗</span>
+            <Link to="/contact" className="btn btn-orange btn-lg">
+              <span>Start a project inquiry</span>
             </Link>
           </div>
         </div>

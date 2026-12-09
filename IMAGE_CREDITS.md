@@ -4,7 +4,9 @@
 
 | Local filename | Source URL | Photographer | Licence | Used on |
 |----------------|------------|--------------|---------|---------|
-| `public/images/marketing/hero/software-workspace-editorial.jpg` | https://unsplash.com/photos/CPs2X8JYmS8 (photo-1498050108023-c5249f4df085) | Tim van der Kuip | Unsplash License | Homepage hero / marketing |
+| `public/images/marketing/hero/software-workspace-editorial.jpg` | https://unsplash.com/photos/CPs2X8JYmS8 (photo-1498050108023-c5249f4df085) | Tim van der Kuip | Unsplash License | Services / marketing fallback |
+| `public/images/marketing/hero/team-workspace-natural-light.jpg` | https://unsplash.com/photos/photo-1556761175-b413da4baf72 | Unsplash contributor | Unsplash License | Homepage hero |
+| `public/images/marketing/hero/engineering-team-collaboration.jpg` | https://unsplash.com/photos/photo-1522071820081-009f0129c71c | Unsplash contributor | Unsplash License | Marketing / about-adjacent |
 | `public/images/marketing/services/analytics-workstation.jpg` | https://unsplash.com/photos/photo-1460925895917-afdab827c52f | Unsplash contributor | Unsplash License | Services overview |
 | `public/images/marketing/services/warehouse-operations.jpg` | https://unsplash.com/photos/photo-1586528116311-ad8dd3c8310d | Unsplash contributor | Unsplash License | Services / warehouse context |
 

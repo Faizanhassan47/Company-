@@ -30,7 +30,7 @@ export const InsightsPage: React.FC = () => {
         <div className="container ip-hero-layout">
           <div className="ip-hero-main">
             <p className="ip-kicker"><span /> Tekmora Field Notes</p>
-            <h1>Ideas built in<br /><em>production.</em></h1>
+            <h1>Ideas built in production.</h1>
             <p className="ip-hero-lead">Clear thinking on software architecture, product delivery, and the operational systems businesses depend on.</p>
           </div>
           <div className="ip-hero-aside">

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useLayoutEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { StaticRouter } from 'react-router';
 import { initAnalytics, trackPageView } from './utils/analytics';
@@ -6,7 +6,6 @@ import { AnimatePresence, MotionConfig } from 'motion/react';
 import { PageTransition } from './components/layout/PageTransition';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { Preloader } from './components/layout/Preloader';
 import { SmoothScroll } from './components/layout/SmoothScroll';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { CookieBanner } from './components/ui/CookieBanner';
@@ -17,8 +16,8 @@ import { NetworkStatus } from './components/ui/NetworkStatus';
 import { KeyboardShortcutsModal } from './components/ui/KeyboardShortcutsModal';
 import { useSecretCode } from './hooks/useSecretCode';
 import { useSpotlight } from './utils/useSpotlight';
-import { OpeningAnimation } from './components/opening';
 import { HomePage } from '@/pages/HomePage';
+
 const WorkPage = lazy(() => import('@/pages/WorkPage').then(module => ({ default: module.WorkPage })));
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage').then(module => ({ default: module.CaseStudyPage })));
 const ServicesPage = lazy(() => import('@/pages/ServicesPage').then(module => ({ default: module.ServicesPage })));
@@ -44,51 +43,34 @@ const AnimatedRoutes = () => {
   }, [location]);
 
   return (
-    <Suspense fallback={<div className="route-loading font-mono" role="status" aria-live="polite">Loading page…</div>}>
+    <Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Loading page…</div>}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
-        {/* Main Routes */}
-        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
-        <Route path="/work" element={<PageTransition><WorkPage /></PageTransition>} />
-        <Route path="/work/:slug" element={<PageTransition><CaseStudyPage /></PageTransition>} />
-        <Route path="/workflow" element={<PageTransition><WorkflowPage /></PageTransition>} />
-        <Route path="/services" element={<PageTransition><ServicesPage /></PageTransition>} />
-        <Route path="/services/:slug" element={<PageTransition><ServiceDetailPage /></PageTransition>} />
-        <Route path="/industries" element={<PageTransition><IndustriesPage /></PageTransition>} />
-        <Route path="/industries/:slug" element={<PageTransition><IndustryDetailPage /></PageTransition>} />
-        <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
-        <Route path="/insights" element={<PageTransition><InsightsPage /></PageTransition>} />
-        <Route path="/insights/:slug" element={<PageTransition><InsightDetailPage /></PageTransition>} />
-        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
-        <Route path="/agency-partners" element={<PageTransition><AgencyPartnersPage /></PageTransition>} />
-        <Route path="/privacy" element={<PageTransition><PrivacyPage /></PageTransition>} />
-        <Route path="/terms" element={<PageTransition><TermsPage /></PageTransition>} />
-
-        {/* Legacy Aliases & Redirects */}
-        <Route path="/case-study" element={<Navigate to="/work" replace />} />
-        <Route path="/case-studies" element={<Navigate to="/work" replace />} />
-        <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
+          <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+          <Route path="/work" element={<PageTransition><WorkPage /></PageTransition>} />
+          <Route path="/work/:slug" element={<PageTransition><CaseStudyPage /></PageTransition>} />
+          <Route path="/workflow" element={<PageTransition><WorkflowPage /></PageTransition>} />
+          <Route path="/services" element={<PageTransition><ServicesPage /></PageTransition>} />
+          <Route path="/services/:slug" element={<PageTransition><ServiceDetailPage /></PageTransition>} />
+          <Route path="/industries" element={<PageTransition><IndustriesPage /></PageTransition>} />
+          <Route path="/industries/:slug" element={<PageTransition><IndustryDetailPage /></PageTransition>} />
+          <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
+          <Route path="/insights" element={<PageTransition><InsightsPage /></PageTransition>} />
+          <Route path="/insights/:slug" element={<PageTransition><InsightDetailPage /></PageTransition>} />
+          <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+          <Route path="/agency-partners" element={<PageTransition><AgencyPartnersPage /></PageTransition>} />
+          <Route path="/privacy" element={<PageTransition><PrivacyPage /></PageTransition>} />
+          <Route path="/terms" element={<PageTransition><TermsPage /></PageTransition>} />
+          <Route path="/case-study" element={<Navigate to="/work" replace />} />
+          <Route path="/case-studies" element={<Navigate to="/work" replace />} />
+          <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
         </Routes>
       </AnimatePresence>
     </Suspense>
   );
 };
 
-const focusMainContent = () => {
-  const main = document.getElementById('main-content');
-  if (!main) return;
-  if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
-  main.focus({ preventScroll: true });
-};
-
-const AppShell: React.FC<{ prerendered?: boolean }> = ({ prerendered = false }) => {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-  // Replay on every full page load of the homepage (no session skip).
-  // OpeningAnimation itself handles prefers-reduced-motion with a short static hold.
-  const isPrerendered = prerendered || (typeof document !== 'undefined' && document.getElementById('root')?.dataset.prerendered === 'true');
-  const [openingDone, setOpeningDone] = useState(() => !isHome || isPrerendered);
-  const [preloaderDone, setPreloaderDone] = useState(() => isHome || isPrerendered);
+const AppShell: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
@@ -102,16 +84,6 @@ const AppShell: React.FC<{ prerendered?: boolean }> = ({ prerendered = false }) 
     tekmoraCode.setSuccess(false);
     rootCode.setSuccess(false);
   };
-
-  const showOpening = isHome && !openingDone;
-
-  useLayoutEffect(() => {
-    // Prerendered pages must match the server markup for the first hydration
-    // pass. Before the browser paints the hydrated app, start the intro.
-    if (isHome && isPrerendered) {
-      setOpeningDone(false);
-    }
-  }, [isHome, isPrerendered]);
 
   useEffect(() => {
     initAnalytics();
@@ -149,52 +121,31 @@ const AppShell: React.FC<{ prerendered?: boolean }> = ({ prerendered = false }) 
       <CookieBanner />
       <LiveChat />
 
-      {/* Cinematic intro — homepage only, every refresh */}
-      {showOpening && (
-        <OpeningAnimation
-          onComplete={() => {
-            setOpeningDone(true);
-            setPreloaderDone(true);
-            // Focus main content — not the skip link — so the orange
-            // "Skip to content" chip does not stay stuck on screen.
-            window.requestAnimationFrame(focusMainContent);
-          }}
-        />
-      )}
-
-      {/* Short preloader only when the cinematic intro is not playing */}
-      {!showOpening && !preloaderDone && (
-        <Preloader onComplete={() => setPreloaderDone(true)} />
-      )}
-
-      <div className="site-wrapper" aria-hidden={showOpening || undefined} inert={showOpening || undefined}>
-          <a className="skip-link" href="#main-content">
-            Skip to content
-          </a>
-          <Navbar onOpenSearch={() => setSearchOpen(true)} />
-          <AnimatedRoutes />
-          <BackToTop />
-          <Footer />
+      <div className="site-wrapper">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Navbar onOpenSearch={() => setSearchOpen(true)} />
+        <AnimatedRoutes />
+        <BackToTop />
+        <Footer />
       </div>
     </SmoothScroll>
   );
 };
 
-export const App: React.FC = () => {
-  const prerendered = typeof document !== 'undefined' && document.getElementById('root')?.dataset.prerendered === 'true';
-  return (
-    <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
-      <BrowserRouter>
-        <AppShell prerendered={prerendered} />
-      </BrowserRouter>
-    </MotionConfig>
-  );
-};
+export const App: React.FC = () => (
+  <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
+  </MotionConfig>
+);
 
 export const ServerApp: React.FC<{ url: string }> = ({ url }) => (
   <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
     <StaticRouter location={url}>
-      <AppShell prerendered />
+      <AppShell />
     </StaticRouter>
   </MotionConfig>
 );

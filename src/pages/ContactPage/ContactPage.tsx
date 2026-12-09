@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Calendar, CheckCircle2, AlertCircle, Mail } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { trackEvent } from '../../utils/analytics';
 import { env } from '@/config/env';
 import { Reveal } from '../../components/studio/StudioMotion';
+import { matchContactNeed } from '../../utils/copyFormat';
 import './ContactPage.css';
 
 const NEEDS = [
@@ -38,7 +39,7 @@ export const ContactPage: React.FC = () => {
     name: '',
     email: '',
     company: '',
-    need: typeParam && NEEDS.includes(typeParam) ? typeParam : '',
+    need: matchContactNeed(typeParam, NEEDS),
     projectStage: '',
     budget: budgetParam && BUDGETS.includes(budgetParam) ? budgetParam : '',
     description: ''
@@ -46,6 +47,16 @@ export const ContactPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const matchedNeed = matchContactNeed(typeParam, NEEDS);
+    const matchedBudget = budgetParam && BUDGETS.includes(budgetParam) ? budgetParam : '';
+    setFormData(current => ({
+      ...current,
+      need: matchedNeed || current.need,
+      budget: matchedBudget || current.budget
+    }));
+  }, [typeParam, budgetParam]);
 
   const update = (key: keyof typeof formData, value: string) => {
     setFormData(current => ({ ...current, [key]: value }));

@@ -133,7 +133,10 @@ export const HomePage: React.FC = () => {
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
             <p className="corp-kicker">Tekmora Solutions</p>
-            <h1>Complex requirements. Well-engineered software.</h1>
+            <h1>
+              Complex requirements.{' '}
+              <span className="home-hero-keep">Well-engineered</span> software.
+            </h1>
             <p className="home-hero-lede">
               We build business systems, digital products and connected applications designed around the way organisations operate.
             </p>
@@ -166,10 +169,10 @@ export const HomePage: React.FC = () => {
 
           <div className="home-hero-visual">
             <img
-              src="/images/marketing/hero/software-workspace-editorial.jpg"
-              alt="Software development workstation with code on screen"
-              width={1600}
-              height={1067}
+              src="/images/marketing/hero/team-workspace-natural-light.jpg"
+              alt="Engineering team collaborating at a workstation in natural light"
+              width={1800}
+              height={1200}
               fetchPriority="high"
             />
           </div>
@@ -368,23 +371,18 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="home-cta section">
-        <div className="container home-cta-inner">
-          <div>
-            <p className="corp-kicker corp-kicker--on-dark">Start a project</p>
-            <h2>Share the problem. We will discuss what to build.</h2>
-            <p>
-              Tell us about the users, the systems involved, and what the software needs to do. We reply with a practical next step—not a generic pitch deck.
-            </p>
+      <section className="home-faq section section-border-top" aria-labelledby="home-faq-title">
+        <div className="container">
+          <p className="corp-kicker">Common questions</p>
+          <h2 id="home-faq-title">What companies usually ask before starting.</h2>
+          <div className="home-faq-list">
+            {HOME_FAQS.slice(0, 8).map(item => (
+              <details key={item.question} className="home-faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </div>
-          <Link
-            to="/contact"
-            className="corp-btn corp-btn--light"
-            onClick={() => trackEvent('home_cta_click', 'conversion', 'final_cta')}
-          >
-            Discuss Your Project
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
         </div>
       </section>
     </main>

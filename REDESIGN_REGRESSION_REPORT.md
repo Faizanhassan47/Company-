@@ -2,73 +2,105 @@
 
 **Branch:** `redesign/corporate-ui`  
 **Baseline commit:** `7d9511a07366737cb2bd0e1e992faa652fb2d8b0`  
-**Report date:** 2026-03-10
+**Audit fix pass date:** 2026-03-10  
+**Host checked:** https://www.tekmorasolution.com/ (live already serves redesign content; local fixes not yet deployed)
 
-## Status summary
+## Executive summary
 
-Corporate dual-surface redesign is in progress on a dedicated branch. Shared chrome, homepage, services overview, and sitewide light CSS restyle for major pages are implemented. Full route-by-route visual QA, Lighthouse runs, and production prerender validation remain incomplete.
+Targeted Priority 1–3 corrections are implemented on the redesign branch. Production build + contact API tests passed locally. Full Lighthouse / all-73-URL HTTP crawl of the *new* build still needs a preview host before production deploy.
 
-| Check | Result | Notes |
-|-------|--------|-------|
-| Dedicated redesign branch | Verified | `redesign/corporate-ui` |
-| Baseline commit recorded | Verified | See `REDESIGN_BASELINE.md` |
-| TypeScript `tsc -b` | Passed | After Home/Services/Nav rewrite |
-| Production build | Passed (agent) | Composer agent reported `npm run build` success after page CSS restyle; re-verify before merge |
-| Route inventory unchanged | Verified by design | No App.tsx route path renames; Insights added to primary nav only |
-| API `/api/contact` | Not modified | Contract preserved |
-| SEOHead / sitemap / robots / llms.txt | Not intentionally changed | Sitemap still generated from `publicRoutes.json` + data slugs |
-| Analytics / Crisp / cookie consent | Not modified | |
-| Project imagery | Preserved | Marketing stock added under `public/images/marketing/` only |
-| Lighthouse / perf baseline | Not run | Pending |
-| Full responsive matrix | Not run | Pending |
-| WCAG audit | Not run | Pending |
-| Contact form live submit test | Not run | Avoid production inquiries per brief |
+---
 
-## Original vs final routes
+## Priority 1 — Technical / SEO
 
-Static and dynamic URL sets are unchanged from `REDESIGN_BASELINE.md` (14 static incl. 404, 2 redirects, 62 canonical detail URLs + service aliases).
+| Item | Status | Evidence |
+|------|--------|----------|
+| Homepage search vs browser discrepancy | Investigated | Live fetch of tekmorasolution.com returns the new “Complex requirements. Well-engineered software.” content. Prior search snippets likely cached/index lag, not a separate HTML tree. |
+| Prerender contains current content | Verified locally | `npm run build` exit 0; `dist/index.html` includes hero copy and FAQ answers from `HOME_FAQS`. |
+| Route inventory vs baseline | Verified by design | No App.tsx path renames; redirects `/case-study` and `/case-studies` retained. |
+| Homepage FAQ / keyword relevance | Fixed | Visible FAQ accordion restored (`HOME_FAQS` first 8) + existing FAQ JSON-LD via `buildFaqSchema(HOME_FAQS)`. |
+| Structured data / canonical / metadata | Preserved | `SEOHead` usage unchanged on pages; Google site verification tag retained in `index.html`. |
+| Crisp console warning | Fixed | `LiveChat` no longer `console.warn`s in production when unset; warn → `console.info` in DEV only. Chat restores when `VITE_CRISP_WEBSITE_ID` is set on the host (documented in `.env.example`). |
+| Contact `type` prefilling | Fixed | `matchContactNeed()` + `useEffect` sync from search params; aliases supported. API path still `POST /api/contact`. |
+| Contact API contract | Verified | `npm run test:api` — **14/14 passed** (mock SMTP/Formspree; no live production inquiry sent). |
+| Analytics / cookie consent | Preserved | Cookie accept still calls `initAnalytics()`; consent key `tekmora_cookie_consent` unchanged. Banner UI compacted only. |
 
-Nav presentation change only: primary items are Services, Work, Company (dropdown), Insights, Contact. Paths for About, Workflow, Agency Partners, Industries remain identical.
+**Crisp note:** The website ID is not in the repository (correct). Production must set `VITE_CRISP_WEBSITE_ID` in Hostinger/Vercel env if chat should appear. No ID was invented.
 
-## Preserved technical components
+---
 
-- `api/contact.ts`
-- `src/utils/analytics.ts` + CookieBanner
-- `src/components/seo/SEOHead.tsx`, `src/data/aiSeo.ts`
-- `scripts/generate-sitemap.mjs`, `public/robots.txt`, `public/llms.txt`
-- `ProjectPoster` / existing project assets
-- Brand accent `#FF4D1C` and `TekmoraLogo`
+## Priority 2 — Homepage visuals
 
-## Major files changed (implementation so far)
+| Item | Status |
+|------|--------|
+| Oversized / 5-line hero | Fixed — `clamp(2rem, 4.2vw, 3.35rem)`, max-width ~16ch |
+| “Well-engineered” break | Fixed — `.home-hero-keep { white-space: nowrap }` |
+| Hero column balance / above-fold CTAs | Fixed — centered grid, constrained visual height |
+| Hero photography | Updated — `team-workspace-natural-light.jpg` (Unsplash license; see IMAGE_CREDITS.md) |
+| Project imagery | Preserved via `ProjectPoster` |
+| Cinematic intro + preloader | Removed from `App.tsx` |
+| Cookie banner | Compacted (copy + CSS); consent behaviour unchanged |
+| Duplicate home + footer CTA | Removed homepage final CTA band; footer CTA retained |
+| Custom illustrations | Deferred (not blocking); editorial photography + project posters used |
 
-- `src/styles/variables.css` — light corporate tokens + on-dark pairs
-- `src/styles/redesign.css` — button/utility light adaptations
-- `src/App.tsx` — removed decorative `MovingField`
-- `index.html` — theme-color to light surface
-- `src/config/publicRoutes.json` — Insights `nav: true`
-- `src/components/layout/Navbar.tsx` + `.css`
-- `src/components/layout/Footer.tsx` + `.css`
-- `src/pages/HomePage/*`
-- `src/pages/ServicesPage/*`
-- Page CSS restyles: Work, CaseStudy, About, Workflow, AgencyPartners, Insights, InsightDetail, Contact, Legal shared, NotFound, Industries, IndustryDetail, ServiceDetail
-- `IMAGE_CREDITS.md`, `REDESIGN_BASELINE.md`
+---
 
-## Newly sourced marketing images
+## Priority 3 — Inner pages
 
-See `IMAGE_CREDITS.md` (3 Unsplash photos under `public/images/marketing/`).
+| Item | Status |
+|------|--------|
+| ALL-CAPS service/industry headlines | Display sentence-cased via `toDisplayHeadline()` |
+| Industry “CORE SERVICES FOR …” | Replaced with sentence case |
+| Insights “in production” join | Fixed to single H1: “Ideas built in production.” |
+| Industries list CTA uppercase | Softened |
+| About credibility | Existing genuine copy retained (no fabricated team) |
+| Contact form API | Unchanged contract |
 
-## Detected / remaining issues
+---
 
-1. Deeper editorial TSX rebuilds for About/Workflow/Agency/Work/Contact content layouts are CSS-forward; some pages may still carry older section structures or marketing tone.
-2. OpeningAnimation / Preloader still cinematic — consider simplifying for corporate tone.
-3. CookieBanner and LiveChat not visually re-audited on light theme.
-4. Full responsive breakpoints (320–1920), accessibility, and performance comparisons not yet executed.
-5. Insights “field notes” visual language still editorial-heavy; fabricated “100%” stat removed.
+## Priority 4 — QA executed locally
 
-## Do not mark complete until
+| Check | Result |
+|-------|--------|
+| `tsc -b` | Passed |
+| `npm run test:api` | Passed (14/14) |
+| `npm run build` (sitemap + tsc + vite + SSR + prerender + validate) | Passed (exit 0) |
+| Live production deploy | **Not performed** (per brief) |
+| Lighthouse against new build | **Not run** — requires preview URL |
+| Manual 73-URL HTTP matrix on new build | **Not run** — recommend after preview deploy |
+| Accessibility automated audit | **Not run** |
 
-- [ ] Local visual pass on every public route
-- [ ] Contact form dry-run against non-production or mocked endpoint
-- [ ] Sitemap generation + prerender validate
-- [ ] Lighthouse mobile sample on Home, Services, Work, Contact
-- [ ] Explicit SEO metadata spot-check vs baseline inventory
+---
+
+## Preserved (non-negotiable)
+
+- Brand accent `#FF4D1C`, light `#f4f4f2`, dark `#090909`
+- Logo / `TekmoraLogo`
+- Project screenshots and posters
+- Public URLs and API endpoint `/api/contact`
+- Analytics consent gating and event names used by existing CTAs
+- `robots.txt`, sitemap generation, `llms.txt`, Google verification meta
+
+---
+
+## Remaining before production acceptance
+
+1. Set `VITE_CRISP_WEBSITE_ID` on the host if Crisp should be live (otherwise chat stays off without console noise).
+2. Deploy this branch to a **preview** environment (not production).
+3. Crawl all sitemap URLs against the preview build; compare titles/H1/canonical.
+4. Run Lighthouse (mobile) on Home, Services, Work, Contact.
+5. Spot-check contact prefilling: `/contact?type=Not%20sure%20yet` and service CTAs.
+6. Merge only after preview sign-off.
+
+---
+
+## Files touched in this audit-fix pass (high level)
+
+- `src/App.tsx` — removed OpeningAnimation / Preloader
+- `src/pages/HomePage/*` — hero, FAQ, CTA dedupe
+- `src/components/ui/CookieBanner.*` — compact
+- `src/components/layout/LiveChat.tsx` — quiet missing Crisp
+- `src/pages/ContactPage/ContactPage.tsx` — type prefilling
+- `src/utils/copyFormat.ts` — headline + need matching
+- `src/pages/ServiceDetailPage/*`, `IndustryDetailPage.tsx`, `IndustriesPage.tsx`, `InsightsPage.tsx`
+- `.env.example`, `IMAGE_CREDITS.md`, this report

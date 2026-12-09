@@ -5,7 +5,11 @@ export const LiveChat: React.FC = () => {
     const CRISP_WEBSITE_ID = import.meta.env.VITE_CRISP_WEBSITE_ID;
 
     if (!CRISP_WEBSITE_ID) {
-      console.warn('LiveChat: VITE_CRISP_WEBSITE_ID is missing. Chat disabled.');
+      // Chat is optional. Only log in development — production hosts must set
+      // VITE_CRISP_WEBSITE_ID when Crisp should be enabled.
+      if (import.meta.env.DEV) {
+        console.info('LiveChat: VITE_CRISP_WEBSITE_ID not set; chat disabled.');
+      }
       return;
     }
 
