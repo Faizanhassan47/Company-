@@ -1,21 +1,20 @@
-/* ============================================================
-   LEGAL & POLICY PAGES - EDITORIAL DESIGN SYSTEM
-   ============================================================ */
+/* Legal & policy pages — light editorial */
 
 .legal-page {
   min-height: 100vh;
-  color: #fafafa;
-  background-color: #08080a;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  padding-top: var(--header-height);
 }
 
 .legal-hero {
-  padding: 130px 0 50px;
-  background: linear-gradient(180deg, #0d0d11 0%, #08080a 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .legal-container {
-  max-width: 840px;
+  max-width: var(--reading-width);
   margin: 0 auto;
 }
 
@@ -31,13 +30,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .legal-back-link:hover {
-  color: #ffffff;
+  color: var(--accent-orange);
 }
 
 .legal-kicker {
@@ -47,7 +46,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #ff4d1c;
+  color: var(--accent-orange);
   margin-bottom: 0.5rem;
 }
 
@@ -57,21 +56,20 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #fafafa;
+  color: var(--text-primary);
   margin: 0 0 1rem;
   text-transform: none;
 }
 
 .legal-lead {
   font-size: 0.8rem;
-  color: #71717a;
+  color: var(--text-muted);
   letter-spacing: 0.04em;
   margin: 0;
 }
 
-/* Legal Body */
 .legal-body-section {
-  padding: 60px 0 100px;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4rem, 8vw, 6rem);
 }
 
 .legal-content {
@@ -84,7 +82,7 @@
   font-family: var(--font-display, sans-serif);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #fafafa;
+  color: var(--text-primary);
   margin-top: 1.5rem;
   margin-bottom: 0.25rem;
   text-transform: none;
@@ -93,7 +91,7 @@
 .legal-content p {
   font-size: 1.05rem;
   line-height: 1.75;
-  color: #d4d4d8;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -108,11 +106,11 @@
 .legal-content li {
   font-size: 1rem;
   line-height: 1.65;
-  color: #a1a1aa;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
   .legal-hero {
-    padding: 110px 0 35px;
+    padding: clamp(2rem, 5vw, 2.5rem) 0 clamp(1.5rem, 4vw, 2rem);
   }
 }

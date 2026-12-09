@@ -1,12 +1,19 @@
 .work-page {
-  padding-top: calc(var(--header-height) + 36px);
-  padding-bottom: 40px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  padding-top: var(--header-height);
+  padding-bottom: var(--section-y);
 }
 
 .work-page h1,
 .work-page h2 {
   text-transform: none;
   letter-spacing: -0.04em;
+}
+
+.work-hero {
+  padding: clamp(2rem, 5vw, 3.25rem) 0 0;
 }
 
 .work-page h1 {
@@ -32,10 +39,12 @@
 
 .work-case {
   min-width: 0;
-  background: #121214;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .work-case-link {
@@ -47,11 +56,12 @@
 }
 
 .work-case:hover {
-  border-color: rgba(255, 77, 28, 0.4);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .work-case-media {
-  background: #0c0d11;
+  background: var(--bg-hover);
   aspect-ratio: 16 / 10;
   min-width: 0;
   overflow: hidden;
@@ -80,14 +90,14 @@
 .work-kind-note {
   margin-top: 10px;
   max-width: 62ch;
-  color: #8d8d96;
+  color: var(--text-muted);
   font-size: 15px;
 }
 
 .work-kind-badge {
   display: inline-block;
   margin-right: 8px;
-  color: #ff4d1c;
+  color: var(--accent-orange);
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.02em;
@@ -96,14 +106,14 @@
 
 .work-case-sub {
   margin: 0;
-  color: #ff4d1c !important;
+  color: var(--accent-orange) !important;
   font-weight: 600;
   font-size: 13px;
 }
 
 .work-case-copy > p:not(.work-case-sub) {
   margin: 0;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -117,25 +127,27 @@
 }
 
 .work-glow {
-  margin-top: 18px;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 36px;
-  border-radius: 16px;
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(28px, 4vw, 40px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-on-dark);
 }
 
 .work-glow h2 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   margin-bottom: 6px;
+  color: var(--text-on-dark);
 }
 
 .work-glow p {
   margin: 0;
-  color: #d4d4d8;
+  color: var(--text-on-dark-secondary);
 }
 
 @media (max-width: 860px) {

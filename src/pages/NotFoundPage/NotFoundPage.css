@@ -1,15 +1,11 @@
-/* ============================================================
-   404 NOT FOUND PAGE - MINIMAL & ON-BRAND
-   ============================================================ */
-
 .not-found-page {
-  min-height: 80vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 0 80px;
-  background-color: #08080a;
-  color: #fafafa;
+  padding: calc(var(--header-height) + 3rem) var(--page-edge) var(--section-y);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
 }
 
 .not-found-container {
@@ -24,7 +20,7 @@
 .not-found-code {
   font-size: clamp(4rem, 8vw, 6rem);
   font-weight: 800;
-  color: #ff4d1c;
+  color: var(--accent-orange);
   line-height: 1;
   margin-bottom: 1rem;
   letter-spacing: -0.05em;
@@ -34,7 +30,7 @@
   font-family: var(--font-display, sans-serif);
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 700;
-  color: #fafafa;
+  color: var(--text-primary);
   margin: 0 0 1rem;
   text-transform: none;
 }
@@ -42,7 +38,7 @@
 .not-found-desc {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   margin: 0 0 2rem;
   max-width: 460px;
 }

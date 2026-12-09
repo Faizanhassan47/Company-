@@ -5,7 +5,6 @@ import { initAnalytics, trackPageView } from './utils/analytics';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { PageTransition } from './components/layout/PageTransition';
 import { Navbar } from './components/layout/Navbar';
-import { MovingField } from './components/studio/MovingField';
 import { Footer } from './components/layout/Footer';
 import { Preloader } from './components/layout/Preloader';
 import { SmoothScroll } from './components/layout/SmoothScroll';
@@ -169,7 +168,6 @@ const AppShell: React.FC<{ prerendered?: boolean }> = ({ prerendered = false }) 
       )}
 
       <div className="site-wrapper" aria-hidden={showOpening || undefined} inert={showOpening || undefined}>
-          <MovingField />
           <a className="skip-link" href="#main-content">
             Skip to content
           </a>
