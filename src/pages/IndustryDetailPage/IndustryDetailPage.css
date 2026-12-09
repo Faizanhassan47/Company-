@@ -2,12 +2,13 @@
 
 .industry-detail-page {
   background-color: var(--bg-main);
+  color: var(--text-primary);
   min-height: 100vh;
+  padding-top: var(--header-height);
 }
 
 .industry-hero-section {
-  padding-top: calc(var(--header-height) + 40px);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(2rem, 5vw, 3rem) 0 clamp(3.5rem, 7vw, 6rem);
 }
 
 .industry-breadcrumb {
@@ -19,10 +20,11 @@
 }
 
 .ind-headline {
-  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  line-height: 1.02;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
+  letter-spacing: -0.04em;
   margin-bottom: 1.5rem;
 }
 
@@ -230,26 +232,30 @@
 
 /* CTA Box */
 .ind-cta-box {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-on-dark);
   padding: clamp(3rem, 6vw, 5rem);
   text-align: center;
   max-width: 900px;
   margin: 0 auto;
+  border-radius: var(--radius-lg);
 }
 
 .cta-box-title {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
+  letter-spacing: -0.03em;
   margin-bottom: 1.2rem;
+  color: var(--text-on-dark);
 }
 
 .cta-box-desc {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-on-dark-secondary);
   max-width: 600px;
   margin: 0 auto 2rem;
 }

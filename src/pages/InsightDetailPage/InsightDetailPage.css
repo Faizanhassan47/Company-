@@ -2,12 +2,22 @@
 
 .insight-detail-page {
   background-color: var(--bg-main);
+  color: var(--text-primary);
   min-height: 100vh;
+  padding-top: var(--header-height);
 }
 
 .insight-header-section {
-  padding-top: calc(var(--header-height) + 40px);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.insight-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.insight-breadcrumb a:hover {
+  color: var(--accent-orange);
 }
 
 .insight-breadcrumb {

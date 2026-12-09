@@ -24,7 +24,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8d8d96;
+  color: var(--text-muted);
 }
 
 .home-brand {
@@ -76,29 +76,47 @@
 }
 
 .studio-btn {
-  background: #ff4d1c;
+  background: var(--accent-orange);
   color: #fff;
-  border: 1px solid #ff4d1c;
+  border: 1px solid var(--accent-orange);
 }
 
 .studio-btn:hover {
-  background: #e44516;
+  background: var(--accent-orange-hover);
   color: #fff;
 }
 
 .studio-btn-ghost {
   background: transparent;
-  color: #f4f4f5;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .studio-btn-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.work-glow .studio-btn-ghost,
+.workflow-close-panel .studio-btn-ghost,
+.about-faq .band-cta .studio-btn-ghost,
+.sd-cta-container .studio-btn-ghost,
+.band-cta--dark .studio-btn-ghost {
+  color: var(--text-on-dark);
+  border-color: var(--border-on-dark);
+}
+
+.work-glow .studio-btn-ghost:hover,
+.workflow-close-panel .studio-btn-ghost:hover,
+.about-faq .band-cta .studio-btn-ghost:hover,
+.sd-cta-container .studio-btn-ghost:hover,
+.band-cta--dark .studio-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.38);
   color: #fff;
 }
 
 .studio-lead {
-  color: #a1a1aa;
+  color: var(--text-secondary);
   font-size: 16px;
   line-height: 1.65;
   max-width: 520px;
@@ -108,14 +126,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #fff;
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
 }
 
 .text-link:hover {
-  color: #ff4d1c;
+  color: var(--accent-orange);
 }
 
 .scene-photo {
@@ -438,9 +456,9 @@
 .soft-tag {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
-  color: #d4d4d8;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-highlight);
+  color: var(--text-secondary);
   border-radius: 999px;
   padding: 5px 10px;
   font-size: 12px;
@@ -453,24 +471,26 @@
 }
 
 .filter-pills button {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: transparent;
-  color: #d4d4d8;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 13px;
   cursor: pointer;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .filter-pills button:hover {
   transform: translateY(-2px);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
 }
 
 .filter-pills button.is-on {
-  background: #ff4d1c;
-  border-color: #ff4d1c;
-  color: #111114;
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #fff;
 }
 
 .band-cta {
@@ -479,7 +499,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 28px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .band-cta h2 {
@@ -488,7 +508,7 @@
 }
 
 .band-cta p {
-  color: #a1a1aa;
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -875,7 +895,7 @@
 }
 
 .work-glow {
-  animation: glowPulse 5.5s ease-in-out infinite;
+  animation: none;
 }
 
 .case-block {

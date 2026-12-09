@@ -1,6 +1,9 @@
 .case-page {
-  padding-top: calc(var(--header-height) + 28px);
-  padding-bottom: 32px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  padding-top: var(--header-height);
+  padding-bottom: var(--section-y);
 }
 
 .case-page h1,
@@ -9,17 +12,25 @@
   letter-spacing: -0.04em;
 }
 
+.case-hero {
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+}
+
 .case-crumb {
   display: flex;
   gap: 8px;
-  color: #8d8d96;
+  color: var(--text-muted);
   font-size: 13px;
   margin-bottom: 18px;
 }
 
 .case-crumb a {
-  color: #d4d4d8;
+  color: var(--text-secondary);
   text-decoration: none;
+}
+
+.case-crumb a:hover {
+  color: var(--accent-orange);
 }
 
 .case-page h1 {
@@ -29,7 +40,7 @@
 }
 
 .case-category {
-  color: #ff4d1c;
+  color: var(--accent-orange);
   font-weight: 600;
   margin-bottom: 12px;
 }
@@ -37,7 +48,7 @@
 .case-kind-note {
   margin: 0 0 8px;
   max-width: 54ch;
-  color: #8d8d96;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -54,11 +65,12 @@
 
 .case-hero-visual {
   margin-top: 28px;
-  background: #101114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   height: 420px;
+  box-shadow: var(--shadow-card);
 }
 
 .cgm-gallery {
@@ -73,21 +85,17 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 28%;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
 }
 
 .dome-evidence {
   margin-top: 18px;
 }
 
-.dome-gallery figure {
-  margin: 0;
-}
-
 .dome-gallery figcaption {
   margin-top: 8px;
-  color: #8d8d96;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -109,14 +117,14 @@
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 28px;
 }
 
 .case-tabs button {
   background: transparent;
   border: 0;
-  color: #a1a1aa;
+  color: var(--text-muted);
   padding: 12px 14px;
   cursor: pointer;
   font-size: 14px;
@@ -125,8 +133,8 @@
 }
 
 .case-tabs button.is-on {
-  color: #fff;
-  border-bottom-color: #ff4d1c;
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-orange);
 }
 
 .case-block {
@@ -151,28 +159,28 @@
 }
 
 .case-stats div {
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 16px;
 }
 
 .case-stats strong {
   display: block;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 1.6rem;
   letter-spacing: -0.03em;
 }
 
 .case-stats span,
 .case-list span {
-  color: #a1a1aa;
+  color: var(--text-secondary);
 }
 
 .case-engineering-lead {
   margin: 0 0 18px;
   max-width: 58ch;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -181,7 +189,7 @@
   margin: 22px 0 0;
   font-size: 1rem;
   letter-spacing: -0.02em;
-  color: #ececef;
+  color: var(--text-primary);
 }
 
 .case-list {
@@ -192,16 +200,16 @@
 }
 
 .case-list li {
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 16px;
   display: grid;
   gap: 6px;
 }
 
 .case-list strong {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .feature-grid {
@@ -211,9 +219,9 @@
 }
 
 .feature-grid article {
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 16px;
   min-height: 140px;
 }
@@ -225,7 +233,7 @@
 
 .feature-grid p {
   margin: 0;
-  color: #a1a1aa;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -240,6 +248,7 @@
   display: grid;
   align-content: center;
   gap: 16px;
+  padding: clamp(2rem, 5vw, 3rem) 0;
 }
 
 @media (max-width: 800px) {

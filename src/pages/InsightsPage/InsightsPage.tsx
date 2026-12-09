@@ -40,8 +40,7 @@ export const InsightsPage: React.FC = () => {
           </div>
           <div className="ip-stats">
             <div><strong>{String(INSIGHTS_DATA.length).padStart(2, '0')}</strong><span>Published notes</span></div>
-            <div><strong>{String(categories.length - 1).padStart(2, '0')}</strong><span>Areas of practice</span></div>
-            <div><strong>100%</strong><span>Production informed</span></div>
+            <div><strong>{String(categories.length - 1).padStart(2, '0')}</strong><span>Topic areas</span></div>
           </div>
         </div>
       </section>

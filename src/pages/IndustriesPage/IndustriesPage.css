@@ -2,19 +2,21 @@
 
 .industries-page {
   background-color: var(--bg-main);
+  color: var(--text-primary);
   min-height: 100vh;
+  padding-top: var(--header-height);
 }
 
 .industries-hero {
-  padding-top: calc(var(--header-height) + 40px);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
 }
 
 .industries-title {
-  font-size: clamp(2.6rem, 6vw, 6rem);
-  line-height: 0.96;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  line-height: 1.02;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
+  letter-spacing: -0.04em;
   margin-top: 1rem;
   margin-bottom: 1.5rem;
 }

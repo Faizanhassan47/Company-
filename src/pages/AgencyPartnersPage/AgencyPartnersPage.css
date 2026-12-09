@@ -1,6 +1,9 @@
 .agency-page {
-  padding-top: calc(var(--header-height) + 36px);
-  padding-bottom: 48px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  padding-top: var(--header-height);
+  padding-bottom: var(--section-y);
 }
 
 .agency-page h1,
@@ -10,15 +13,15 @@
   letter-spacing: -0.04em;
 }
 
+.agency-hero {
+  padding: clamp(2rem, 5vw, 3.25rem) 0 28px;
+}
+
 .agency-page h1 {
   margin: 12px 0 16px;
   max-width: 16ch;
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 1.05;
-}
-
-.agency-hero {
-  padding-bottom: 28px;
 }
 
 .agency-body {
@@ -41,9 +44,10 @@
 .agency-cards article,
 .agency-grid aside {
   padding: 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: #101114;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
 }
 
 .agency-cards h3,
@@ -58,7 +62,7 @@
 .agency-note,
 .agency-process li {
   margin: 0;
-  color: #a8a8b0;
+  color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -84,6 +88,7 @@
   display: grid;
   gap: 10px;
   max-width: 62ch;
+  color: var(--text-secondary);
 }
 
 .agency-actions {

@@ -4,12 +4,22 @@ import { ArrowUpRight } from 'lucide-react';
 import { TekmoraLogo } from '../ui/TekmoraLogo';
 import './Footer.css';
 
-const NAV = [
+const SERVICES = [
+  { label: 'Custom Software', to: '/services/custom-software-development' },
+  { label: 'ERP & Operations', to: '/services/erp-operations-software' },
+  { label: 'Warehouse Software', to: '/services/warehouse-management-systems' },
+  { label: 'Web Development', to: '/services/web-application-development' },
+  { label: 'Mobile Apps', to: '/services/mobile-app-development' },
+  { label: 'SaaS Development', to: '/services/saas-engineering-modernization' },
+  { label: 'All services', to: '/services' }
+] as const;
+
+const COMPANY = [
   { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Projects', to: '/work' },
   { label: 'Workflow', to: '/workflow' },
-  { label: 'Agency Partners', to: '/agency-partners' },
+  { label: 'Agency Partnerships', to: '/agency-partners' },
+  { label: 'Industries', to: '/industries' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Contact', to: '/contact' }
 ] as const;
 
@@ -19,14 +29,27 @@ export const Footer: React.FC = () => {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <TekmoraLogo height={26} />
-            <p>Software built around how your business actually works.</p>
+        <div className="footer-cta-band">
+          <div>
+            <p className="footer-kicker">Next step</p>
+            <h2>Tell us what you need the software to do.</h2>
+            <p>
+              Share the problem, the users, and the systems involved. We will review the requirements and discuss practical next steps.
+            </p>
           </div>
+          <Link to="/contact" className="footer-cta">
+            Discuss Your Project
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
 
-          <div className="footer-contact">
-            <a href="mailto:info@tekmorasolution.com" className="footer-contact-link">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <TekmoraLogo height={28} theme="dark" />
+            <p>
+              Tekmora Solutions builds business systems, digital products, and connected applications designed around how organisations operate.
+            </p>
+            <a href="mailto:info@tekmorasolution.com" className="footer-mail">
               info@tekmorasolution.com
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
@@ -34,21 +57,39 @@ export const Footer: React.FC = () => {
               href="https://www.linkedin.com/company/tekmora-solution"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-contact-link"
+              className="footer-mail"
             >
               LinkedIn
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
-        </div>
 
-        <nav className="footer-nav" aria-label="Footer">
-          {NAV.map(item => (
-            <Link key={item.to} to={item.to}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className="footer-col" aria-label="Footer services">
+            <p className="footer-col-title">Services</p>
+            {SERVICES.map(item => (
+              <Link key={item.to} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <nav className="footer-col" aria-label="Footer company">
+            <p className="footer-col-title">Company</p>
+            {COMPANY.map(item => (
+              <Link key={item.to} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <nav className="footer-col" aria-label="Footer work">
+            <p className="footer-col-title">Work</p>
+            <Link to="/work">Projects</Link>
+            <Link to="/work/warehouse-grn-automation">Warehouse GRN</Link>
+            <Link to="/work/dome-enterprise">DOME</Link>
+            <Link to="/work/matrix-field-service">Matrix</Link>
+          </nav>
+        </div>
 
         <div className="footer-bottom">
           <p>© {year} Tekmora Solutions</p>
