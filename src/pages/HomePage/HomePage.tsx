@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
-import { env } from '@/config/env';
 import { buildFaqSchema, HOME_FAQS } from '../../data/aiSeo';
 import { TECH_EXPERTISE } from '../../data/company';
 import { ProjectPoster } from '../../components/studio/ProjectPosters';
@@ -130,52 +129,89 @@ export const HomePage: React.FC = () => {
       />
 
       <section className="home-hero">
-        <div className="container home-hero-grid">
-          <div className="home-hero-copy">
-            <p className="corp-kicker">Tekmora Solutions</p>
-            <h1>
-              Complex requirements.{' '}
-              <span className="home-hero-keep">Well-engineered</span> software.
-            </h1>
-            <p className="home-hero-lede">
-              We build business systems, digital products and connected applications designed around the way organisations operate.
-            </p>
-            <div className="home-hero-actions">
-              <Link
-                to="/contact?type=Not%20sure%20yet"
-                className="corp-btn"
-                onClick={() => trackEvent('home_cta_click', 'conversion', 'discuss_project')}
-              >
-                Discuss Your Project
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              {env.calendarUrl ? (
-                <a
-                  href={env.calendarUrl}
-                  className="corp-btn-ghost"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent('home_cta_click', 'conversion', 'discovery_call')}
-                >
-                  Book a Discovery Call
-                </a>
-              ) : (
-                <Link to="/work" className="corp-btn-ghost">
-                  Explore Our Work
-                </Link>
-              )}
-            </div>
-          </div>
+        <div className="home-hero-mesh" aria-hidden="true" />
+        <div className="home-hero-glow" aria-hidden="true" />
 
-          <div className="home-hero-visual">
-            <img
-              src="/images/marketing/hero/team-workspace-natural-light.jpg"
-              alt="Engineering team collaborating at a workstation in natural light"
-              width={1800}
-              height={1200}
-              fetchPriority="high"
-            />
+        <div className="container home-hero-center">
+          <p className="home-hero-brand" aria-label="Tekmora">
+            tekmora<span>.</span>
+          </p>
+          <h1>
+            We turn complex requirements into{' '}
+            <span className="home-hero-accent">reliable software</span>
+          </h1>
+          <p className="home-hero-lede">
+            From strategy and product design to engineering and cloud delivery, we help organisations build systems that match how they work — and stay ready to scale.
+          </p>
+          <div className="home-hero-actions">
+            <Link
+              to="/contact?type=Not%20sure%20yet"
+              className="corp-btn"
+              onClick={() => trackEvent('home_cta_click', 'conversion', 'discuss_project')}
+            >
+              Start a Project
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/contact"
+              className="corp-btn-ghost home-hero-ghost"
+              onClick={() => trackEvent('home_cta_click', 'conversion', 'contact_us')}
+            >
+              Contact Us
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
+        </div>
+
+        <div className="home-hero-rail" aria-hidden="true">
+          <div className="home-hero-rail-track">
+            <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
+              <img
+                src="/images/marketing/hero/software-workspace-editorial.jpg"
+                alt=""
+                width={800}
+                height={1100}
+                fetchPriority="high"
+              />
+            </figure>
+            <figure className="home-hero-shot home-hero-shot--mid">
+              <img
+                src="/images/marketing/hero/engineering-team-collaboration.jpg"
+                alt=""
+                width={1200}
+                height={900}
+                loading="lazy"
+              />
+            </figure>
+            <figure className="home-hero-shot home-hero-shot--center">
+              <img
+                src="/images/marketing/hero/collaboration-planning-board.jpg"
+                alt=""
+                width={1200}
+                height={900}
+                loading="lazy"
+              />
+            </figure>
+            <figure className="home-hero-shot home-hero-shot--mid">
+              <img
+                src="/images/marketing/hero/team-workspace-natural-light.jpg"
+                alt=""
+                width={1800}
+                height={1200}
+                loading="lazy"
+              />
+            </figure>
+            <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
+              <img
+                src="/images/marketing/hero/workshop-collaboration.jpg"
+                alt=""
+                width={1200}
+                height={900}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+          <div className="home-hero-rail-fade" />
         </div>
       </section>
 
