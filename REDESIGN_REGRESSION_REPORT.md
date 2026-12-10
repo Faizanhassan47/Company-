@@ -1,106 +1,108 @@
 # Redesign Regression Report
 
 **Branch:** `redesign/corporate-ui`  
+**Commit pushed:** `e961467`  
 **Baseline commit:** `7d9511a07366737cb2bd0e1e992faa652fb2d8b0`  
-**Audit fix pass date:** 2026-03-10  
-**Host checked:** https://www.tekmorasolution.com/ (live already serves redesign content; local fixes not yet deployed)
+**Report updated:** 2026-03-10  
+**Production untouched:** yes (no merge to `main`, no Hostinger/production deploy)
 
-## Executive summary
+## Preview access
 
-Targeted Priority 1–3 corrections are implemented on the redesign branch. Production build + contact API tests passed locally. Full Lighthouse / all-73-URL HTTP crawl of the *new* build still needs a preview host before production deploy.
+| Channel | URL | Notes |
+|---------|-----|-------|
+| **Public tunnel (recommended for review)** | https://honest-brooms-stop.loca.lt | Proxies local production build (`serve dist` on `:4173`). Tunnel adds `x-robots-tag: noindex`. May show a one-time localtunnel interstitial. |
+| Local production build | http://127.0.0.1:4173 | Same build used for automated checks |
+| Vercel preview | https://techmora-7otfgpct1-faizanhassan47s-projects.vercel.app | Deployed as `preview` target; **Vercel Authentication** (SSO) required — not publicly crawlable |
+| GitHub branch | `origin/redesign/corporate-ui` | https://github.com/Faizanhassan47/Company-/tree/redesign/corporate-ui |
 
----
-
-## Priority 1 — Technical / SEO
-
-| Item | Status | Evidence |
-|------|--------|----------|
-| Homepage search vs browser discrepancy | Investigated | Live fetch of tekmorasolution.com returns the new “Complex requirements. Well-engineered software.” content. Prior search snippets likely cached/index lag, not a separate HTML tree. |
-| Prerender contains current content | Verified locally | `npm run build` exit 0; `dist/index.html` includes hero copy and FAQ answers from `HOME_FAQS`. |
-| Route inventory vs baseline | Verified by design | No App.tsx path renames; redirects `/case-study` and `/case-studies` retained. |
-| Homepage FAQ / keyword relevance | Fixed | Visible FAQ accordion restored (`HOME_FAQS` first 8) + existing FAQ JSON-LD via `buildFaqSchema(HOME_FAQS)`. |
-| Structured data / canonical / metadata | Preserved | `SEOHead` usage unchanged on pages; Google site verification tag retained in `index.html`. |
-| Crisp console warning | Fixed | `LiveChat` no longer `console.warn`s in production when unset; warn → `console.info` in DEV only. Chat restores when `VITE_CRISP_WEBSITE_ID` is set on the host (documented in `.env.example`). |
-| Contact `type` prefilling | Fixed | `matchContactNeed()` + `useEffect` sync from search params; aliases supported. API path still `POST /api/contact`. |
-| Contact API contract | Verified | `npm run test:api` — **14/14 passed** (mock SMTP/Formspree; no live production inquiry sent). |
-| Analytics / cookie consent | Preserved | Cookie accept still calls `initAnalytics()`; consent key `tekmora_cookie_consent` unchanged. Banner UI compacted only. |
-
-**Crisp note:** The website ID is not in the repository (correct). Production must set `VITE_CRISP_WEBSITE_ID` in Hostinger/Vercel env if chat should appear. No ID was invented.
+**Not deployed to production.** Production remains https://www.tekmorasolution.com/
 
 ---
 
-## Priority 2 — Homepage visuals
+## Automated route verification (73 sitemap URLs)
 
-| Item | Status |
-|------|--------|
-| Oversized / 5-line hero | Fixed — `clamp(2rem, 4.2vw, 3.35rem)`, max-width ~16ch |
-| “Well-engineered” break | Fixed — `.home-hero-keep { white-space: nowrap }` |
-| Hero column balance / above-fold CTAs | Fixed — centered grid, constrained visual height |
-| Hero photography | Updated — `team-workspace-natural-light.jpg` (Unsplash license; see IMAGE_CREDITS.md) |
-| Project imagery | Preserved via `ProjectPoster` |
-| Cinematic intro + preloader | Removed from `App.tsx` |
-| Cookie banner | Compacted (copy + CSS); consent behaviour unchanged |
-| Duplicate home + footer CTA | Removed homepage final CTA band; footer CTA retained |
-| Custom illustrations | Deferred (not blocking); editorial photography + project posters used |
+**Command:** `node scripts/verify-preview.mjs http://127.0.0.1:4173`  
+**Result:** **73 / 73 OK** (HTTP 200, title present, `main` present)
 
----
+Sample home:
+- Status `200`
+- Title: `Tekmora Solutions | Custom Software & App Development`
+- H1: `Complex requirements. Well-engineered software.`
+- Canonical: `https://www.tekmorasolution.com/` (production canonical retained — correct for preview)
+- Robots meta: `index, follow, max-image-preview:large`
+- JSON-LD: present
 
-## Priority 3 — Inner pages
-
-| Item | Status |
-|------|--------|
-| ALL-CAPS service/industry headlines | Display sentence-cased via `toDisplayHeadline()` |
-| Industry “CORE SERVICES FOR …” | Replaced with sentence case |
-| Insights “in production” join | Fixed to single H1: “Ideas built in production.” |
-| Industries list CTA uppercase | Softened |
-| About credibility | Existing genuine copy retained (no fabricated team) |
-| Contact form API | Unchanged contract |
+Full machine output: `tmp-preview-verify.json` (local artifact; not required in git).
 
 ---
 
-## Priority 4 — QA executed locally
+## SEO / indexability checks
 
 | Check | Result |
 |-------|--------|
-| `tsc -b` | Passed |
-| `npm run test:api` | Passed (14/14) |
-| `npm run build` (sitemap + tsc + vite + SSR + prerender + validate) | Passed (exit 0) |
-| Live production deploy | **Not performed** (per brief) |
-| Lighthouse against new build | **Not run** — requires preview URL |
-| Manual 73-URL HTTP matrix on new build | **Not run** — recommend after preview deploy |
-| Accessibility automated audit | **Not run** |
+| Canonicals on preview HTML | Point to `https://www.tekmorasolution.com/...` (no alternate indexable host) |
+| Production `robots.txt` | Unchanged vs preview build copy; still allows `/`, disallows `/api/` `/admin/`, lists production sitemap |
+| Preview tunnel robots | `x-robots-tag: noindex, nofollow, …` on tunnel responses |
+| Vercel preview | Deployment Protection + not promoted to production |
+| Duplicate indexable pages introduced | **No** — preview is either noindex (tunnel) or auth-gated (Vercel); canonicals stay on production |
+| Google site verification meta | Still present in `index.html` |
 
 ---
 
-## Preserved (non-negotiable)
+## Lighthouse (homepage)
 
-- Brand accent `#FF4D1C`, light `#f4f4f2`, dark `#090909`
-- Logo / `TekmoraLogo`
-- Project screenshots and posters
-- Public URLs and API endpoint `/api/contact`
-- Analytics consent gating and event names used by existing CTAs
-- `robots.txt`, sitemap generation, `llms.txt`, Google verification meta
+Tool: Lighthouse 13.8.0, Chrome headless.
 
----
+| Environment | Form factor | Performance | Accessibility | Best practices | SEO |
+|-------------|-------------|-------------|---------------|----------------|-----|
+| Preview (`127.0.0.1:4173`) | Desktop | **97** | **96** | **100** | **100** |
+| Preview (`127.0.0.1:4173`) | Mobile | **72** | **96** | **100** | **100** |
+| Production (`tekmorasolution.com`) | Desktop | 92 | 96 | 100 | 100 |
+| Production (`tekmorasolution.com`) | Mobile | 77 | 96 | 100 | 100 |
 
-## Remaining before production acceptance
+Interpretation:
+- Desktop performance improved vs current production (97 vs 92).
+- Mobile performance slightly lower than current production (72 vs 77) — monitor after Hostinger CDN/caching; not a SEO/a11y regression.
+- Accessibility / best-practices / SEO scores match production at 96 / 100 / 100.
 
-1. Set `VITE_CRISP_WEBSITE_ID` on the host if Crisp should be live (otherwise chat stays off without console noise).
-2. Deploy this branch to a **preview** environment (not production).
-3. Crawl all sitemap URLs against the preview build; compare titles/H1/canonical.
-4. Run Lighthouse (mobile) on Home, Services, Work, Contact.
-5. Spot-check contact prefilling: `/contact?type=Not%20sure%20yet` and service CTAs.
-6. Merge only after preview sign-off.
+Artifacts: `tmp-lh-preview-desktop.json`, `tmp-lh-preview-mobile.json`, `tmp-lh-prod-desktop.json`, `tmp-lh-prod-mobile.json`.
 
 ---
 
-## Files touched in this audit-fix pass (high level)
+## Functional checks (preview build)
 
-- `src/App.tsx` — removed OpeningAnimation / Preloader
-- `src/pages/HomePage/*` — hero, FAQ, CTA dedupe
-- `src/components/ui/CookieBanner.*` — compact
-- `src/components/layout/LiveChat.tsx` — quiet missing Crisp
-- `src/pages/ContactPage/ContactPage.tsx` — type prefilling
-- `src/utils/copyFormat.ts` — headline + need matching
-- `src/pages/ServiceDetailPage/*`, `IndustryDetailPage.tsx`, `IndustriesPage.tsx`, `InsightsPage.tsx`
-- `.env.example`, `IMAGE_CREDITS.md`, this report
+| Check | Result |
+|-------|--------|
+| Contact `?type=Not%20sure%20yet` prefills need | **Pass** (combobox value `Not sure yet`) |
+| Nav structure Services / Work / Company / Insights / Contact | Present |
+| Opening animation / preloader | Removed |
+| Homepage FAQ section | Present (visible + JSON-LD) |
+| Cookie consent keys / analytics gate | Unchanged (`tekmora_cookie_consent` → `initAnalytics`) |
+| Crisp missing-ID console.warn in production | Removed (DEV info only) |
+| Contact API unit tests | **14/14 pass** (`npm run test:api`) — no live production inquiry |
+| TypeScript build | Pass (`npm run build` earlier this session) |
+| Brand accent / logo / project posters | Preserved |
+
+---
+
+## Production protection confirmation
+
+- No push to `main`
+- No `vercel deploy --prod`
+- No Hostinger production deploy (MCP auth unavailable; not attempted)
+- Production robots/sitemap/canonical targets unchanged in source
+
+---
+
+## Remaining reviewer notes
+
+1. Prefer the **localtunnel** URL for independent browser review; if the tunnel expires, re-run `npx serve dist -l 4173` + `npx localtunnel --port 4173`, or open http://127.0.0.1:4173 locally.
+2. To use the Vercel URL without SSO, disable Deployment Protection for the `techmora` project previews in the Vercel dashboard (optional).
+3. Mobile Lighthouse performance is the only soft flag vs production; investigate image weight / hero asset after merge decision if needed.
+4. Set `VITE_CRISP_WEBSITE_ID` on the host when chat should be enabled.
+
+---
+
+## Approval gate
+
+Ready for independent preview review. **Do not merge to `main` or deploy production until the reviewer signs off.**
