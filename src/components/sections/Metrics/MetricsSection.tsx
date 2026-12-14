@@ -9,7 +9,7 @@ const METRICS = [
   { value: '13K+', label: 'Inventory Items Managed' },
   { value: '2.3M+', label: 'Stock Units Represented' },
   { value: '20+', label: 'Enterprise Modules Deployed' },
-  { value: 'SAP', label: 'Integrated Operations' }
+  { value: 'ERP', label: 'Integrated Operations' }
 ];
 
 export const MetricsSection: React.FC = () => {

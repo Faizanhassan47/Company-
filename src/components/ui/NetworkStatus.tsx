@@ -184,7 +184,7 @@ export const NetworkStatus: React.FC = () => {
                       <Server size={14} className="text-orange" />
                       <span>HIGH AVAILABILITY</span>
                     </div>
-                    <p>Availability targets, failover design, and recovery responsibilities are agreed for the selected hosting architecture.</p>
+                    <p>Availability targets, failover design, and recovery responsibilities are agreed for the selected cloud architecture.</p>
                   </div>
                   <div className="sla-guarantee-card">
                     <div className="guarantee-header">

@@ -15,7 +15,7 @@ const INDUSTRIES: MarqueeItem[] = [
   { name: 'Fintech & Invoicing', category: 'Ledger Integrations' },
   { name: 'Healthcare & Pharma', category: 'Privacy-Aware Workflows' },
   { name: 'Enterprise SaaS', category: 'Multi-Tenant Platforms' },
-  { name: 'Commercial Distribution', category: 'SAP Business One' },
+  { name: 'Commercial Distribution', category: 'ERP' },
   { name: 'Retail & E-Commerce', category: 'High-Volume Order API' },
   { name: 'Energy & Infrastructure', category: 'Telemetry & Asset Ops' }
 ];

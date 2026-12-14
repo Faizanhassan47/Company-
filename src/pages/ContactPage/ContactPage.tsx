@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, CheckCircle2, AlertCircle, Mail } from 'lucide-re
 import { SEOHead } from '../../components/seo/SEOHead';
 import { trackEvent } from '../../utils/analytics';
 import { env } from '@/config/env';
+import { COMPANY_CONTACT } from '../../data/company';
 import { Reveal } from '../../components/studio/StudioMotion';
 import { matchContactNeed } from '../../utils/copyFormat';
 import './ContactPage.css';
@@ -26,10 +27,14 @@ const STAGES = [
 const BUDGETS = [
   'Not sure yet',
   'Under $500',
+  '$500 — $1,000',
   '$1,000 — $2,000',
   '$2,000 — $4,000',
+  '$4,000 — $5,000',
   '$5,000+'
 ];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -42,7 +47,8 @@ export const ContactPage: React.FC = () => {
     need: matchContactNeed(typeParam, NEEDS),
     projectStage: '',
     budget: budgetParam && BUDGETS.includes(budgetParam) ? budgetParam : '',
-    description: ''
+    description: '',
+    website: '' // honeypot — must stay empty
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -64,8 +70,16 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.website) {
+      setIsSubmitted(true);
+      return;
+    }
     if (!formData.name || !formData.email || !formData.description) {
       setErrorMessage('Please fill in your name, email, and a short description of the project.');
+      return;
+    }
+    if (!EMAIL_PATTERN.test(formData.email.trim())) {
+      setErrorMessage('Please enter a valid work email address.');
       return;
     }
 
@@ -74,12 +88,13 @@ export const ContactPage: React.FC = () => {
 
     const payload = {
       name: formData.name,
-      email: formData.email,
+      email: formData.email.trim(),
       company: formData.company || 'Not specified',
       projectType: formData.need || 'Not sure yet',
       projectStage: formData.projectStage || 'Not specified',
       budget: formData.budget || 'Not sure yet',
       details: formData.description,
+      _gotcha: formData.website,
       _subject: `New Project Inquiry: ${formData.need || 'General'} from ${formData.name}`
     };
 
@@ -146,15 +161,26 @@ export const ContactPage: React.FC = () => {
               <li>
                 <Mail size={16} />
                 <a
-                  href="mailto:info@tekmorasolution.com"
+                  href={`mailto:${COMPANY_CONTACT.email}`}
                   onClick={() => trackEvent('contact_email_click', 'conversion', 'mailto')}
                 >
-                  info@tekmorasolution.com
+                  {COMPANY_CONTACT.email}
                 </a>
               </li>
+              {COMPANY_CONTACT.phone ? (
+                <li>
+                  <a
+                    href={`tel:${COMPANY_CONTACT.phoneTel}`}
+                    onClick={() => trackEvent('contact_phone_click', 'conversion', 'tel')}
+                  >
+                    {COMPANY_CONTACT.phone}
+                  </a>
+                </li>
+              ) : null}
+              {COMPANY_CONTACT.location ? <li>{COMPANY_CONTACT.location}</li> : null}
               <li>
                 <a
-                  href="https://www.linkedin.com/company/tekmora-solution"
+                  href={COMPANY_CONTACT.linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('contact_linkedin_click', 'engagement', 'linkedin')}
@@ -177,6 +203,19 @@ export const ContactPage: React.FC = () => {
                 </div>
               ) : (
                 <form id="project-inquiry" className="inquiry-form" onSubmit={handleSubmit} noValidate>
+                  <div className="form-honeypot" aria-hidden="true">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={e => update('website', e.target.value)}
+                      />
+                    </label>
+                  </div>
                   <div className="form-two">
                     <label>
                       Full name
@@ -184,7 +223,7 @@ export const ContactPage: React.FC = () => {
                     </label>
                     <label>
                       Work email
-                      <input id="contact-email" name="email" type="email" autoComplete="email" value={formData.email} onChange={e => update('email', e.target.value)} placeholder="you@company.com" required />
+                      <input id="contact-email" name="email" type="email" autoComplete="email" inputMode="email" value={formData.email} onChange={e => update('email', e.target.value)} placeholder="you@company.com" required />
                     </label>
                   </div>
                   <label>

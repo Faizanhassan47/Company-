@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { COMPANY_CONTACT } from '../../data/company';
 import { TekmoraLogo } from '../ui/TekmoraLogo';
 import './Footer.css';
 
@@ -49,12 +50,21 @@ export const Footer: React.FC = () => {
             <p>
               Tekmora Solutions builds business systems, digital products, and connected applications designed around how organisations operate.
             </p>
-            <a href="mailto:info@tekmorasolution.com" className="footer-mail">
-              info@tekmorasolution.com
+            <a href={`mailto:${COMPANY_CONTACT.email}`} className="footer-mail">
+              {COMPANY_CONTACT.email}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
+            {COMPANY_CONTACT.phone ? (
+              <a href={`tel:${COMPANY_CONTACT.phoneTel}`} className="footer-mail">
+                {COMPANY_CONTACT.phone}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            ) : null}
+            {COMPANY_CONTACT.location ? (
+              <p className="footer-location">{COMPANY_CONTACT.location}</p>
+            ) : null}
             <a
-              href="https://www.linkedin.com/company/tekmora-solution"
+              href={COMPANY_CONTACT.linkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-mail"

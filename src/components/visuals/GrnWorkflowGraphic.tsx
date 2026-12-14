@@ -64,15 +64,15 @@ export const GrnWorkflowGraphic: React.FC = () => {
         {/* Connector Line 2 */}
         <div className="workflow-connector">
           <div className="connector-line"></div>
-          <div className="connector-tag font-mono">SAP DI API</div>
+          <div className="connector-tag font-mono">ERP DI API</div>
           <span className="connector-arrow">→</span>
         </div>
 
-        {/* Step 3: SAP Business One Transaction Commit */}
+        {/* Step 3: ERP Transaction Commit */}
         <div className="workflow-node node-target">
-          <div className="node-badge">STEP 03 // SAP B1 COMMIT</div>
+          <div className="node-badge">STEP 03 // ERP COMMIT</div>
           <div className="node-card">
-            <div className="sap-header font-mono">SAP BUSINESS ONE // DI API</div>
+            <div className="sap-header font-mono">ERP BUSINESS ONE // DI API</div>
             <div className="sap-trx font-mono text-orange">DOC_TYPE: GOODS RECEIPT PO</div>
             <div className="sap-docnum font-mono">DOCUMENT NO: #GRPO-900318</div>
             <div className="sap-timestamp font-mono text-dim">COMMITTED: 2024-04-20 11:22:04</div>

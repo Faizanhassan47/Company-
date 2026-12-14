@@ -29,7 +29,7 @@ const GROUP_META: Record<
     imageAlt: 'Warehouse operations floor with inventory handling',
     related: [
       { label: 'Warehouse GRN', to: '/work/warehouse-grn-automation' },
-      { label: 'SAP B1 Dashboard', to: '/work/sap-b1-production-dashboard' }
+      { label: 'Production Dashboard', to: '/work/sap-b1-production-dashboard' }
     ]
   },
   digital: {
@@ -127,7 +127,7 @@ export const ServicesPage: React.FC = () => {
             <h1>Software development for products, operations, and connected systems.</h1>
           </div>
           <p className="svc-hero-lede">
-            Browse the full offering by capability area. Every service page keeps its existing URL and describes what Tekmora actually delivers.
+            Browse the full offering by capability area. Each page describes what Tekmora actually delivers for that kind of work.
           </p>
         </div>
       </section>

@@ -8,7 +8,7 @@ import {
 import './SystemIntegrationSection.css';
 
 const leftNodes = [
-  { icon: Building2, title: 'ERP / SAP', sub: 'SAP B1, SAP S/4HANA' },
+  { icon: Building2, title: 'ERP / ERP', sub: 'ERP, ERP S/4HANA' },
   { icon: Cloud, title: 'CRM / SaaS', sub: 'Salesforce, HubSpot' },
   { icon: Cpu, title: 'Hardware / Devices', sub: 'IoT, BLE, Scanners' },
   { icon: Database, title: 'Legacy Systems', sub: 'Databases, Files, APIs' },
@@ -22,7 +22,7 @@ const rightNodes = [
 ];
 
 const techStack = [
-  { icon: Box, title: 'SAP Business One' },
+  { icon: Box, title: 'ERP' },
   { icon: ArrowLeftRight, title: 'REST APIs' },
   { icon: DbIcon, title: 'SQL Server' },
   { icon: PieChart, title: 'Power BI' },

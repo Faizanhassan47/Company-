@@ -36,7 +36,7 @@ const flowchartData = [
     nodes: [
       { icon: Box, title: "Auth Service", subtitle: "Node.js / JWT" },
       { icon: Server, title: "Core Engine", subtitle: "Python FastAPI" },
-      { icon: Activity, title: "ERP Sync", subtitle: "SAP Service Layer" },
+      { icon: Activity, title: "ERP Sync", subtitle: "ERP Service Layer" },
       { icon: Settings, title: "AI & Automation", subtitle: "OpenAI / Python / ML" },
       { icon: Zap, title: "Real-Time Service", subtitle: "WebSockets / SignalR" }
     ]
@@ -72,11 +72,11 @@ const flowchartData = [
 
 const SNIPPETS = {
   sap: {
-    title: 'SAP B1 Service Layer Hook',
+    title: 'ERP service layer Hook',
     method: 'POST',
     endpoint: '/b1s/v2/Drafts (Automated GRN)',
     status: '201 CREATED • 18ms',
-    code: `// Automated Goods Receipt via SAP Service Layer
+    code: `// Automated Goods Receipt via ERP Service Layer
 curl -X POST https://api.tekmorasolution.com/v1/erp/sap/grn \\
   -H "Authorization: Bearer tk_live_984210" \\
   -H "Content-Type: application/json" \\
@@ -100,7 +100,7 @@ const socket = new WebSocket('wss://stream.tekmorasolution.com/v1/telemetry');
 socket.onmessage = (event) => {
   const telemetry = JSON.parse(event.data);
   // [18:22:01.041] SKU-9941 verified at Bay B4
-  // [18:22:01.189] SAP Service Layer journal balanced (0 discrepancies)
+  // [18:22:01.189] ERP Service Layer journal balanced (0 discrepancies)
   // [18:22:01.214] Automated dispatch alert dispatched to mobile client
 };`
   },

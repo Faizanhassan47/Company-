@@ -34,14 +34,15 @@
 }
 
 .corp-btn {
-  background: var(--accent-orange);
+  background: var(--accent-orange-btn);
   color: #fff;
-  border: 1px solid var(--accent-orange);
+  border: 1px solid var(--accent-orange-btn);
 }
 
 .corp-btn:hover {
   background: var(--accent-orange-hover);
   color: #fff;
+  border-color: var(--accent-orange-hover);
 }
 
 .corp-btn--light {
@@ -534,6 +535,84 @@
   line-height: 1.5;
 }
 
+/* Trust + engagement */
+.home-trust-grid,
+.home-engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.home-trust-card,
+.home-engagement-grid article {
+  margin: 0;
+  padding: 1.35rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border-subtle);
+}
+
+.home-trust-card p {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.home-trust-card footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.home-trust-card cite {
+  font-style: normal;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.home-trust-contact {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.home-trust-contact a {
+  color: var(--text-primary);
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.home-trust-contact a:hover {
+  color: var(--accent-orange);
+  border-bottom-color: var(--accent-orange);
+}
+
+.home-engagement {
+  background: #fff;
+}
+
+.home-engagement-grid h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.home-engagement-grid p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
 /* Standards (dark band) */
 .home-standards {
   background: var(--bg-dark);
@@ -724,7 +803,9 @@
   .home-industries-grid,
   .home-standards-grid,
   .home-work-grid,
-  .home-insights-grid {
+  .home-insights-grid,
+  .home-trust-grid,
+  .home-engagement-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -811,7 +892,9 @@
   .home-standards-grid,
   .home-work-grid,
   .home-insights-grid,
-  .home-process-list {
+  .home-process-list,
+  .home-trust-grid,
+  .home-engagement-grid {
     grid-template-columns: 1fr;
   }
 }

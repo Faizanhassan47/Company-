@@ -77,7 +77,7 @@ No. Tekmora also improves existing systems with new features, workflows, integra
 - Projects and case studies: https://www.tekmorasolution.com/work
 - Warehouse GRN automation: https://www.tekmorasolution.com/work/warehouse-grn-automation
 - DOME internal operations product: https://www.tekmorasolution.com/work/dome-enterprise
-- SAP Business One production dashboard: https://www.tekmorasolution.com/work/sap-b1-production-dashboard
+- ERP production dashboard: https://www.tekmorasolution.com/work/sap-b1-production-dashboard
 - Matrix field service: https://www.tekmorasolution.com/work/matrix-field-service
 - Workflow / how we work: https://www.tekmorasolution.com/workflow
 
@@ -87,7 +87,7 @@ No. Tekmora also improves existing systems with new features, workflows, integra
 - What it takes to build a SaaS MVP: https://www.tekmorasolution.com/insights/what-it-takes-to-build-a-saas-mvp
 - How to plan a business dashboard: https://www.tekmorasolution.com/insights/how-to-plan-a-business-dashboard
 - How to plan a warehouse management system: https://www.tekmorasolution.com/insights/how-to-plan-a-warehouse-management-system
-- How SAP Business One integrations connect operational applications: https://www.tekmorasolution.com/insights/how-sap-business-one-integrations-connect-operational-applications
+- How ERP integrations connect operational applications: https://www.tekmorasolution.com/insights/how-sap-business-one-integrations-connect-operational-applications
 - How warehouse GRN automation reduces repetitive data entry: https://www.tekmorasolution.com/insights/how-warehouse-grn-automation-reduces-repetitive-data-entry
 - React Native versus separate native applications: https://www.tekmorasolution.com/insights/react-native-versus-separate-native-applications
 - Designing role-based permissions for enterprise software: https://www.tekmorasolution.com/insights/designing-role-based-permissions-for-enterprise-software

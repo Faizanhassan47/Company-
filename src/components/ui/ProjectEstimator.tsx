@@ -32,7 +32,7 @@ const PLATFORM_OPTIONS = [
   { id: 'web', name: 'Web Platform (React / Next.js)', weeks: 2, minUsd: 150, maxUsd: 250, tech: ['React 19', 'Next.js', 'TypeScript'] },
   { id: 'mobile', name: 'Mobile App (iOS & Android)', weeks: 3, minUsd: 200, maxUsd: 350, tech: ['React Native', 'Expo'] },
   { id: 'enterprise', name: 'Enterprise ERP / Portal', weeks: 4, minUsd: 300, maxUsd: 500, tech: ['Node.js', 'Express', 'SQL Server'] },
-  { id: 'sap', name: 'SAP Business One / Warehouse', weeks: 4, minUsd: 400, maxUsd: 600, tech: ['SAP Service Layer', 'DI API'] },
+  { id: 'sap', name: 'ERP / Warehouse', weeks: 4, minUsd: 400, maxUsd: 600, tech: ['ERP Service Layer', 'DI API'] },
   { id: 'wordpress', name: 'Custom WordPress / Headless', weeks: 1, minUsd: 100, maxUsd: 200, tech: ['WordPress', 'PHP 8.x'] }
 ];
 
@@ -342,7 +342,7 @@ export const ProjectEstimator: React.FC<ProjectEstimatorProps> = ({ onApplyEstim
                 <div className="step-dot active">03</div>
                 <div className="step-info">
                   <div className="step-name">Integrations & Sync</div>
-                  <div className="step-sub">SAP, WebSockets, DB</div>
+                  <div className="step-sub">ERP, WebSockets, DB</div>
                 </div>
               </div>
               <div className="roadmap-line"></div>

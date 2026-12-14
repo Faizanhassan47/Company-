@@ -57,7 +57,7 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'warehouse-grn-automation': {
     src: '/projects/warehouse.jpg',
-    alt: 'Warehouse production system with scan and track and a SAP dashboard',
+    alt: 'Warehouse production system with scan and track and a ERP dashboard',
     kicker: 'Operations',
     title: 'WPS',
     className: 'poster-wide', optimized: true, width: 1500, height: 1125
@@ -85,9 +85,9 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'sap-b1-production-dashboard': {
     src: '/projects/sap-b1.jpg',
-    alt: 'SAP Business One production analytics dashboard',
+    alt: 'ERP production analytics dashboard',
     kicker: 'Manufacturing',
-    title: 'SAP B1',
+    title: 'ERP',
     className: 'poster-wide', optimized: true, width: 1280, height: 720
   },
   'leoedge-dashboard': {

@@ -30,9 +30,9 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: 'sap-safety',
     category: 'SYSTEM INTEGRATION',
-    question: 'How do you safely integrate custom web and mobile apps with SAP Business One and legacy ERPs?',
-    answer: 'The integration approach is selected for the SAP environment and can use Service Layer or DI API patterns, validation, idempotency, reconciliation, retry handling, and auditable failure paths. Data-write boundaries are reviewed with the system owner before implementation.',
-    highlights: ['Approved SAP integration interface', 'Idempotent processing where required', 'Reconciliation and failure handling']
+    question: 'How do you safely integrate custom web and mobile apps with ERP and legacy ERPs?',
+    answer: 'The integration approach is selected for the ERP environment and can use Service Layer or DI API patterns, validation, idempotency, reconciliation, retry handling, and auditable failure paths. Data-write boundaries are reviewed with the system owner before implementation.',
+    highlights: ['Approved ERP integration interface', 'Idempotent processing where required', 'Reconciliation and failure handling']
   },
   {
     id: 'security-compliance',

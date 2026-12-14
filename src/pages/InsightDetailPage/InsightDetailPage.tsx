@@ -6,6 +6,7 @@ import { PROJECTS } from '../../data/projects';
 import { ArrowLeft, ArrowUpRight, Clock, Calendar, ShieldCheck, Layers } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { ORGANIZATION_ID } from '../../data/aiSeo';
+import { clipMetaDescription } from '../../utils/metaDescription';
 import './InsightDetailPage.css';
 
 const toIsoDate = (value?: string) => {
@@ -71,7 +72,7 @@ export const InsightDetailPage: React.FC = () => {
     <main className="insight-detail-page" id="main-content">
       <SEOHead
         title={`${article.title} | Tekmora Insights`}
-        description={article.summary}
+        description={clipMetaDescription(article.summary)}
         canonical={`https://www.tekmorasolution.com/insights/${article.slug}`}
         type="article"
         jsonLd={articleJsonLd}

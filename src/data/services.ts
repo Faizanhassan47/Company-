@@ -239,7 +239,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'ERP & Database Event Connectors',
-        description: 'Bi-directional webhooks and message queues connecting OpenAI, Claude, and open-source models directly to SAP B1, PostgreSQL, and SQL Server.'
+        description: 'Bi-directional webhooks and message queues connecting OpenAI, Claude, and open-source models directly to ERP, PostgreSQL, and SQL Server.'
       },
       {
         title: 'Token Cost & Latency Governance',
@@ -317,7 +317,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { category: 'Product surface', items: ['React', 'Next.js', 'TypeScript'] },
       { category: 'Application services', items: ['Node.js', 'REST APIs', 'PostgreSQL'] },
       { category: 'Product operations', items: ['Auth', 'Roles', 'Billing integrations'] },
-      { category: 'Delivery', items: ['Cloud hosting', 'CI/CD', 'Monitoring'] }
+      { category: 'Delivery', items: ['Cloud deployment', 'CI/CD', 'Monitoring'] }
     ],
     developmentProcess: [
       { phase: '01', name: 'Product requirements', description: 'Identify the users, core workflows, and what the first useful release needs to include.' },
@@ -410,7 +410,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         question: 'Can agents work with our existing ERP or custom internal portal?',
-        answer: 'Yes. We expose secure REST or GraphQL tools with API tokens that allow agents to interact with your existing databases, SAP Business One, Salesforce, or proprietary internal tools.'
+        answer: 'Yes. We expose secure REST or GraphQL tools with API tokens that allow agents to interact with your existing databases, ERP, Salesforce, or proprietary internal tools.'
       }
     ],
     relevantProjectSlugs: ['warehouse-grn-automation', 'matrix-field-service', 'dome-enterprise']
@@ -627,7 +627,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'ERP & Accounting Software Sync',
-        description: 'Bi-directional synchronization between sales platforms and accounting software (QuickBooks, Xero, SAP B1, NetSuite).'
+        description: 'Bi-directional synchronization between sales platforms and accounting software (QuickBooks, Xero, ERP, NetSuite).'
       },
       {
         title: 'Shipping & Logistics API Conduits',
@@ -1018,7 +1018,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { category: 'Frontend', items: ['React', 'Next.js', 'TypeScript'] },
       { category: 'Backend & APIs', items: ['Node.js', 'REST APIs'] },
       { category: 'Data', items: ['PostgreSQL', 'SQL Server'] },
-      { category: 'Delivery', items: ['Cloud hosting', 'CI/CD'] }
+      { category: 'Delivery', items: ['Cloud deployment', 'CI/CD'] }
     ],
     developmentProcess: [
       { phase: '01', name: 'Clarify the purpose', description: 'Separate website goals from application workflows and identify the users involved.' },
@@ -1190,64 +1190,64 @@ export const SERVICES_DATA: ServiceDetail[] = [
     relevantProjectSlugs: ['dome-enterprise', 'leoedge-dashboard', 'grabzer-admin', 'sap-b1-production-dashboard']
   },
 
-  // 15: SAP Business One Integration (Existing)
+  // 15: ERP Integration (Existing)
   {
     slug: 'sap-business-one-integration',
     number: '15',
     category: 'enterprise-cloud',
-    title: 'SAP Business One Operational Integration',
-    shortDesc: 'Operational software connected to SAP Business One, warehouse inventory and manufacturing processes.',
-    tagline: 'Connect warehouse, manufacturing, and operational applications to SAP Business One.',
-    primaryTopic: 'SAP Business One operational integration services',
-    heroHeadline: 'Connect operational workflows to SAP Business One.',
-    overview: 'Tekmora builds robust integration layers and specialized user interfaces that communicate directly with SAP Business One (SQL Server and SAP HANA). We connect warehouse scanners, shop floor displays, and external portals to SAP, eliminating manual data entry and providing live operational visibility.',
+    title: 'ERP Operational Integration',
+    shortDesc: 'Operational software connected to ERP, warehouse inventory and manufacturing processes.',
+    tagline: 'Connect warehouse, manufacturing, and operational applications to ERP.',
+    primaryTopic: 'ERP operational integration services',
+    heroHeadline: 'Connect operational workflows to ERP.',
+    overview: 'Tekmora builds robust integration layers and specialized user interfaces that communicate directly with ERP systems (SQL Server and in-memory databases). We connect warehouse scanners, shop floor displays, and external portals to ERP, eliminating manual data entry and providing live operational visibility.',
     keyCapabilities: [
       {
         title: 'Service Layer & DI API Integration',
-        description: 'Bi-directional middleware communicating securely with SAP Business One Service Layer and DI API endpoints.'
+        description: 'Bi-directional middleware communicating securely with ERP service layer and DI API endpoints.'
       },
       {
         title: 'Real-Time Production Floor Telemetry',
-        description: 'Live overhead monitors displaying SAP Production Orders, scrap rates, machine OEE, and shift output targets.'
+        description: 'Live overhead monitors displaying ERP Production Orders, scrap rates, machine OEE, and shift output targets.'
       },
       {
         title: 'Automated Goods Receipt & PO Reconciliation',
-        description: 'Automated document extraction and matching pipelines committing verified Goods Receipt POs (GRPOs) to SAP.'
+        description: 'Automated document extraction and matching pipelines committing verified Goods Receipt POs (GRPOs) to ERP.'
       },
       {
         title: 'Inventory & Batch Synchronization',
-        description: 'Real-time stock queries, bin transfers, batch tracking, and expiry date management linked to SAP inventory tables.'
+        description: 'Real-time stock queries, bin transfers, batch tracking, and expiry date management linked to ERP inventory tables.'
       },
       {
         title: 'Read-Replica Performance Optimization',
-        description: 'Offloaded read-only analytical reporting layers that keep production SAP databases fast and unburdened.'
+        description: 'Offloaded read-only analytical reporting layers that keep production ERP databases fast and unburdened.'
       }
     ],
     technicalStack: [
-      { category: 'SAP Connectivity', items: ['SAP B1 Service Layer', 'DI API', 'DI Server', 'REST Middleware'] },
-      { category: 'Databases', items: ['Microsoft SQL Server', 'SAP HANA', 'Materialized Views'] },
+      { category: 'ERP Connectivity', items: ['ERP service layer', 'DI API', 'DI Server', 'REST Middleware'] },
+      { category: 'Databases', items: ['Microsoft SQL Server', 'in-memory ERP database', 'Materialized Views'] },
       { category: 'Integration Backend', items: ['Node.js', 'Express', 'Queue Workers', 'Webhooks'] },
       { category: 'Frontend Monitors', items: ['React', 'TypeScript', 'High-Contrast Telemetry UI'] }
     ],
     developmentProcess: [
-      { phase: '01', name: 'SAP Schema Analysis', description: 'We map target User Defined Fields (UDFs), User Defined Tables (UDTs), and standard SAP object flows.' },
-      { phase: '02', name: 'API Gateway Architecture', description: 'We build an intermediary queue that insulates SAP from spikes in concurrent scanner requests.' },
+      { phase: '01', name: 'ERP Schema Analysis', description: 'We map target User Defined Fields (UDFs), User Defined Tables (UDTs), and standard ERP object flows.' },
+      { phase: '02', name: 'API Gateway Architecture', description: 'We build an intermediary queue that insulates ERP from spikes in concurrent scanner requests.' },
       { phase: '03', name: 'Custom UI Engineering', description: 'We develop tailored web or mobile interfaces for shop-floor operators and dock workers.' },
       { phase: '04', name: 'Transaction Rollback Validation', description: 'We rigorously test edge cases, ensuring failed transactions trigger clean rollbacks.' },
       { phase: '05', name: 'Deployment & Telemetry', description: 'We connect live production data streams and monitor API response latencies.' }
     ],
     faqs: [
       {
-        question: 'Are you an official SAP partner?',
-        answer: 'Tekmora is an independent custom software development company with deep, verified engineering experience building integrations and applications on top of SAP Business One Service Layer and DI API.'
+        question: 'Do you work as an ERP vendor partner?',
+        answer: 'Tekmora is an independent custom software development company. We build integrations and operational applications that connect to the ERP systems our clients already run.'
       },
       {
-        question: 'Does your integration slow down our SAP Business One system?',
-        answer: 'The integration is designed to limit load through queues, batching, caching, or approved reporting data sources. We measure query and transaction impact in the target SAP environment before release.'
+        question: 'Does your integration slow down our ERP system?',
+        answer: 'The integration is designed to limit load through queues, batching, caching, or approved reporting data sources. We measure query and transaction impact in the target ERP environment before release.'
       },
       {
-        question: 'Can you work with both SAP HANA and Microsoft SQL Server databases?',
-        answer: 'Yes. We have built production systems connected to both SAP B1 on SQL Server and SAP B1 on SAP HANA.'
+        question: 'Can you work with SQL Server and in-memory ERP databases?',
+        answer: 'Yes. We have built production systems connected to ERP deployments on Microsoft SQL Server and in-memory databases.'
       }
     ],
     relevantProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'dome-enterprise']
@@ -1290,7 +1290,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'ERP and system connections',
-        description: 'Push verified receipts and inventory updates into SAP Business One or other systems when integration is required.'
+        description: 'Push verified receipts and inventory updates into ERP or other systems when integration is required.'
       }
     ],
     technicalStack: [
@@ -1332,7 +1332,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           'Not always. Many operations get more value from focused warehouse software that covers receiving, GRN processing, and inventory visibility first, then expands only where the floor still has friction.'
       },
       {
-        question: 'Can this connect to SAP Business One or another ERP?',
+        question: 'Can this connect to ERP or another ERP?',
         answer:
           'Yes. Some projects commit verified receipts into an existing ERP. Others keep a warehouse console as the working layer and sync selected fields. The right path depends on your current system and process.'
       },
@@ -1608,7 +1608,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
           'Not every business needs a large packaged ERP. Many companies get better results from a focused system that covers the workflows causing the most friction first, then expands later.'
       },
       {
-        question: 'Can Tekmora work with an existing ERP such as SAP Business One?',
+        question: 'Can Tekmora work with an existing ERP such as ERP?',
         answer:
           'Yes. Some projects improve or extend an existing ERP with custom portals, dashboards, or integrations. Others replace spreadsheet-based processes with a purpose-built operations application.'
       },
@@ -1773,36 +1773,36 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'sap-b1-integration',
     number: 'C04',
     category: 'enterprise-cloud',
-    title: 'SAP B1 Service Layer & DI API Automation',
-    shortDesc: 'Technical middleware and automation using SAP Business One integration interfaces.',
-    tagline: 'Engineer controlled SAP data flows through Service Layer and DI API.',
-    primaryTopic: 'SAP B1 Service Layer and DI API integration',
-    heroHeadline: 'Technical SAP B1 integration and document automation.',
-    overview: 'We engineer middleware that connects approved applications to SAP Business One through Service Layer or DI API patterns appropriate to the environment. Typical scopes include validated document creation, inventory synchronization, portal data access, retry handling, reconciliation, and observable integration failures.',
-    architectureApproach: 'Middleware layer caching SAP data in Redis/PostgreSQL to prevent overwhelming the SAP Service Layer, ensuring fast API responses for end-user applications.',
+    title: 'ERP service layer & DI API Automation',
+    shortDesc: 'Technical middleware and automation using ERP integration interfaces.',
+    tagline: 'Engineer controlled ERP data flows through Service Layer and DI API.',
+    primaryTopic: 'ERP service layer and DI API integration',
+    heroHeadline: 'Technical ERP integration and document automation.',
+    overview: 'We engineer middleware that connects approved applications to ERP through Service Layer or DI API patterns appropriate to the environment. Typical scopes include validated document creation, inventory synchronization, portal data access, retry handling, reconciliation, and observable integration failures.',
+    architectureApproach: 'Middleware layer caching ERP data in Redis/PostgreSQL to prevent overwhelming the ERP Service Layer, ensuring fast API responses for end-user applications.',
     keyCapabilities: [
-      { title: 'Service Layer API Integration', description: 'Secure, high-performance communication with SAP.' },
-      { title: 'B2B Portal Development', description: 'Customer portals reading real-time SAP pricing and stock.' },
+      { title: 'Service Layer API Integration', description: 'Secure, high-performance communication with ERP.' },
+      { title: 'B2B Portal Development', description: 'Customer portals reading real-time ERP pricing and stock.' },
       { title: 'Automated Document Creation', description: 'Auto-generating Sales Orders, Invoices, and Deliveries.' }
     ],
     technicalStack: [
-      { category: 'Integration Layer', items: ['Node.js', 'C#', 'SAP Service Layer', 'OData'] },
-      { category: 'Database', items: ['MS SQL Server', 'SAP HANA', 'Redis'] }
+      { category: 'Integration Layer', items: ['Node.js', 'C#', 'ERP Service Layer', 'OData'] },
+      { category: 'Database', items: ['MS SQL Server', 'in-memory ERP database', 'Redis'] }
     ],
     developmentProcess: [
-      { phase: '01', name: 'Data Mapping', description: 'Aligning external models with SAP Business One UDFs and standard objects.' },
+      { phase: '01', name: 'Data Mapping', description: 'Aligning external models with ERP UDFs and standard objects.' },
       { phase: '02', name: 'Middleware Architecture', description: 'Building the robust synchronization engine.' },
       { phase: '03', name: 'Bi-Directional Syncing', description: 'Implementing robust queue-based data transfers.' },
-      { phase: '04', name: 'UAT & Go-Live', description: 'Testing in SAP Sandbox before production cutover.' }
+      { phase: '04', name: 'UAT & Go-Live', description: 'Testing in ERP Sandbox before production cutover.' }
     ],
     faqs: [
-      { question: 'Do you support SAP HANA?', answer: 'Yes, we integrate with both SAP HANA and MS SQL Server deployments of SAP B1.' },
+      { question: 'Do you support SQL Server and in-memory ERP databases?', answer: 'Yes. We integrate with ERP deployments on Microsoft SQL Server and in-memory databases.' },
       { question: 'Can you handle custom UDFs and UDOs?', answer: 'Absolutely. Our integrations seamlessly read and write to User-Defined Fields and User-Defined Objects.' }
     ],
     relevantProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation'],
     businessProblems: [
-      { title: 'Siloed systems', description: 'Your e-commerce site doesn\'t talk to SAP, requiring manual order entry.' },
-      { title: 'Slow reporting', description: 'Pulling real-time production data out of SAP takes hours.' }
+      { title: 'Siloed systems', description: 'Your e-commerce site doesn\'t talk to ERP, requiring manual order entry.' },
+      { title: 'Slow reporting', description: 'Pulling real-time production data out of ERP takes hours.' }
     ],
     industries: ['Manufacturing', 'Distribution', 'Retail']
   },
@@ -1992,7 +1992,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       {
         question: 'Shopify or WooCommerce?',
         answer:
-          'Shopify is often a strong fit when you want a hosted ecommerce platform with less server maintenance. WooCommerce can fit better when WordPress content and store ownership on your own hosting matter more. We can help compare based on your catalog and operations.'
+          'Shopify is often a strong fit when you want a managed ecommerce platform with less infrastructure upkeep. WooCommerce can fit better when WordPress content and store ownership on your own stack matter more. We can help compare based on your catalog and operations.'
       },
       {
         question: 'Can you customize an existing Shopify store?',

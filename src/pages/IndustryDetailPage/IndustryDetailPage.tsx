@@ -6,6 +6,7 @@ import { SERVICES_DATA } from '../../data/services';
 import { ArrowLeft, ArrowUpRight, AlertCircle, CheckCircle2, HelpCircle } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { toDisplayHeadline } from '../../utils/copyFormat';
+import { clipMetaDescription } from '../../utils/metaDescription';
 import './IndustryDetailPage.css';
 
 export const IndustryDetailPage: React.FC = () => {
@@ -57,7 +58,7 @@ export const IndustryDetailPage: React.FC = () => {
     <main className="industry-detail-page" id="main-content">
       <SEOHead
         title={`${industry.title} Software Solutions | Tekmora`}
-        description={industry.overview}
+        description={clipMetaDescription(industry.tagline || industry.overview)}
         canonical={`https://www.tekmorasolution.com/industries/${industry.slug}`}
         type="service"
         jsonLd={industryJsonLd}

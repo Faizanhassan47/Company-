@@ -48,7 +48,7 @@
   gap: 0.45rem;
   min-height: 46px;
   padding: 0 1.15rem;
-  background: var(--accent-orange);
+  background: var(--accent-orange-btn);
   color: #fff;
   border-radius: var(--radius-sm);
   font-weight: 650;
@@ -96,6 +96,12 @@
 
 .footer-mail:hover {
   color: var(--accent-orange);
+}
+
+.footer-location {
+  margin: 0;
+  color: var(--text-on-dark-secondary);
+  font-size: 0.92rem;
 }
 
 .footer-col {

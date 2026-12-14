@@ -20,7 +20,7 @@ interface RadarItem {
 const RADAR_DATA: RadarItem[] = [
   {
     id: 'sap-b1',
-    name: 'SAP Business One Service Layer',
+    name: 'ERP service layer',
     category: 'enterprise',
     categoryLabel: 'ERP & OPERATIONS',
     role: 'Bidirectional transactional synchronization for inventory, GRNs, and sales orders.',
@@ -148,7 +148,7 @@ export const TechRadarSection: React.FC = () => {
               className={`radar-tab-btn ${activeCategory === 'enterprise' ? 'is-active' : ''}`}
               onClick={() => setActiveCategory('enterprise')}
             >
-              ERP & SAP B1
+              ERP & ERP
             </button>
             <button
               type="button"

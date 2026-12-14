@@ -58,7 +58,7 @@ const PRESETS = [
     id: 'erp',
     badge: '🏭 ENTERPRISE',
     title: 'ERP & Logistics Core',
-    desc: 'ERP Engine, SAP Sync, Offline Sync & Audit',
+    desc: 'ERP Engine, ERP Sync, Offline Sync & Audit',
     platforms: { web: false, mobile: false, erp: true, sap: true, wp: false },
     features: {
       rbac: true, offline: true, realtime: true, bi: true, hardware: false, audit: true,
@@ -151,7 +151,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
     if (platforms.web) { minCost += PRICING.platforms.web.min; maxCost += PRICING.platforms.web.max; baseWeeks += PRICING.platforms.web.weeks; stack.push('React 19', 'Next.js'); }
     if (platforms.mobile) { minCost += PRICING.platforms.mobile.min; maxCost += PRICING.platforms.mobile.max; baseWeeks += PRICING.platforms.mobile.weeks; stack.push('React Native'); }
     if (platforms.erp) { minCost += PRICING.platforms.erp.min; maxCost += PRICING.platforms.erp.max; baseWeeks += PRICING.platforms.erp.weeks; stack.push('Node.js', 'PostgreSQL'); }
-    if (platforms.sap) { minCost += PRICING.platforms.sap.min; maxCost += PRICING.platforms.sap.max; baseWeeks += PRICING.platforms.sap.weeks; stack.push('SAP B1 SL'); }
+    if (platforms.sap) { minCost += PRICING.platforms.sap.min; maxCost += PRICING.platforms.sap.max; baseWeeks += PRICING.platforms.sap.weeks; stack.push('ERP SL'); }
     if (platforms.wp) { minCost += PRICING.platforms.wp.min; maxCost += PRICING.platforms.wp.max; baseWeeks += PRICING.platforms.wp.weeks; stack.push('Headless WP'); }
 
     // Sum features
@@ -223,7 +223,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
       web: 'Custom Web Platform',
       mobile: 'Mobile App (iOS/Android)',
       erp: 'Enterprise ERP System',
-      sap: 'SAP Business One Integration',
+      sap: 'ERP Integration',
       wp: 'Headless Web Solution'
     };
 
@@ -311,7 +311,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
     <p style="font-size: 11px; color: #475569;">
       <strong>Phase 1: Discovery & Architecture</strong> — Schema, RBAC, API Spec.<br>
       <strong>Phase 2: Engine Sprint</strong> — UI & Backend Pipelines.<br>
-      <strong>Phase 3: Integrations & Sync</strong> — SAP Service Layer, WebSockets, DB validation.<br>
+      <strong>Phase 3: Integrations & Sync</strong> — ERP Service Layer, WebSockets, DB validation.<br>
       <strong>Phase 4: QA & Production Hardening</strong> — Multi-region staging, automated failover, load testing.
     </p>
   </div>
@@ -421,7 +421,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
                 <label className={`calc-checkbox ${platforms.sap ? 'active' : ''}`}>
                   <input type="checkbox" checked={platforms.sap} onChange={() => togglePlatform('sap')} />
                   <div className="cc-box">{platforms.sap && <Check size={14} />}</div>
-                  <span className="cc-text">SAP Business One / Warehouse</span>
+                  <span className="cc-text">ERP / Warehouse</span>
                 </label>
                 <label className={`calc-checkbox ${platforms.wp ? 'active' : ''}`}>
                   <input type="checkbox" checked={platforms.wp} onChange={() => togglePlatform('wp')} />
@@ -543,7 +543,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
                  <div className="cb-line"></div>
                  <div className="cb-step">
                    <div className="cb-step-num">03</div>
-                   <div className="cb-step-text"><strong>Integrations & Sync</strong><br/><span>SAP, WebSockets, DB</span></div>
+                   <div className="cb-step-text"><strong>Integrations & Sync</strong><br/><span>ERP, WebSockets, DB</span></div>
                  </div>
                  <div className="cb-line"></div>
                  <div className="cb-step">

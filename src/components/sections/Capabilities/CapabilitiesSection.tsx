@@ -57,7 +57,7 @@ export const CapabilitiesSection: React.FC = () => {
         step: 5,
         layer: '05',
         delay: 2700,
-        log: `[T+34ms] LAYER 05 (Integrations): SAP Business One Service Layer document #GRN-9402 created; Zebra label printed.`
+        log: `[T+34ms] LAYER 05 (Integrations): ERP service layer document #GRN-9402 created; Zebra label printed.`
       }
     ];
 

@@ -22,7 +22,9 @@
 
   /* ── Brand accent (locked) ── */
   --accent-orange: #ff4d1c;
-  --accent-orange-hover: #e03f10;
+  /* Darker button fill for WCAG AA contrast with white label text */
+  --accent-orange-btn: #c2410c;
+  --accent-orange-hover: #9a3409;
   --accent-orange-dim: rgba(255, 77, 28, 0.12);
   --accent-parchment: #bfaf9b;
 

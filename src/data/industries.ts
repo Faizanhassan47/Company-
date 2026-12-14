@@ -32,7 +32,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     title: 'Manufacturing & Industrial Operations',
     tagline: 'Connect factory floors, machine telemetry, and ERP production orders in real time.',
     heroHeadline: 'REAL-TIME SOFTWARE FOR MANUFACTURING & SHOP-FLOOR OPERATIONS.',
-    overview: 'Modern manufacturing facilities cannot afford information gaps between shop-floor machinery and executive ERP databases. Tekmora builds custom manufacturing intelligence systems, live production telemetry dashboards, and machine uptime trackers that connect directly with SAP Business One and industrial databases.',
+    overview: 'Modern manufacturing facilities cannot afford information gaps between shop-floor machinery and executive ERP databases. Tekmora builds custom manufacturing intelligence systems, live production telemetry dashboards, and machine uptime trackers that connect directly with ERP and industrial databases.',
     commonProblems: [
       {
         problem: 'Delayed Month-End Production Reporting',
@@ -53,8 +53,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         description: 'Overhead touchscreen monitors tracking live shift targets, completed unit counts, and real-time scrap percentages.'
       },
       {
-        title: 'SAP B1 Manufacturing Integration',
-        description: 'Automated synchronisation of Issue for Production and Receipt from Production records directly to SAP tables.'
+        title: 'ERP Manufacturing Integration',
+        description: 'Automated synchronisation of Issue for Production and Receipt from Production records directly to ERP tables.'
       },
       {
         title: 'Overall Equipment Effectiveness (OEE) Monitors',
@@ -107,7 +107,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         title: 'Real-Time ERP Goods Receipt Posting',
-        description: 'Direct API posting of verified Goods Receipt POs (GRPOs) directly into SAP Business One with rollback protection.'
+        description: 'Direct API posting of verified Goods Receipt POs (GRPOs) directly into ERP with rollback protection.'
       },
       {
         title: 'Barcode & Thermal Pallet Labeling',
@@ -123,7 +123,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         question: 'How do you handle partial shipments and split deliveries?',
-        answer: 'Our reconciliation engine flags quantity variances and allows receiving supervisors to create partial GRN entries while keeping the remaining PO balance open in SAP.'
+        answer: 'Our reconciliation engine flags quantity variances and allows receiving supervisors to create partial GRN entries while keeping the remaining PO balance open in ERP.'
       }
     ],
     metrics: [

@@ -2,7 +2,7 @@ import React from 'react';
 import './TrustMarquee.css';
 
 const TECHNOLOGIES = [
-  'React', 'Node.js', 'TypeScript', 'AWS', 'Python', 'SAP Business One',
+  'React', 'Node.js', 'TypeScript', 'AWS', 'Python', 'ERP',
   'PostgreSQL', 'Docker', 'Kubernetes', 'GraphQL', 'Next.js', 'Redis'
 ];
 

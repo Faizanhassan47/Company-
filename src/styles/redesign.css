@@ -76,13 +76,14 @@
 }
 
 .studio-btn {
-  background: var(--accent-orange);
+  background: var(--accent-orange-btn);
   color: #fff;
-  border: 1px solid var(--accent-orange);
+  border: 1px solid var(--accent-orange-btn);
 }
 
 .studio-btn:hover {
   background: var(--accent-orange-hover);
+  border-color: var(--accent-orange-hover);
   color: #fff;
 }
 

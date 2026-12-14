@@ -15,7 +15,7 @@ const CAPABILITIES = [
   'CRM / Opportunity Management',
   'Healthcare Applications',
   'Power BI Reporting',
-  'SAP B1 Integrations'
+  'ERP Integrations'
 ];
 
 export const CapabilitiesMapSection: React.FC = () => {

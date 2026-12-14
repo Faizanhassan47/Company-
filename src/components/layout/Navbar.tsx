@@ -26,7 +26,7 @@ const SERVICE_GROUPS = [
       { label: 'ERP & Operations', to: '/services/erp-operations-software' },
       { label: 'Warehouse Software', to: '/services/warehouse-management-systems' },
       { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' },
-      { label: 'Integrations', to: '/services/performance-scaling-cloud-devops' }
+      { label: 'Integrations', to: '/services/api-integration' }
     ]
   },
   {
