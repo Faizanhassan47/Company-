@@ -110,7 +110,7 @@ export const ArchitectureDiagram: React.FC = () => {
               id="sync" 
               icon={<Activity size={20} className="text-orange" />} 
               label="ERP Sync" 
-              sublabel="SAP Service Layer" 
+              sublabel="ERP Service Layer" 
               delay={0.8} 
             />
           </div>

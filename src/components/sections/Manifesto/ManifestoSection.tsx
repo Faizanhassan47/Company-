@@ -15,7 +15,7 @@ export const ManifestoSection: React.FC = () => {
     { name: 'React Native & Expo', tag: 'Cross-Platform' },
     { name: 'Node.js & Express', tag: 'REST APIs' },
     { name: 'Microsoft SQL Server', tag: 'Relational Core' },
-    { name: 'SAP Business One', tag: 'Service Layer' },
+    { name: 'ERP', tag: 'Service Layer' },
     { name: 'PostgreSQL', tag: 'ACID Data' },
     { name: 'Redis Cache', tag: 'Sub-ms Speed' },
     { name: 'SQLite Offline Sync', tag: 'Field DB' },

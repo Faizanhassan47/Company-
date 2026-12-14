@@ -24,7 +24,7 @@ const STATS: StatMetric[] = [
 ];
 
 const TECH_ECOSYSTEM: TechBadge[] = [
-  { name: 'SAP Business One', category: 'ERP / Service Layer', icon: <Server size={14} className="text-orange" /> },
+  { name: 'ERP', category: 'ERP / Service Layer', icon: <Server size={14} className="text-orange" /> },
   { name: 'Microsoft SQL Server', category: 'Enterprise Relational DB', icon: <Database size={14} className="text-orange" /> },
   { name: 'React 19 & Next.js', category: 'Core Web Platform', icon: <Cpu size={14} className="text-orange" /> },
   { name: 'React Native & Expo', category: 'iOS & Android Mobile', icon: <Smartphone size={14} className="text-orange" /> },

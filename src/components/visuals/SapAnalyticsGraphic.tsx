@@ -7,7 +7,7 @@ export const SapAnalyticsGraphic: React.FC = () => {
       <div className="plant-header">
         <div className="plant-info">
           <div className="plant-title font-mono">PLANT FLOOR TELEMETRY // LINE 01 - 04</div>
-          <div className="plant-sub text-secondary font-mono">SAP B1 LIVE READ-REPLICA // SYNC: 1s INTERVAL</div>
+          <div className="plant-sub text-secondary font-mono">ERP LIVE READ-REPLICA // SYNC: 1s INTERVAL</div>
         </div>
         <div className="live-oee-badge">
           <span className="oee-label font-mono">OVERALL OEE</span>

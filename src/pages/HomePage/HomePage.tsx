@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { buildFaqSchema, HOME_FAQS } from '../../data/aiSeo';
-import { TECH_EXPERTISE } from '../../data/company';
+import { COMPANY_CONTACT, ENGAGEMENT_MODELS, TECH_EXPERTISE, TRUST_QUOTES } from '../../data/company';
 import { ProjectPoster } from '../../components/studio/ProjectPosters';
 import { trackEvent } from '../../utils/analytics';
 import './HomePage.css';
@@ -12,8 +12,8 @@ const FEATURED = [
   {
     slug: 'warehouse-grn-automation',
     name: 'Warehouse GRN',
-    line: 'Receiving workflow with document intake, PO matching, exceptions, and SAP Business One commit.',
-    tag: 'Warehouse · SAP'
+    line: 'Receiving workflow with document intake, PO matching, exceptions, and ERP commit.',
+    tag: 'Warehouse · ERP'
   },
   {
     slug: 'dome-enterprise',
@@ -23,8 +23,8 @@ const FEATURED = [
   },
   {
     slug: 'sap-b1-production-dashboard',
-    name: 'SAP B1 Dashboard',
-    line: 'Production and inventory visibility pulled from SAP Business One into one operating view.',
+    name: 'Production Dashboard',
+    line: 'Production and inventory visibility pulled from the plant ERP into one operating view.',
     tag: 'Manufacturing'
   },
   {
@@ -53,7 +53,7 @@ const CAPABILITY_GROUPS = [
       { label: 'ERP & Operations', to: '/services/erp-operations-software' },
       { label: 'Warehouse Software', to: '/services/warehouse-management-systems' },
       { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' },
-      { label: 'Integrations', to: '/services/performance-scaling-cloud-devops' }
+      { label: 'Integrations', to: '/services/api-integration' }
     ]
   },
   {
@@ -122,8 +122,8 @@ export const HomePage: React.FC = () => {
   return (
     <main className="home-page corp-home" id="main-content">
       <SEOHead
-        title="Tekmora Solutions | Custom Software & App Development"
-        description="Custom software that solves real business problems — web apps, mobile apps, SaaS, WordPress, Shopify, and business systems. Discuss your project with Tekmora Solutions."
+        title="Tekmora Solutions | Custom Software Development Company"
+        description="Custom software development company for warehouse, field-service and operations teams. Web apps, mobile, SaaS, ERP systems and integrations."
         canonical="https://www.tekmorasolution.com/"
         jsonLd={buildFaqSchema(HOME_FAQS)}
       />
@@ -137,11 +137,11 @@ export const HomePage: React.FC = () => {
             tekmora<span>.</span>
           </p>
           <h1>
-            We turn complex requirements into{' '}
-            <span className="home-hero-accent">reliable software</span>
+            Custom software development company for{' '}
+            <span className="home-hero-accent">warehouse, field-service and operations teams</span>
           </h1>
           <p className="home-hero-lede">
-            From strategy and product design to engineering and cloud delivery, we help organisations build systems that match how they work — and stay ready to scale.
+            Tekmora designs and builds business systems, digital products and integrations around how your organisation actually works — from receiving floors and plant dashboards to field apps and SaaS platforms.
           </p>
           <div className="home-hero-actions">
             <Link
@@ -167,7 +167,7 @@ export const HomePage: React.FC = () => {
           <div className="home-hero-rail-track">
             <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
               <img
-                src="/images/marketing/hero/software-workspace-editorial.jpg"
+                src="/images/marketing/hero/software-workspace-editorial.webp"
                 alt=""
                 width={800}
                 height={1100}
@@ -176,7 +176,7 @@ export const HomePage: React.FC = () => {
             </figure>
             <figure className="home-hero-shot home-hero-shot--mid">
               <img
-                src="/images/marketing/hero/engineering-team-collaboration.jpg"
+                src="/images/marketing/hero/engineering-team-collaboration.webp"
                 alt=""
                 width={1200}
                 height={900}
@@ -185,7 +185,7 @@ export const HomePage: React.FC = () => {
             </figure>
             <figure className="home-hero-shot home-hero-shot--center">
               <img
-                src="/images/marketing/hero/collaboration-planning-board.jpg"
+                src="/images/marketing/hero/collaboration-planning-board.webp"
                 alt=""
                 width={1200}
                 height={900}
@@ -194,7 +194,7 @@ export const HomePage: React.FC = () => {
             </figure>
             <figure className="home-hero-shot home-hero-shot--mid">
               <img
-                src="/images/marketing/hero/team-workspace-natural-light.jpg"
+                src="/images/marketing/hero/team-workspace-natural-light.webp"
                 alt=""
                 width={1800}
                 height={1200}
@@ -203,7 +203,7 @@ export const HomePage: React.FC = () => {
             </figure>
             <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
               <img
-                src="/images/marketing/hero/workshop-collaboration.jpg"
+                src="/images/marketing/hero/workshop-collaboration.webp"
                 alt=""
                 width={1200}
                 height={900}
@@ -307,6 +307,73 @@ export const HomePage: React.FC = () => {
                 <h3>{item.label}</h3>
                 <p>{item.text}</p>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-trust section section-border-top">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="corp-kicker">Trust signals</p>
+              <h2>What delivery looks like in practice.</h2>
+              <p className="section-lede">
+                Short notes drawn from shipped project write-ups — not invented star ratings.
+              </p>
+            </div>
+          </div>
+          <div className="home-trust-grid">
+            {TRUST_QUOTES.map(item => (
+              <blockquote key={item.project} className="home-trust-card">
+                <p>“{item.quote}”</p>
+                <footer>
+                  <cite>{item.role}</cite>
+                  <span>{item.project}</span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+          <ul className="home-trust-contact">
+            <li>
+              <a href={`mailto:${COMPANY_CONTACT.email}`}>{COMPANY_CONTACT.email}</a>
+            </li>
+            {COMPANY_CONTACT.phone ? (
+              <li>
+                <a href={`tel:${COMPANY_CONTACT.phoneTel}`}>{COMPANY_CONTACT.phone}</a>
+              </li>
+            ) : null}
+            {COMPANY_CONTACT.location ? <li>{COMPANY_CONTACT.location}</li> : null}
+            <li>
+              <a href={COMPANY_CONTACT.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="home-engagement section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="corp-kicker">Engagement models</p>
+              <h2>How teams usually work with us.</h2>
+              <p className="section-lede">
+                Fixed-scope projects, ongoing retainers, and white-label capacity for agencies — pick the model that matches the work.
+              </p>
+            </div>
+            <Link to="/agency-partners" className="corp-text-link">
+              Agency partnerships
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="home-engagement-grid">
+            {ENGAGEMENT_MODELS.map(item => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
             ))}
           </div>
         </div>

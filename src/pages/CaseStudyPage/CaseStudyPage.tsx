@@ -6,6 +6,7 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { ProjectVisual, TechLogos } from '../../components/studio/ProductMockups';
 import { trackEvent } from '../../utils/analytics';
 import { ORGANIZATION_ID, WEBSITE_ID } from '../../data/aiSeo';
+import { clipMetaDescription } from '../../utils/metaDescription';
 import './CaseStudyPage.css';
 
 const TABS = ['Overview', 'Challenge', 'Solution', 'Features', 'Engineering', 'Outcome'] as const;
@@ -27,35 +28,35 @@ const FEATURED: Record<string, { name: string; category: string; summary: string
   },
   'warehouse-grn-automation': {
     name: 'Warehouse GRN',
-    category: 'Warehouse receiving and SAP integration',
-    summary: 'Document intake, purchase-order matching, batch checks, and verified SAP Business One commits.',
-    tags: ['Receiving', 'SAP B1', 'Exceptions'],
+    category: 'Warehouse receiving and ERP integration',
+    summary: 'Document intake, purchase-order matching, batch checks, and verified ERP commits.',
+    tags: ['Receiving', 'ERP', 'Exceptions'],
     overview:
-      'Selected warehouse work for a logistics-style receiving process: replace paper GRN checks with a structured dock workflow that matches deliveries to open purchase orders and commits verified receipts into SAP Business One.',
+      'Selected warehouse work for a logistics-style receiving process: replace paper GRN checks with a structured dock workflow that matches deliveries to open purchase orders and commits verified receipts into ERP.',
     challenge:
-      'Dock teams compared vendor documents to open SAP purchase orders by hand. That slowed receiving, increased batch-entry mistakes, and delayed inventory visibility.',
+      'Dock teams compared vendor documents to open ERP purchase orders by hand. That slowed receiving, increased batch-entry mistakes, and delayed inventory visibility.',
     solution:
-      'A receiving console and automation pipeline for document intake, PO matching, exception review, batch checks, and SAP commit only after validation.',
+      'A receiving console and automation pipeline for document intake, PO matching, exception review, batch checks, and ERP commit only after validation.',
     stats: [
       { value: 'Receiving', label: 'Focus' },
-      { value: 'SAP B1', label: 'Integration' },
+      { value: 'ERP', label: 'Integration' },
       { value: 'GRN + PO', label: 'Workflow' }
     ]
   },
   'sap-b1-production-dashboard': {
-    name: 'SAP B1 Dashboard',
+    name: 'ERP Dashboard',
     category: 'Manufacturing visibility',
-    summary: 'Operational dashboard connected to SAP Business One production and inventory data.',
-    tags: ['SAP B1', 'Dashboards', 'Operations'],
+    summary: 'Operational dashboard connected to ERP production and inventory data.',
+    tags: ['ERP', 'Dashboards', 'Operations'],
     overview:
-      'Selected manufacturing visibility work: surface production and inventory status from SAP Business One in a practical dashboard instead of assembling status from exports.',
+      'Selected manufacturing visibility work: surface production and inventory status from ERP in a practical dashboard instead of assembling status from exports.',
     challenge:
-      'Managers needed production and inventory status without waiting on manual spreadsheet exports from SAP.',
+      'Managers needed production and inventory status without waiting on manual spreadsheet exports from ERP.',
     solution:
-      'A dashboard layer that reads the required SAP Business One data and presents the operating view teams needed day to day.',
+      'A dashboard layer that reads the required ERP data and presents the operating view teams needed day to day.',
     stats: [
       { value: 'Visibility', label: 'Focus' },
-      { value: 'SAP B1', label: 'Source' },
+      { value: 'ERP', label: 'Source' },
       { value: 'Dashboard', label: 'Delivery' }
     ]
   }
@@ -73,12 +74,12 @@ const shortName = (project: CaseStudy) => FEATURED[project.slug]?.name ?? projec
 const CASE_STUDY_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
   'warehouse-grn-automation': [
     { to: '/services/warehouse-management-systems', label: 'Warehouse management software services' },
-    { to: '/services/sap-business-one-integration', label: 'SAP Business One integration services' },
+    { to: '/services/sap-business-one-integration', label: 'ERP integration services' },
     { to: '/insights/how-to-plan-a-warehouse-management-system', label: 'Warehouse management system planning guide' }
   ],
   'sap-b1-production-dashboard': [
     { to: '/services/data-bi-analytics', label: 'Business intelligence and data analytics services' },
-    { to: '/services/sap-business-one-integration', label: 'SAP Business One integration services' },
+    { to: '/services/sap-business-one-integration', label: 'ERP integration services' },
     { to: '/insights/building-operational-dashboards-with-sql-server-data', label: 'Operational dashboards with SQL Server data' }
   ],
   'dome-enterprise': [
@@ -154,7 +155,7 @@ export const CaseStudyPage: React.FC = () => {
     <main className="case-page" id="main-content">
       <SEOHead
         title={`${project.title} — Case Study | Tekmora`}
-        description={`${project.title}: ${project.tagline} See the requirements, implementation approach, and development decisions.`}
+        description={clipMetaDescription(`${project.title}: ${project.tagline}`)}
         canonical={`https://www.tekmorasolution.com/work/${project.slug}`}
         image={project.imageUrl}
         jsonLd={caseStudySchema}

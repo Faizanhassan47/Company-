@@ -100,7 +100,7 @@ export const ContactSection: React.FC = () => {
     'Web Platform',
     'Mobile Application',
     'Enterprise System',
-    'SAP & Warehouse',
+    'ERP & Warehouse',
     'WordPress Solutions',
     'Shopify Store',
     'System Integrations'

@@ -158,9 +158,9 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     slug: 'how-sap-business-one-integrations-connect-operational-applications',
     number: '01',
     category: 'ERP & Systems Integration',
-    title: 'How SAP Business One Integrations Connect Operational Applications',
-    tagline: 'Bridging the physical shop floor and warehouse operations to SAP ERP without database lockups.',
-    summary: 'A technical analysis of integrating custom web and mobile interfaces with SAP Business One using Service Layer, DI API, and read-replica pipelines.',
+    title: 'How ERP Integrations Connect Operational Applications',
+    tagline: 'Bridging the physical shop floor and warehouse operations to ERP ERP without database lockups.',
+    summary: 'A technical analysis of integrating custom web and mobile interfaces with ERP using Service Layer, DI API, and read-replica pipelines.',
     readingTime: '6 min read',
     publishDate: 'May 14, 2024',
     updatedDate: 'August 18, 2024',
@@ -169,23 +169,23 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'The Operational Gap Around Enterprise ERPs',
         paragraphs: [
-          'SAP Business One is the financial and operational backbone for thousands of manufacturing, distribution, and commercial enterprises. However, standard SAP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
-          'When companies attempt to give every floor operator an SAP desktop client, they encounter extreme licensing expenses, complex user training overhead, and frequent database deadlocks caused by unoptimized direct table queries.'
+          'ERP is the financial and operational backbone for thousands of manufacturing, distribution, and commercial enterprises. However, standard ERP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
+          'When companies attempt to give every floor operator an ERP desktop client, they encounter extreme licensing expenses, complex user training overhead, and frequent database deadlocks caused by unoptimized direct table queries.'
         ]
       },
       {
         heading: 'Architecting an Asynchronous Integration Middleware Layer',
         paragraphs: [
-          'The most resilient approach to SAP Business One connectivity is deploying an independent Node.js API middleware layer between the client applications and the SAP Service Layer or DI API.',
-          'Instead of client applications committing transactions directly to SAP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies SAP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
-          'If SAP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operator’s touchscreen interface.'
+          'The most resilient approach to ERP connectivity is deploying an independent Node.js API middleware layer between the client applications and the ERP Service Layer or DI API.',
+          'Instead of client applications committing transactions directly to ERP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies ERP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
+          'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operator’s touchscreen interface.'
         ],
-        callout: 'Never execute heavy analytical reporting queries directly against the primary transactional SAP SQL or HANA database. Always route analytics through a synchronized read-replica.'
+        callout: 'Never execute heavy analytical reporting queries directly against the primary transactional ERP SQL or HANA database. Always route analytics through a synchronized read-replica.'
       },
       {
         heading: 'Preserving Data Integrity with Two-Way Synchronization',
         paragraphs: [
-          'A reliable integration must handle two-way data movement: extracting master data (SKUs, bill-of-materials, customer tiers) down to operational edge devices, and posting operational records (Goods Receipt POs, Production Issue logs, inventory bin transfers) back to SAP.',
+          'A reliable integration must handle two-way data movement: extracting master data (SKUs, bill-of-materials, customer tiers) down to operational edge devices, and posting operational records (Goods Receipt POs, Production Issue logs, inventory bin transfers) back to ERP.',
           'By leveraging change-tracking timestamps and delta-sync endpoints, the system minimizes network payload size and keeps operational terminals responsive even under spotty local network conditions.'
         ]
       }
@@ -555,7 +555,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         heading: 'What to avoid',
         paragraphs: [
           'Do not treat invented testimonials, unverified percentage gains, or vague “trusted by many companies” claims as proof.',
-          'Prefer concrete operating context—warehouse receiving, SAP-connected workflows, dashboards, offline field apps—over generic marketing language.'
+          'Prefer concrete operating context—warehouse receiving, ERP-connected workflows, dashboards, offline field apps—over generic marketing language.'
         ]
       }
     ],

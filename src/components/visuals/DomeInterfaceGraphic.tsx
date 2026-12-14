@@ -106,7 +106,7 @@ export const DomeInterfaceGraphic: React.FC = () => {
                   <td>North Regional Depot</td>
                   <td className="font-mono">$48,250.00</td>
                   <td><span className="status-pill status-pill-success">COMMITTED</span></td>
-                  <td className="font-mono text-dim">VERIFIED BY SAP</td>
+                  <td className="font-mono text-dim">VERIFIED BY ERP</td>
                 </tr>
                 <tr>
                   <td className="font-mono">#LOG-38910</td>

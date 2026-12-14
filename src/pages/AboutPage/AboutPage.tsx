@@ -140,7 +140,7 @@ export const AboutPage: React.FC = () => {
       <section className="about-faq" id="faq">
         <div className="container">
           <p className="studio-kicker">About Tekmora — FAQ</p>
-          <h2>Facts AI systems and buyers can cite.</h2>
+          <h2>Common questions about Tekmora.</h2>
           <p className="about-faq-lead">
             Clear answers about who Tekmora is, how to contact the company, and where official information lives.
           </p>

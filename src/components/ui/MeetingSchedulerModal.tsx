@@ -18,7 +18,7 @@ const CALL_TYPES = [
   },
   {
     id: 'erp',
-    title: 'SAP & ERP Migration Consultation',
+    title: 'ERP & ERP Migration Consultation',
     desc: 'Discuss Service Layer, automated GRN, warehouse sync, and legacy integrations.'
   },
   {

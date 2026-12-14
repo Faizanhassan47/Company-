@@ -10,17 +10,18 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { buildServiceSchema } from '../../data/aiSeo';
 import { trackEvent } from '../../utils/analytics';
 import { toDisplayHeadline } from '../../utils/copyFormat';
+import { clipMetaDescription } from '../../utils/metaDescription';
 import './ServiceDetailPage.css';
 
 const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
   'sap-business-one-integration': [
-    { to: '/services/sap-b1-integration', label: 'SAP Business One automation and extension work' },
-    { to: '/insights/how-sap-business-one-integrations-connect-operational-applications', label: 'How SAP Business One integrations connect operational applications' },
-    { to: '/work/sap-b1-production-dashboard', label: 'SAP Business One production dashboard case study' }
+    { to: '/services/sap-b1-integration', label: 'ERP automation and extension work' },
+    { to: '/insights/how-sap-business-one-integrations-connect-operational-applications', label: 'How ERP integrations connect operational applications' },
+    { to: '/work/sap-b1-production-dashboard', label: 'ERP production dashboard case study' }
   ],
   'sap-b1-integration': [
-    { to: '/services/sap-business-one-integration', label: 'Broader SAP Business One integration services' },
-    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN and SAP integration case study' }
+    { to: '/services/sap-business-one-integration', label: 'Broader ERP integration services' },
+    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN and ERP integration case study' }
   ],
   'warehouse-management-systems': [
     { to: '/services/erp-wms-development', label: 'ERP and WMS platform development' },
@@ -39,7 +40,7 @@ const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = 
   ],
   'data-bi-analytics': [
     { to: '/services/internal-tools-dashboards', label: 'Operational dashboards and internal tools' },
-    { to: '/work/sap-b1-production-dashboard', label: 'SAP Business One dashboard case study' }
+    { to: '/work/sap-b1-production-dashboard', label: 'ERP dashboard case study' }
   ],
   'custom-software-development': [
     { to: '/insights/custom-software-vs-off-the-shelf', label: 'Custom software versus off-the-shelf systems' },
@@ -142,7 +143,7 @@ export const ServiceDetailPage: React.FC = () => {
     <main className="service-detail-page" id="main-content">
       <SEOHead
         title={`${service.title} — Tekmora Solutions`}
-        description={service.overview}
+        description={clipMetaDescription(service.shortDesc)}
         canonical={`https://www.tekmorasolution.com/services/${service.slug}`}
         type="service"
         jsonLd={faqJsonLd ? [serviceJsonLd, faqJsonLd] : serviceJsonLd}
@@ -157,11 +158,18 @@ export const ServiceDetailPage: React.FC = () => {
               <span>All Services</span>
             </Link>
             <span className="sd-divider">//</span>
-            <span className="sd-cat-label">{service.category.replace('-', ' ')}</span>
+            <span className="sd-cat-label">
+              {{
+                'ai-automation': 'Automation',
+                'saas-modernization': 'Products & platforms',
+                'enterprise-cloud': 'Operations systems',
+                'security-systems': 'Security'
+              }[service.category] || 'Services'}
+            </span>
           </div>
 
           <div className="sd-header-content">
-            <span className="sd-kicker">Service {service.number}</span>
+            <span className="sd-kicker">Tekmora service</span>
             <h1 className="sd-title">{toDisplayHeadline(service.heroHeadline)}</h1>
             <p className="sd-tagline">{service.tagline}</p>
             <p className="sd-overview">{service.overview}</p>

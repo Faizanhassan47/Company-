@@ -53,8 +53,8 @@ const SHOWCASE: Record<string, { name: string; category: string; summary: string
   'warehouse-grn-automation': {
     name: 'WPS',
     category: 'Warehouse production',
-    summary: 'Scan and track on the floor, with a production dashboard connected to SAP.',
-    tags: ['React', 'Node.js', 'SAP']
+    summary: 'Scan and track on the floor, with a production dashboard connected to ERP.',
+    tags: ['React', 'Node.js', 'ERP']
   },
   shoestops: {
     name: 'Shoestops',

@@ -5,7 +5,7 @@ import { Link2 } from 'lucide-react';
 import './IntegrationsSection.css';
 
 const INTEGRATIONS = [
-  'SAP Business One',
+  'ERP',
   'REST APIs',
   'SQL Server',
   'Power BI',
@@ -51,7 +51,7 @@ export const IntegrationsSection: React.FC = () => {
           variants={fadeInUp}
         >
           <div className="iv-sources">
-            <div className="iv-node">ERP / SAP</div>
+            <div className="iv-node">ERP / ERP</div>
             <div className="iv-node">CRM / SaaS</div>
             <div className="iv-node">Hardware / Devices</div>
             <div className="iv-node">Legacy Data</div>

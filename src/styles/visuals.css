@@ -745,7 +745,7 @@
 .sap-timestamp { font-size: 8px; }
 .sap-badge-sync { font-size: 8px; color: #27c93f; display: flex; align-items: center; gap: 4px; margin-top: 4px; }
 
-/* SAP Analytics Graphic */
+/* Production analytics graphic */
 .sap-analytics-graphic {
   padding: 20px;
 }

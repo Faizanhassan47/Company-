@@ -77,12 +77,12 @@ export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     layer: 'Integrations & Enterprise ERP',
     focus: 'Safe two-way communication with enterprise backbones and third-party systems.',
     technologies: [
-      { name: 'SAP Business One', verifiedUse: 'DI API & Service Layer ERP connectivity', type: 'integration' },
+      { name: 'ERP', verifiedUse: 'DI API & Service Layer ERP connectivity', type: 'integration' },
       { name: 'WooCommerce', verifiedUse: 'Custom e-commerce platforms & payment APIs', type: 'integration' },
       { name: 'Hardware APIs', verifiedUse: 'Barcode scanners, thermal printers, mobile GPS', type: 'integration' }
     ],
     responsibilities: [
-      'Automated Goods Receipt (GRPO) posting to SAP',
+      'Automated Goods Receipt (GRPO) posting to ERP',
       'Production order sync and inventory reconciliation',
       'Payment gateway and external logistics webhooks'
     ]

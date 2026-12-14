@@ -349,14 +349,15 @@ img {
 }
 
 .btn-orange {
-  background-color: var(--accent-orange);
-  color: #111114;
-  border-color: var(--accent-orange);
+  background-color: var(--accent-orange-btn);
+  color: #fff;
+  border-color: var(--accent-orange-btn);
 }
 
 .btn-orange:hover {
   background-color: var(--accent-orange-hover);
   border-color: var(--accent-orange-hover);
+  color: #fff;
   transform: translateY(-2px);
 }
 
