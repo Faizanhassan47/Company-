@@ -15,7 +15,16 @@ const FILTERS = [
   { id: 'ecommerce', label: 'E-commerce' }
 ] as const;
 
-const FEATURED = ['dome-enterprise', 'citi-books-platform', 'glucotrack-cgm', 'matrix-field-service', 'quran-ayat-app', 'fitness-mobile-app', 'warehouse-grn-automation'];
+const FEATURED = [
+  'islamabad-prime-builders',
+  'dome-enterprise',
+  'citi-books-platform',
+  'glucotrack-cgm',
+  'matrix-field-service',
+  'quran-ayat-app',
+  'fitness-mobile-app',
+  'warehouse-grn-automation'
+];
 
 const matches = (project: CaseStudy, filter: string) => {
   if (filter === 'all') return true;
@@ -25,63 +34,12 @@ const matches = (project: CaseStudy, filter: string) => {
   return ['enterprise', 'warehouse-sap', 'company-websites', 'business-platforms'].includes(project.filterCategory);
 };
 
-const SHOWCASE: Record<string, { name: string; category: string; summary: string; tags: string[] }> = {
-  'dome-enterprise': {
-    name: 'DOME',
-    category: 'Business operations and reporting',
-    summary: 'A system involving operational workflows, access permissions, audit trails, and reporting functionality.',
-    tags: ['Operations', 'Permissions', 'Reporting']
-  },
-  'matrix-field-service': {
-    name: 'Matrix',
-    category: 'Field service app',
-    summary: 'Jobs, live tracking, equipment scan and support chat for technicians in the field.',
-    tags: ['React Native', 'Expo', 'TypeScript']
-  },
-  'quran-ayat-app': {
-    name: 'Ayat',
-    category: 'Quran companion',
-    summary: 'A mobile companion for surah library, audio, qibla, prayer times and tasbeeh.',
-    tags: ['React Native', 'Expo', 'Audio']
-  },
-  'fitness-mobile-app': {
-    name: 'Fitness',
-    category: 'Workout app',
-    summary: 'Workout plans, weekly progress and activity tracking on mobile.',
-    tags: ['Workouts', 'Progress', 'Activity']
-  },
-  'warehouse-grn-automation': {
-    name: 'WPS',
-    category: 'Warehouse production',
-    summary: 'Scan and track on the floor, with a production dashboard connected to ERP.',
-    tags: ['React', 'Node.js', 'ERP']
-  },
-  shoestops: {
-    name: 'Shoestops',
-    category: 'E-commerce Platform',
-    summary: 'A modern e-commerce platform for footwear with fast search, secure checkout and a seamless user experience.',
-    tags: ['Next.js', 'Node.js', 'PostgreSQL']
-  },
-  'citi-books-platform': {
-    name: 'Citi Books',
-    category: 'Commerce storefront',
-    summary: 'A store for books, art supplies, school supplies and office tools, with search, categories and a cart.',
-    tags: ['Catalog', 'Search', 'Cart']
-  },
-  'glucotrack-cgm': {
-    name: 'GlucoTrack',
-    category: 'Glucose monitoring app',
-    summary: 'A patient app for live readings, sensor pairing and a clinical record.',
-    tags: ['.NET MAUI', 'ASP.NET', 'BLE']
-  }
-};
-
-const present = (project: CaseStudy) => SHOWCASE[project.slug] ?? {
+const present = (project: CaseStudy) => ({
   name: project.title,
   category: project.category,
   summary: project.tagline,
-  tags: project.technologies.slice(0, 4)
-};
+  tags: project.technologies.slice(0, 5).filter(Boolean)
+});
 
 export const WorkPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<(typeof FILTERS)[number]['id']>('all');

@@ -239,7 +239,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'ERP & Database Event Connectors',
-        description: 'Bi-directional webhooks and message queues connecting OpenAI, Claude, and open-source models directly to ERP, PostgreSQL, and SQL Server.'
+        description: 'Bi-directional webhooks and message queues connecting OpenAI, Claude, and open-source models directly to ERP, , and SQL Server.'
       },
       {
         title: 'Token Cost & Latency Governance',
@@ -254,7 +254,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { category: 'AI Frameworks', items: ['LangChain', 'LangGraph', 'LlamaIndex', 'OpenAI API', 'Anthropic Claude API'] },
       { category: 'Orchestration & Queues', items: ['BullMQ', 'Temporal.io', 'n8n', 'Redis Streams'] },
       { category: 'Validation & Schemas', items: ['Zod', 'Pydantic', 'JSON Schema', 'Instructor'] },
-      { category: 'Databases & Caching', items: ['PostgreSQL', 'Redis', 'pgvector', 'ClickHouse'] }
+      { category: 'Databases & Caching', items: ['', 'Redis', 'pgvector', 'ClickHouse'] }
     ],
     developmentProcess: [
       { phase: '01', name: 'Workflow & Bottleneck Audit', description: 'We map repetitive human tasks, operational data flows, and measure target cycle-time reductions.' },
@@ -315,7 +315,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     technicalStack: [
       { category: 'Product surface', items: ['React', 'Next.js', 'TypeScript'] },
-      { category: 'Application services', items: ['Node.js', 'REST APIs', 'PostgreSQL'] },
+      { category: 'Application services', items: ['Node.js', 'REST APIs', ''] },
       { category: 'Product operations', items: ['Auth', 'Roles', 'Billing integrations'] },
       { category: 'Delivery', items: ['Cloud deployment', 'CI/CD', 'Monitoring'] }
     ],
@@ -389,7 +389,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     technicalStack: [
       { category: 'Agent Frameworks', items: ['LangGraph', 'CrewAI', 'AutoGen', 'OpenAI Assistants API'] },
       { category: 'Execution & Sandboxing', items: ['Docker Sandboxes', 'Node.js Workers', 'Python Microservices'] },
-      { category: 'State & Memory', items: ['Redis', 'PostgreSQL', 'Vector Memory (pgvector)'] },
+      { category: 'State & Memory', items: ['Redis', '', 'Vector Memory (pgvector)'] },
       { category: 'Monitoring & Telemetry', items: ['LangSmith', 'OpenTelemetry', 'Structured Winston Logs'] }
     ],
     developmentProcess: [
@@ -450,7 +450,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       }
     ],
     technicalStack: [
-      { category: 'Vector Stores', items: ['pgvector (PostgreSQL)', 'Pinecone', 'Qdrant', 'Milvus'] },
+      { category: 'Vector Stores', items: ['pgvector ()', 'Pinecone', 'Qdrant', 'Milvus'] },
       { category: 'Embedding & Re-Ranking', items: ['OpenAI text-embedding-3', 'Cohere Rerank', 'HuggingFace Embeddings'] },
       { category: 'RAG Frameworks', items: ['LlamaIndex', 'LangChain', 'Unstructured.io', 'PDFPlumber'] },
       { category: 'Security & Auth', items: ['Row-Level Security', 'SAML SSO', 'AES-256 Encryption'] }
@@ -501,7 +501,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'Row-Level Tenant Isolation (RLS)',
-        description: 'PostgreSQL Row-Level Security policies enforced at the database engine level, making cross-tenant data leakage mathematically impossible.'
+        description: ' Row-Level Security policies enforced at the database engine level, making cross-tenant data leakage mathematically impossible.'
       },
       {
         title: 'Cryptographic Transaction Audit Logs',
@@ -515,7 +515,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     technicalStack: [
       { category: 'Identity & SSO', items: ['WorkOS', 'Auth0', 'Microsoft Entra ID', 'SAML 2.0', 'OIDC'] },
       { category: 'Authorization Engines', items: ['Opa / Rego', 'Cerbos', 'CASL', 'Custom SQL RLS'] },
-      { category: 'Data Protection', items: ['PostgreSQL RLS', 'pgcrypto', 'KMS Envelope Encryption', 'Argon2id'] },
+      { category: 'Data Protection', items: [' RLS', 'pgcrypto', 'KMS Envelope Encryption', 'Argon2id'] },
       { category: 'Compliance & Audit', items: ['OpenTelemetry', 'CloudWatch Logs', 'Structured Audit Tables'] }
     ],
     developmentProcess: [
@@ -528,7 +528,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     faqs: [
       {
         question: 'Why is application-level authorization check not enough for multi-tenant systems?',
-        answer: 'Application-level checks can be missed. PostgreSQL Row-Level Security can add a database-enforced policy boundary, but it still requires correct policy design, testing, connection context, and operational review.'
+        answer: 'Application-level checks can be missed.  Row-Level Security can add a database-enforced policy boundary, but it still requires correct policy design, testing, connection context, and operational review.'
       },
       {
         question: 'Can you implement SCIM for automated user onboarding and deprovisioning?',
@@ -710,7 +710,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     technicalStack: [
       { category: 'Application', items: ['React', 'TypeScript'] },
-      { category: 'Data', items: ['PostgreSQL', 'SQL Server', 'REST APIs'] },
+      { category: 'Data', items: ['', 'SQL Server', 'REST APIs'] },
       { category: 'Reporting', items: ['Charts', 'Tables', 'Exports'] }
     ],
     developmentProcess: [
@@ -1017,7 +1017,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     technicalStack: [
       { category: 'Frontend', items: ['React', 'Next.js', 'TypeScript'] },
       { category: 'Backend & APIs', items: ['Node.js', 'REST APIs'] },
-      { category: 'Data', items: ['PostgreSQL', 'SQL Server'] },
+      { category: 'Data', items: ['', 'SQL Server'] },
       { category: 'Delivery', items: ['Cloud deployment', 'CI/CD'] }
     ],
     developmentProcess: [
@@ -1163,7 +1163,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     technicalStack: [
       { category: 'Enterprise UI', items: ['React', 'TypeScript', 'Tailwind CSS', 'Virtualized Grids'] },
       { category: 'Backend Engine', items: ['Node.js', 'Express', 'C# / .NET (when needed)', 'REST APIs'] },
-      { category: 'Data Architecture', items: ['Microsoft SQL Server', 'PostgreSQL', 'Redis Caching'] },
+      { category: 'Data Architecture', items: ['Microsoft SQL Server', '', 'Redis Caching'] },
       { category: 'Infrastructure', items: ['Docker', 'On-Premise IIS', 'Azure', 'Linux Servers'] }
     ],
     developmentProcess: [
@@ -1304,7 +1304,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     technicalStack: [
       { category: 'Application', items: ['React', 'TypeScript', 'Touch-friendly web UI'] },
-      { category: 'Backend', items: ['Node.js', 'SQL Server', 'PostgreSQL', 'REST APIs'] },
+      { category: 'Backend', items: ['Node.js', 'SQL Server', '', 'REST APIs'] },
       { category: 'Operations', items: ['Document parsing', 'Barcode workflows', 'Queue-based processing'] }
     ],
     developmentProcess: [
@@ -1580,7 +1580,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     technicalStack: [
       { category: 'Application', items: ['React', 'TypeScript', 'Node.js'] },
-      { category: 'Data', items: ['SQL Server', 'PostgreSQL', 'REST APIs'] },
+      { category: 'Data', items: ['SQL Server', '', 'REST APIs'] },
       { category: 'Operations features', items: ['RBAC', 'Workflows', 'Reporting', 'Audit logging'] }
     ],
     developmentProcess: [
@@ -1791,7 +1791,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     overview:
       'This specialist page is for engineering teams that need SAP Business One Service Layer or DI API middleware: validated document creation, inventory sync, portal pricing/stock reads, retries, and observable failures. For warehouse receiving UIs and plant-floor SAP outcomes, start with SAP Business One Operational Integration.',
     architectureApproach:
-      'Middleware that caches SAP Business One reads in Redis/PostgreSQL where appropriate, so portals and scanners do not overwhelm the Service Layer while write paths stay validated and idempotent.',
+      'Middleware that caches SAP Business One reads in Redis/ where appropriate, so portals and scanners do not overwhelm the Service Layer while write paths stay validated and idempotent.',
     keyCapabilities: [
       { title: 'Service Layer API integration', description: 'Secure, high-performance communication with SAP Business One Service Layer.' },
       { title: 'B2B portal data access', description: 'Customer portals reading real-time SAP pricing and stock.' },
@@ -1876,7 +1876,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Data & BI',
     heroHeadline: 'ACTIONABLE BUSINESS INTELLIGENCE.',
     overview: 'We build data pipelines that combine approved data sources into governed reporting models. We design Power BI dashboards and custom analytical portals that help authorized users review defined KPIs with documented refresh behavior.',
-    architectureApproach: 'ELT pipelines using dbt to transform raw data in a data warehouse (Snowflake/PostgreSQL), feeding optimized materialized views into BI tools or custom React dashboards.',
+    architectureApproach: 'ELT pipelines using dbt to transform raw data in a data warehouse (Snowflake/), feeding optimized materialized views into BI tools or custom React dashboards.',
     keyCapabilities: [
       { title: 'Data Warehousing', description: 'Centralizing data from ERPs, CRMs, and APIs.' },
       { title: 'Power BI Development', description: 'Designing interactive, high-performance BI reports.' },
@@ -1884,7 +1884,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     technicalStack: [
       { category: 'Data Engineering', items: ['dbt', 'Airflow', 'Python'] },
-      { category: 'Warehousing & BI', items: ['PostgreSQL', 'Snowflake', 'Power BI', 'Metabase'] }
+      { category: 'Warehousing & BI', items: ['', 'Snowflake', 'Power BI', 'Metabase'] }
     ],
     developmentProcess: [
       { phase: '01', name: 'Metric Definition', description: 'Identifying the core KPIs that actually drive business decisions.' },

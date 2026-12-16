@@ -16,7 +16,7 @@ export const ManifestoSection: React.FC = () => {
     { name: 'Node.js & Express', tag: 'REST APIs' },
     { name: 'Microsoft SQL Server', tag: 'Relational Core' },
     { name: 'ERP', tag: 'Service Layer' },
-    { name: 'PostgreSQL', tag: 'ACID Data' },
+    { name: '', tag: 'ACID Data' },
     { name: 'Redis Cache', tag: 'Sub-ms Speed' },
     { name: 'SQLite Offline Sync', tag: 'Field DB' },
     { name: 'Tailwind CSS', tag: 'Design Tokens' },

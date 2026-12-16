@@ -9,7 +9,7 @@ const standards = [
   { icon: Unlock, value: 'Zero', title: 'Vendor Lock-In', text: 'Portable architecture built with proven, maintainable technologies.' },
 ];
 
-const stack = ['React', 'TypeScript', '.NET', 'Node.js', 'PostgreSQL', 'SQL Server', 'ERP', 'AWS', 'Docker'];
+const stack = ['React', 'TypeScript', '.NET', 'Node.js', '', 'SQL Server', 'ERP', 'AWS', 'Docker'];
 
 export const OperationalAssuranceSection: React.FC = () => (
   <section className="operational-assurance-section">

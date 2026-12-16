@@ -47,8 +47,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'GlucoTrack CGM Platform',
     client: 'Healthcare & Medical Devices',
     tagline: 'A Continuous Glucose Monitoring (CGM) platform containing a mobile app, web API, and BLE hardware simulator.',
-    imageUrl: '/projects/glucotrack-phones.jpg',
-    thumbnailUrl: '/projects/glucotrack-phones.jpg',
+    imageUrl: '/projects/glucotrack-phones.png',
+    thumbnailUrl: '/projects/glucotrack-phones.png',
     category: 'Healthcare & Mobile Platform',
     filterCategory: 'healthcare',
     portfolioKind: 'selected',
@@ -102,8 +102,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'DOME — Operations Software',
     client: 'Internal product case study',
     tagline: 'Operations software case study: workflows, role-based access, audit trails, and reporting in one system.',
-    imageUrl: '/projects/dome.jpg',
-    thumbnailUrl: '/projects/dome.jpg',
+    imageUrl: '/projects/dome.png',
+    thumbnailUrl: '/projects/dome.png',
     category: 'Business operations and reporting',
     filterCategory: 'enterprise',
     portfolioKind: 'internal',
@@ -166,15 +166,15 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Matrix Field Service Application',
     client: 'Field Operations & Equipment Maintenance',
     tagline: 'A field-service mobile application supporting technicians, customers and operational teams.',
-    imageUrl: '/projects/matrix.jpg',
-    thumbnailUrl: '/projects/matrix.jpg',
+    imageUrl: '/projects/matrix.png',
+    thumbnailUrl: '/projects/matrix.png',
     category: 'Mobile Field Operations',
     filterCategory: 'mobile',
     portfolioKind: 'selected',
     year: '2023 — 2024',
     role: 'Mobile Architecture & API Integration',
     services: ['Cross-Platform Mobile App', 'Offline Sync Engine', 'Geolocation Dispatch', 'Digital Work Orders'],
-    technologies: ['React Native', 'Expo', 'Node.js', 'PostgreSQL', 'SQLite'],
+    technologies: ['React Native', 'Expo', 'Node.js', 'SQLite'],
     clientProblem: 'Field service technicians previously relied on physical paper job sheets and patchy messaging apps to report maintenance visits, part replacements, and customer signatures. This resulted in delayed billing cycles, lost job records, and zero real-time tracking.',
     usersAndContext: 'Engineers on the move operating in low-connectivity industrial sites, customer support coordinators dispatching emergency repairs, and clients signing off service completion.',
     developmentApproach: 'Tekmora engineered an offline-first mobile client using local SQLite persistence and queued synchronization for job logs and photographic evidence when connectivity returns, including retry and conflict-handling requirements.',
@@ -231,8 +231,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Warehouse & GRN Automation',
     client: 'Selected logistics and distribution operation',
     tagline: 'Warehouse receiving software for document intake, purchase-order matching, batch checks, and SAP Business One commit.',
-    imageUrl: '/projects/warehouse.jpg',
-    thumbnailUrl: '/projects/warehouse.jpg',
+    imageUrl: '/projects/warehouse.png',
+    thumbnailUrl: '/projects/warehouse.png',
     category: 'Warehouse Automation & SAP Integration',
     filterCategory: 'warehouse-sap',
     portfolioKind: 'selected',
@@ -308,8 +308,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Shoestops',
     client: 'Shoestops Retail & Footwear',
     tagline: 'A MERN-based e-commerce platform with product management, secure authentication, an administration dashboard and dynamic product routing.',
-    imageUrl: '/projects/shoestops.jpg',
-    thumbnailUrl: '/projects/shoestops.jpg',
+    imageUrl: '/projects/shoestops.png',
+    thumbnailUrl: '/projects/shoestops.png',
     category: 'E-Commerce Platform',
     filterCategory: 'ecommerce',
     year: '2024',
@@ -365,8 +365,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Comments Fusion',
     client: 'Business Automation & Engagement Platform',
     tagline: 'A full-stack engagement automation platform with authentication, protected routes, dashboards and campaign workflows.',
-    imageUrl: '/projects/comments-fusion.jpg',
-    thumbnailUrl: '/projects/comments-fusion.jpg',
+    imageUrl: '/projects/comments-fusion.png',
+    thumbnailUrl: '/projects/comments-fusion.png',
     category: 'Business Automation Platform',
     filterCategory: 'business-platforms',
     year: '2024',
@@ -418,8 +418,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Transcend Healthcare',
     client: 'Healthcare Services & Medical Group',
     tagline: 'A healthcare website with dynamic routing, CMS-managed content, multilingual support and URL-based navigation.',
-    imageUrl: '/projects/transcend-healthcare.jpg',
-    thumbnailUrl: '/projects/transcend-healthcare.jpg',
+    imageUrl: '/projects/transcend-healthcare.png',
+    thumbnailUrl: '/projects/transcend-healthcare.png',
     category: 'Healthcare Website & CMS',
     filterCategory: 'healthcare',
     year: '2023',
@@ -471,8 +471,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'SAP Business One Production Dashboard',
     client: 'Industrial Manufacturing & Plant Operations',
     tagline: 'Production and inventory visibility pulled from SAP Business One into one operating view.',
-    imageUrl: '/projects/sap-b1.jpg',
-    thumbnailUrl: '/projects/sap-b1.jpg',
+    imageUrl: '/projects/sap-b1.png',
+    thumbnailUrl: '/projects/sap-b1.png',
     category: 'Manufacturing & SAP Integration',
     filterCategory: 'warehouse-sap',
     year: '2023 — 2024',
@@ -531,8 +531,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Quran / Ayat Mobile Application',
     client: 'Digital Product & Mobile Experience',
     tagline: 'A calm mobile Islamic companion for Quran reading, ayah reflection, prayer calculations, and daily spiritual features.',
-    imageUrl: '/projects/ayat.jpg',
-    thumbnailUrl: '/projects/ayat.jpg',
+    imageUrl: '/projects/ayat.png',
+    thumbnailUrl: '/projects/ayat.png',
     category: 'Mobile Application',
     filterCategory: 'mobile',
     portfolioKind: 'demonstration',
@@ -584,52 +584,74 @@ export const PROJECTS: CaseStudy[] = [
     slug: 'citi-books-platform',
     number: '09',
     title: 'Citi Books',
-    client: 'Retail & Education Supplies',
-    tagline: 'A commerce storefront for books, art supplies, school supplies and office tools.',
-    imageUrl: '/projects/citi-store.jpg',
-    category: 'E-commerce Platform',
+    client: 'Citi Books',
+    tagline:
+      'WordPress WooCommerce storefront for Islamic books, stationery, school supplies, and office tools — with catalog search, categories, and cart checkout.',
+    imageUrl: '/projects/citi-store.png',
+    thumbnailUrl: '/projects/citi-store.png',
+    category: 'WordPress E-commerce',
     filterCategory: 'ecommerce',
+    portfolioKind: 'client',
     year: '2023 — 2024',
-    role: 'Full-Stack Engineering & Financial Ledger Design',
-    services: ['Web Accounting Platform', 'Mobile Companion App', 'Double-Entry Ledger', 'Tax & Invoice Management'],
-    technologies: ['React', 'React Native', 'Node.js', 'PostgreSQL', 'REST APIs'],
-    clientProblem: 'Shoppers needed one clear store for books and supplies, with search, categories and a cart that is easy to use on a normal visit.',
-    usersAndContext: 'Customers browsing Islamic stories, coloring books, drawing tools and school supplies, then checking out from the same storefront.',
-    developmentApproach: 'Tekmora architected a unified ledger backend with concurrent web and mobile clients sharing transactional rules, tax calculations, and real-time ledger balance validation.',
+    role: 'WordPress & WooCommerce store build',
+    services: [
+      'WordPress storefront',
+      'WooCommerce catalog',
+      'Category and search setup',
+      'Cart and checkout'
+    ],
+    technologies: ['WordPress', 'WooCommerce', 'PHP', 'MySQL', 'Elementor'],
+    clientProblem:
+      'Citi Books needed an online store customers could use to browse Islamic books, stationery, and school supplies, search the catalog, and check out without visiting the shop in person.',
+    usersAndContext:
+      'Shoppers browsing Islamic stories, test-prep titles, coloring books, fine arts supplies, and everyday stationery, then adding items to a cart and completing purchase online.',
+    developmentApproach:
+      'Tekmora built the store on WordPress with WooCommerce for products, categories, cart, and checkout, configured for a clear retail catalog experience across desktop and mobile.',
     technicalArchitecture: [
-      'Backend Core: Node.js & PostgreSQL financial ledger engine ensuring ACID transactional compliance.',
-      'Web Dashboard: React application with keyboard-driven journal entries, bank reconciliations, and financial statements.',
-      'Mobile Client: React Native companion app for on-the-spot invoice generation and customer payment collection.'
+      'CMS: WordPress for pages, navigation, and content management.',
+      'Commerce: WooCommerce for products, inventory, cart, and checkout flows.',
+      'Data: MySQL for products, orders, customers, and catalog metadata.',
+      'Presentation: Theme and page-builder layout tuned for category landing pages and product discovery.'
     ],
     keyFeatures: [
       {
-        title: 'Catalog and search',
-        description: 'A storefront where people can search the catalog and land on the right book or supply quickly.'
+        title: 'Product catalog',
+        description: 'Browse books and supplies by category — Islamic books, test preparation, coloring books, fine arts, and stationery.'
       },
       {
-        title: 'Category browsing',
-        description: 'Clear paths for stories, coloring books, drawing tools and school supplies.'
+        title: 'Search',
+        description: 'Find titles and supplies quickly from the storefront search.'
       },
       {
-        title: 'Cart',
-        description: 'A visible cart so a shopper can review the order before checkout.'
+        title: 'Cart and checkout',
+        description: 'Add items to cart and complete purchase through WooCommerce checkout.'
+      },
+      {
+        title: 'Responsive storefront',
+        description: 'Same catalog experience on laptop and phone so customers can shop from either device.'
       }
     ],
     challengesAndDecisions: [
       {
-        challenge: 'Maintaining absolute numerical precision without floating-point rounding errors in ledger calculations.',
-        decision: 'Enforced integer-based fractional unit storage in PostgreSQL and specialized decimal arithmetic libraries.'
+        challenge: 'A wide mix of books and stationery needed clear browsing paths.',
+        decision: 'Organized WooCommerce categories around how shoppers shop — stories, exam prep, arts, and school supplies — instead of a flat product dump.'
+      },
+      {
+        challenge: 'Staff needed to manage products without custom engineering for every update.',
+        decision: 'Kept catalog ownership in WordPress/WooCommerce admin so the team can add products, prices, and categories themselves.'
       }
     ],
-    outcome: 'A live storefront at Citi Books, with catalog search, category browsing and a cart customers can use.',
-    lessonsOrImprovements: 'Added direct bank statement CSV parser for automated journal reconciliation.',
+    outcome:
+      'Delivered a live WordPress WooCommerce storefront for Citi Books with searchable catalog, category browsing, cart, and checkout on desktop and mobile.',
+    lessonsOrImprovements:
+      'Useful next steps include richer product filters, related-title recommendations, and streamlined order notifications for fulfillment.',
     visualType: 'editorial-poster',
     mockMetrics: [
-      { label: 'Catalog', value: 'Live' },
-      { label: 'Search', value: 'On site' },
-      { label: 'Cart', value: 'Ready' }
+      { label: 'Platform', value: 'WordPress' },
+      { label: 'Commerce', value: 'WooCommerce' },
+      { label: 'Catalog', value: 'Books + supplies' }
     ],
-    highlights: ['Book catalog', 'Category browsing', 'Search', 'Cart']
+    highlights: ['WordPress', 'WooCommerce', 'Catalog + search', 'Cart checkout']
   },
   {
     id: 'fitness-mobile-app',
@@ -638,8 +660,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Fitness Mobile Application',
     client: 'Health & Athletic Training',
     tagline: 'A cross-platform React Native fitness tracking and workout regimen application with offline logging and progress analytics.',
-    imageUrl: '/projects/fitness.jpg',
-    thumbnailUrl: '/projects/fitness.jpg',
+    imageUrl: '/projects/fitness.png',
+    thumbnailUrl: '/projects/fitness.png',
     category: 'Mobile Application',
     filterCategory: 'mobile',
     portfolioKind: 'demonstration',
@@ -692,8 +714,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'LeoEdge Dashboard',
     client: 'Corporate Operations & HR Management',
     tagline: 'A full-stack operations and HR portal for tracking employee attendance, automated payroll deductions, and administrative reporting.',
-    imageUrl: '/projects/leoedge.jpg',
-    thumbnailUrl: '/projects/leoedge.jpg',
+    imageUrl: '/projects/leoedge.png',
+    thumbnailUrl: '/projects/leoedge.png',
     category: 'Corporate HR & Operations',
     filterCategory: 'enterprise',
     year: '2023',
@@ -745,8 +767,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'HyperBlock Studio',
     client: 'Creative Technology & Web Studio',
     tagline: 'A modern, dynamic web platform with rich interactive animations, API-driven project showcases, and responsive UI architecture.',
-    imageUrl: '/projects/hyperblock.jpg',
-    thumbnailUrl: '/projects/hyperblock.jpg',
+    imageUrl: '/projects/hyperblock.png',
+    thumbnailUrl: '/projects/hyperblock.png',
     category: 'Creative Tech & Web Platform',
     filterCategory: 'company-websites',
     year: '2024',
@@ -798,8 +820,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Grabzer',
     client: 'On-Demand Consumer Platform',
     tagline: 'A multilingual web application with dynamic API data handling, token-based authentication, global state management, and pagination.',
-    imageUrl: '/projects/grabzer.jpg',
-    thumbnailUrl: '/projects/grabzer.jpg',
+    imageUrl: '/projects/grabzer.png',
+    thumbnailUrl: '/projects/grabzer.png',
     category: 'Consumer Web Application',
     filterCategory: 'business-platforms',
     year: '2023',
@@ -851,8 +873,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Grabzer Admin Dashboard',
     client: 'Platform Operations & Administration',
     tagline: 'A secure admin dashboard featuring JWT authentication, global state handling, protected routes, and data management console.',
-    imageUrl: '/projects/grabzer-admin.jpg',
-    thumbnailUrl: '/projects/grabzer-admin.jpg',
+    imageUrl: '/projects/grabzer-admin.png',
+    thumbnailUrl: '/projects/grabzer-admin.png',
     category: 'Admin Operations Dashboard',
     filterCategory: 'enterprise',
     year: '2023',
@@ -903,8 +925,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Seven Koncepts',
     client: 'Design & Corporate Profiling',
     tagline: 'A corporate profile website with dynamic API data, interactive showcase sliders, and a responsive component-based UI.',
-    imageUrl: '/projects/seven-koncepts.jpg',
-    thumbnailUrl: '/projects/seven-koncepts.jpg',
+    imageUrl: '/projects/seven-koncepts.png',
+    thumbnailUrl: '/projects/seven-koncepts.png',
     category: 'Corporate Website',
     filterCategory: 'company-websites',
     year: '2022',
@@ -955,8 +977,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'Bombay Fifty',
     client: 'Hospitality & Culinary Group',
     tagline: 'A restaurant website with API-driven menu management, responsive culinary presentation, and seamless customer interaction.',
-    imageUrl: '/projects/bombay-fifty.jpg',
-    thumbnailUrl: '/projects/bombay-fifty.jpg',
+    imageUrl: '/projects/bombay-fifty.png',
+    thumbnailUrl: '/projects/bombay-fifty.png',
     category: 'Hospitality & Web Experience',
     filterCategory: 'company-websites',
     year: '2022',
@@ -1007,8 +1029,8 @@ export const PROJECTS: CaseStudy[] = [
     title: 'LB908 Dashboard',
     client: 'Commercial Business Network',
     tagline: 'A business promotion network and dashboard with API-based listings, shout-out features, user accounts, and profile management.',
-    imageUrl: '/projects/lb908.jpg',
-    thumbnailUrl: '/projects/lb908.jpg',
+    imageUrl: '/projects/lb908.png',
+    thumbnailUrl: '/projects/lb908.png',
     category: 'Business Promotion Network',
     filterCategory: 'business-platforms',
     year: '2022',
@@ -1051,5 +1073,82 @@ export const PROJECTS: CaseStudy[] = [
       { label: 'Directory', value: 'Search + listings' }
     ],
     highlights: ['Business Portal', 'Directory Search', 'Member Network', 'PHP & SQL']
+  },
+  {
+    id: 'islamabad-prime-builders',
+    slug: 'islamabad-prime-builders',
+    number: '18',
+    title: 'Islamabad Prime Builders',
+    client: 'Islamabad Prime Builders',
+    tagline:
+      'Real-estate client portal and admin dashboard for apartment and plot payments, installment schedules, and booking records — MySQL, Node.js, and React.',
+    imageUrl: '/projects/islamabad-prime-builders.png',
+    thumbnailUrl: '/projects/islamabad-prime-builders.png',
+    category: 'Real Estate Operations Dashboard',
+    filterCategory: 'enterprise',
+    portfolioKind: 'client',
+    year: '2025',
+    role: 'Full-stack dashboard and portal engineering',
+    services: [
+      'Payment management',
+      'Installment schedules',
+      'Apartment and plot booking records',
+      'Client portal'
+    ],
+    technologies: ['React', 'Next.js', 'Node.js', 'Express', 'MySQL'],
+    clientProblem:
+      'Sales and finance teams tracked apartment and plot bookings, installment plans, and payment status across spreadsheets and disconnected notes. Clients needed a clear view of what they owed and what they had already paid.',
+    usersAndContext:
+      'Internal staff managing unit inventory and collections, plus buyers checking installment status through a client portal tied to Islamabad Prime Builders projects.',
+    developmentApproach:
+      'Tekmora Solutions built a React / Next.js dashboard and Node.js API on MySQL for payment and installment management across apartments and plots, with a public marketing site and a separate client portal for buyer access.',
+    technicalArchitecture: [
+      'Frontend: React and Next.js admin/client interfaces for units, installment plans, and payment history.',
+      'Backend: Node.js API for bookings, payment posting, installment generation, and account status.',
+      'Data: MySQL tables for properties (apartments/plots), customers, schedules, and payment ledger entries.',
+      'Delivery: Public site at islamabadprimebuilders.com with client-portal access for authenticated buyers.'
+    ],
+    keyFeatures: [
+      {
+        title: 'Payment management',
+        description: 'Record and review payments against apartment and plot bookings with a clear status per unit.'
+      },
+      {
+        title: 'Installment management',
+        description: 'Define installment plans for apartments and plots, track due amounts, and mark installments as paid or outstanding.'
+      },
+      {
+        title: 'Apartment and plot inventory',
+        description: 'Keep booking and ownership status aligned with the units clients are purchasing.'
+      },
+      {
+        title: 'Client portal access',
+        description: 'Give buyers a portal path to review their payment and installment position without emailing the office for every update.'
+      }
+    ],
+    challengesAndDecisions: [
+      {
+        challenge: 'Installment plans differ by unit type and sales plan.',
+        decision:
+          'Modeled schedules per booking so apartments and plots can use different installment structures without hard-coding one plan for every unit.'
+      },
+      {
+        challenge: 'Staff and buyers needed different views of the same ledger.',
+        decision:
+          'Separated admin dashboard capabilities from the client portal while sharing the same payment and installment records in MySQL.'
+      }
+    ],
+    outcome:
+      'Delivered a React and Node.js dashboard on MySQL for payment and installment management of apartments and plots, with a live public site and client portal. Quantified collection improvements are not published without verified baselines.',
+    lessonsOrImprovements:
+      'Useful next steps include automated installment reminders and exportable collection reports for finance.',
+    visualType: 'analytics-board',
+    liveUrl: 'https://islamabadprimebuilders.com/',
+    mockMetrics: [
+      { label: 'Stack', value: 'React · Next.js · MySQL' },
+      { label: 'Focus', value: 'Payments + installments' },
+      { label: 'Units', value: 'Apartments & plots' }
+    ],
+    highlights: ['Payment management', 'Installment plans', 'Apartments & plots', 'React · Next.js · MySQL']
   }
 ];

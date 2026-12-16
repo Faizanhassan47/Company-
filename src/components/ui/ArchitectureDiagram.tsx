@@ -128,7 +128,7 @@ export const ArchitectureDiagram: React.FC = () => {
               id="db" 
               icon={<Database size={24} className="text-orange" />} 
               label="Primary Database" 
-              sublabel="PostgreSQL (ACID)" 
+              sublabel=" (ACID)" 
               delay={1.0} 
             />
           </div>
