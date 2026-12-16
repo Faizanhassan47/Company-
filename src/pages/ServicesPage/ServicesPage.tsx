@@ -29,7 +29,7 @@ const GROUP_META: Record<
     imageAlt: 'Warehouse operations floor with inventory handling',
     related: [
       { label: 'Warehouse GRN', to: '/work/warehouse-grn-automation' },
-      { label: 'Production Dashboard', to: '/work/sap-b1-production-dashboard' }
+      { label: 'SAP B1 Dashboard', to: '/work/sap-b1-production-dashboard' }
     ]
   },
   digital: {

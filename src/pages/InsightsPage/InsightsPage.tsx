@@ -21,7 +21,7 @@ export const InsightsPage: React.FC = () => {
     <main className="insights-page" id="main-content">
       <SEOHead
         title="Engineering Insights & Architecture Notes | Tekmora"
-        description="Practical notes on software architecture, ERP integration, mobile engineering, data integrity, and operational systems."
+        description="Practical notes on warehouse software, SAP Business One integration, architecture, and operational systems from Tekmora Solutions."
         canonical="https://www.tekmorasolution.com/insights"
       />
 

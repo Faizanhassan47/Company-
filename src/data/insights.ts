@@ -68,9 +68,9 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     slug: 'what-it-takes-to-build-a-saas-mvp',
     number: '12',
     category: 'SaaS Development',
-    title: 'What Does It Take to Build a SaaS MVP?',
+    title: 'SaaS MVP Checklist: What It Takes to Launch a Usable Product',
     tagline: 'The foundations a first SaaS release actually needs beyond the core feature idea.',
-    summary: 'A practical look at the product, account, and delivery work required to launch a usable SaaS MVP without overbuilding.',
+    summary: 'SaaS MVP checklist: accounts, permissions, admin tools, and delivery work needed to launch without overbuilding.',
     readingTime: '8 min read',
     publishDate: 'November 8, 2026',
     updatedDate: 'November 8, 2026',
@@ -157,26 +157,26 @@ export const INSIGHTS_DATA: InsightArticle[] = [
   {
     slug: 'how-sap-business-one-integrations-connect-operational-applications',
     number: '01',
-    category: 'ERP & Systems Integration',
-    title: 'How ERP Integrations Connect Operational Applications',
-    tagline: 'Bridging the physical shop floor and warehouse operations to ERP ERP without database lockups.',
-    summary: 'A technical analysis of integrating custom web and mobile interfaces with ERP using Service Layer, DI API, and read-replica pipelines.',
+    category: 'SAP Business One & Systems Integration',
+    title: 'SAP Business One Integrations: Connecting Operational Apps to SAP B1',
+    tagline: 'Bridge shop-floor and warehouse apps to SAP Business One without locking the live database.',
+    summary: 'How custom web and mobile apps connect to SAP Business One with Service Layer, DI API, and read-replica patterns — without slowing the live ERP.',
     readingTime: '6 min read',
     publishDate: 'May 14, 2024',
     updatedDate: 'August 18, 2024',
     author: 'Tekmora',
     sections: [
       {
-        heading: 'The Operational Gap Around Enterprise ERPs',
+        heading: 'The Operational Gap Around SAP Business One',
         paragraphs: [
-          'ERP is the financial and operational backbone for thousands of manufacturing, distribution, and commercial enterprises. However, standard ERP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
-          'When companies attempt to give every floor operator an ERP desktop client, they encounter extreme licensing expenses, complex user training overhead, and frequent database deadlocks caused by unoptimized direct table queries.'
+          'SAP Business One is the financial and operational backbone for many manufacturing, distribution, and commercial enterprises. Standard SAP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
+          'When companies give every floor operator a full SAP client, they hit licensing cost, training overhead, and database deadlocks from unoptimized direct table queries.'
         ]
       },
       {
         heading: 'Architecting an Asynchronous Integration Middleware Layer',
         paragraphs: [
-          'The most resilient approach to ERP connectivity is deploying an independent Node.js API middleware layer between the client applications and the ERP Service Layer or DI API.',
+          'The most resilient approach to SAP Business One connectivity is an independent Node.js API middleware layer between client applications and the SAP Service Layer or DI API.',
           'Instead of client applications committing transactions directly to ERP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies ERP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
           'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operator’s touchscreen interface.'
         ],
@@ -197,7 +197,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     slug: 'how-warehouse-grn-automation-reduces-repetitive-data-entry',
     number: '02',
     category: 'Warehouse & Logistics',
-    title: 'How Warehouse GRN Automation Reduces Repetitive Data Entry',
+    title: 'Warehouse GRN Automation: Cut Repetitive Receiving Data Entry',
     tagline: 'Eliminating receiving dock bottlenecks with automated document parsing and direct PO reconciliation.',
     summary: 'How extracting vendor delivery notes into structured line items can reduce repetitive receiving work and support controlled purchase-order reconciliation.',
     readingTime: '5 min read',
@@ -310,9 +310,9 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     slug: 'building-operational-dashboards-with-sql-server-data',
     number: '05',
     category: 'Data Engineering & Analytics',
-    title: 'Building Operational Dashboards with SQL Server Data',
-    tagline: 'Delivering real-time telemetry and KPI visibility without creating database lockups or latency.',
-    summary: 'Architectural strategies for querying high-volume relational databases to power live operational displays and executive monitors.',
+    title: 'How to Build a Dashboard from SQL Server Data',
+    tagline: 'Live operational KPIs from SQL Server without locking the production database.',
+    summary: 'Practical patterns for SQL Server dashboards: read replicas, materialized views, and caching so plant and ops monitors stay fast.',
     readingTime: '6 min read',
     publishDate: 'February 12, 2024',
     updatedDate: 'June 20, 2024',

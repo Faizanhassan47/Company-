@@ -14,10 +14,10 @@ const TABS = ['Overview', 'Challenge', 'Solution', 'Features', 'Engineering', 'O
 const FEATURED: Record<string, { name: string; category: string; summary: string; tags: string[]; overview: string; challenge: string; solution: string; stats: { value: string; label: string }[] }> = {
   'dome-enterprise': {
     name: 'DOME',
-    category: 'Business operations and reporting',
-    summary: 'Operational workflows, access permissions, audit trails, and reporting in one system.',
+    category: 'Operations software case study',
+    summary: 'Internal operations software: workflows, permissions, audit trails, and reporting in one system.',
     tags: ['Operations', 'Permissions', 'Reporting'],
-    overview: 'DOME is an internal product case study: a business operations system involving workflows, role-based access, audit trails, and reporting. This page explains the requirements, implementation approach, and Tekmora’s contribution.',
+    overview: 'DOME is an internal product case study from Tekmora Solutions: business operations software with workflows, role-based access, audit trails, and reporting.',
     challenge: 'Operational work was spread across disconnected tools and manual processes, making permissions, handoffs, and reporting harder to manage consistently.',
     solution: 'A modular operations system with shared interface patterns, role-based permissions, audit logging, and reporting views shaped around the work people needed to complete.',
     stats: [
@@ -28,35 +28,35 @@ const FEATURED: Record<string, { name: string; category: string; summary: string
   },
   'warehouse-grn-automation': {
     name: 'Warehouse GRN',
-    category: 'Warehouse receiving and ERP integration',
-    summary: 'Document intake, purchase-order matching, batch checks, and verified ERP commits.',
-    tags: ['Receiving', 'ERP', 'Exceptions'],
+    category: 'Warehouse receiving & SAP Business One',
+    summary: 'Document intake, PO matching, batch checks, and verified SAP Business One commits.',
+    tags: ['Receiving', 'SAP B1', 'Exceptions'],
     overview:
-      'Selected warehouse work for a logistics-style receiving process: replace paper GRN checks with a structured dock workflow that matches deliveries to open purchase orders and commits verified receipts into ERP.',
+      'Selected warehouse work for a logistics-style receiving process: replace paper GRN checks with a structured dock workflow that matches deliveries to open purchase orders and commits verified receipts into SAP Business One.',
     challenge:
-      'Dock teams compared vendor documents to open ERP purchase orders by hand. That slowed receiving, increased batch-entry mistakes, and delayed inventory visibility.',
+      'Dock teams compared vendor documents to open SAP Business One purchase orders by hand. That slowed receiving, increased batch-entry mistakes, and delayed inventory visibility.',
     solution:
-      'A receiving console and automation pipeline for document intake, PO matching, exception review, batch checks, and ERP commit only after validation.',
+      'A receiving console and automation pipeline for document intake, PO matching, exception review, batch checks, and SAP Business One commit only after validation.',
     stats: [
       { value: 'Receiving', label: 'Focus' },
-      { value: 'ERP', label: 'Integration' },
+      { value: 'SAP B1', label: 'Integration' },
       { value: 'GRN + PO', label: 'Workflow' }
     ]
   },
   'sap-b1-production-dashboard': {
-    name: 'ERP Dashboard',
+    name: 'SAP B1 Dashboard',
     category: 'Manufacturing visibility',
-    summary: 'Operational dashboard connected to ERP production and inventory data.',
-    tags: ['ERP', 'Dashboards', 'Operations'],
+    summary: 'Production and inventory dashboard connected to SAP Business One data.',
+    tags: ['SAP B1', 'Dashboards', 'Manufacturing'],
     overview:
-      'Selected manufacturing visibility work: surface production and inventory status from ERP in a practical dashboard instead of assembling status from exports.',
+      'Selected manufacturing visibility work: surface production and inventory status from SAP Business One in a practical dashboard instead of assembling status from exports.',
     challenge:
-      'Managers needed production and inventory status without waiting on manual spreadsheet exports from ERP.',
+      'Managers needed production and inventory status without waiting on manual spreadsheet exports from SAP Business One.',
     solution:
-      'A dashboard layer that reads the required ERP data and presents the operating view teams needed day to day.',
+      'A dashboard layer that reads the required SAP Business One data and presents the operating view teams needed day to day.',
     stats: [
       { value: 'Visibility', label: 'Focus' },
-      { value: 'ERP', label: 'Source' },
+      { value: 'SAP B1', label: 'Source' },
       { value: 'Dashboard', label: 'Delivery' }
     ]
   }
@@ -73,14 +73,14 @@ const shortName = (project: CaseStudy) => FEATURED[project.slug]?.name ?? projec
 
 const CASE_STUDY_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
   'warehouse-grn-automation': [
-    { to: '/services/warehouse-management-systems', label: 'Warehouse management software services' },
-    { to: '/services/sap-business-one-integration', label: 'ERP integration services' },
-    { to: '/insights/how-to-plan-a-warehouse-management-system', label: 'Warehouse management system planning guide' }
+    { to: '/services/warehouse-management-systems', label: 'Warehouse management & GRN automation' },
+    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
+    { to: '/insights/how-to-plan-a-warehouse-management-system', label: 'How to plan a warehouse management system' }
   ],
   'sap-b1-production-dashboard': [
-    { to: '/services/data-bi-analytics', label: 'Business intelligence and data analytics services' },
-    { to: '/services/sap-business-one-integration', label: 'ERP integration services' },
-    { to: '/insights/building-operational-dashboards-with-sql-server-data', label: 'Operational dashboards with SQL Server data' }
+    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
+    { to: '/services/data-bi-analytics', label: 'Business intelligence and data analytics' },
+    { to: '/insights/building-operational-dashboards-with-sql-server-data', label: 'How to build a dashboard from SQL Server data' }
   ],
   'dome-enterprise': [
     { to: '/services/custom-software-development', label: 'Custom software development services' },
@@ -154,8 +154,10 @@ export const CaseStudyPage: React.FC = () => {
   return (
     <main className="case-page" id="main-content">
       <SEOHead
-        title={`${project.title} — Case Study | Tekmora`}
-        description={clipMetaDescription(`${project.title}: ${project.tagline}`)}
+        title={`${project.title} — Case Study | Tekmora Solutions`}
+        description={clipMetaDescription(
+          featured?.summary ? `${project.title}: ${featured.summary}` : `${project.title}: ${project.tagline}`
+        )}
         canonical={`https://www.tekmorasolution.com/work/${project.slug}`}
         image={project.imageUrl}
         jsonLd={caseStudySchema}

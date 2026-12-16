@@ -46,9 +46,14 @@ export const PUBLIC_SERVICE_OFFERS = [
     description: 'Systems for orders, inventory, approvals, reporting, and operations workflows.'
   },
   {
-    name: 'Warehouse Management Software',
+    name: 'Warehouse Management Software & GRN Automation',
     slug: 'warehouse-management-systems',
     description: 'Receiving, GRN processing, inventory visibility, and dock-to-stock workflows.'
+  },
+  {
+    name: 'SAP Business One Operational Integration',
+    slug: 'sap-business-one-integration',
+    description: 'Connect warehouse, manufacturing, and operational apps to SAP Business One.'
   },
   {
     name: 'Business Dashboards and Internal Tools',
@@ -155,12 +160,17 @@ export const HOME_FAQS = [
   {
     question: 'Does Tekmora build warehouse management software?',
     answer:
-      'Yes. Tekmora builds warehouse software for receiving, GRN processing, inventory visibility, and dock-to-stock workflows, including ERP connections when needed. Details: tekmorasolution.com/services/warehouse-management-systems.'
+      'Yes. Tekmora Solutions builds warehouse software for receiving, GRN processing, inventory visibility, and dock-to-stock workflows. Details: https://www.tekmorasolution.com/services/warehouse-management-systems.'
+  },
+  {
+    question: 'Does Tekmora integrate with SAP Business One?',
+    answer:
+      'Yes. Tekmora Solutions builds operational applications and middleware connected to SAP Business One for warehouse, manufacturing, and inventory workflows. Details: https://www.tekmorasolution.com/services/sap-business-one-integration.'
   },
   {
     question: 'Does Tekmora build business dashboards and internal tools?',
     answer:
-      'Yes. Tekmora builds custom business dashboards and internal tools that replace spreadsheet reporting and fragmented back-office workflows. Details: tekmorasolution.com/services/internal-tools-dashboards.'
+      'Yes. Tekmora Solutions builds custom business dashboards and internal tools that replace spreadsheet reporting and fragmented back-office workflows. Details: https://www.tekmorasolution.com/services/internal-tools-dashboards.'
   },
   {
     question: 'Who should hire Tekmora Solutions?',
@@ -185,7 +195,7 @@ export const HOME_FAQS = [
   {
     question: 'Where can I see Tekmora’s work?',
     answer:
-      'Selected projects and case studies are published at tekmorasolution.com/work, including warehouse GRN automation, the DOME internal operations product, and ERP dashboard work.'
+      'Selected projects and case studies are published at https://www.tekmorasolution.com/work, including warehouse GRN automation with SAP Business One commit, the DOME internal operations product, and the SAP B1 production dashboard.'
   },
   {
     question: 'Do you have client reviews or references?',
