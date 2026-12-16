@@ -15,18 +15,25 @@ import './ServiceDetailPage.css';
 
 const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
   'sap-business-one-integration': [
-    { to: '/services/sap-b1-integration', label: 'ERP automation and extension work' },
-    { to: '/insights/how-sap-business-one-integrations-connect-operational-applications', label: 'How ERP integrations connect operational applications' },
-    { to: '/work/sap-b1-production-dashboard', label: 'ERP production dashboard case study' }
+    { to: '/services/sap-b1-integration', label: 'SAP B1 Service Layer & DI API automation' },
+    { to: '/insights/how-sap-business-one-integrations-connect-operational-applications', label: 'How SAP Business One integrations connect operational apps' },
+    { to: '/work/sap-b1-production-dashboard', label: 'SAP B1 production dashboard case study' },
+    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN + SAP commit case study' }
   ],
   'sap-b1-integration': [
-    { to: '/services/sap-business-one-integration', label: 'Broader ERP integration services' },
-    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN and ERP integration case study' }
+    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
+    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN and SAP integration case study' }
   ],
   'warehouse-management-systems': [
-    { to: '/services/erp-wms-development', label: 'ERP and WMS platform development' },
+    { to: '/services/erp-wms-development', label: 'ERP-connected warehouse execution' },
+    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
     { to: '/insights/how-to-plan-a-warehouse-management-system', label: 'How to plan a warehouse management system' },
     { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN automation case study' }
+  ],
+  'erp-wms-development': [
+    { to: '/services/warehouse-management-systems', label: 'Warehouse management & GRN automation' },
+    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
+    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN case study' }
   ],
   'erp-operations-software': [
     { to: '/services/custom-software-development', label: 'Custom software development for business workflows' },

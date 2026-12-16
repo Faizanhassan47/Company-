@@ -9,7 +9,7 @@ export const TermsPage: React.FC = () => {
     <main className="legal-page" id="main-content">
       <SEOHead
         title="Terms of Service | Tekmora"
-        description="Terms of service, engineering standards, and milestone delivery practices for Tekmora Solution."
+        description="Terms of service, engineering standards, and milestone delivery practices for Tekmora Solutions."
         canonical="https://www.tekmorasolution.com/terms"
       />
 
@@ -37,7 +37,7 @@ export const TermsPage: React.FC = () => {
           <div className="legal-content">
             <h2>1. Engagement & Engineering Services</h2>
             <p>
-              Tekmora Solution provides custom software architecture, full-stack web and mobile application development, enterprise systems integration, and technical advisory services. All projects are governed by formal Statement of Work (SOW) documents and milestone specifications agreed upon between Tekmora and the client.
+              Tekmora Solutions (www.tekmorasolution.com) provides custom software architecture, full-stack web and mobile application development, enterprise systems integration, and technical advisory services. All projects are governed by formal Statement of Work (SOW) documents and milestone specifications agreed upon between Tekmora Solutions and the client.
             </p>
 
             <h2>2. Intellectual Property Ownership</h2>

@@ -99,9 +99,9 @@ export const PROJECTS: CaseStudy[] = [
     id: 'dome-enterprise',
     slug: 'dome-enterprise',
     number: '01',
-    title: 'DOME — Business operations and reporting',
+    title: 'DOME — Operations Software',
     client: 'Internal product case study',
-    tagline: 'Business operations software with workflows, access permissions, audit trails, and reporting.',
+    tagline: 'Operations software case study: workflows, role-based access, audit trails, and reporting in one system.',
     imageUrl: '/projects/dome.jpg',
     thumbnailUrl: '/projects/dome.jpg',
     category: 'Business operations and reporting',
@@ -230,28 +230,28 @@ export const PROJECTS: CaseStudy[] = [
     number: '03',
     title: 'Warehouse & GRN Automation',
     client: 'Selected logistics and distribution operation',
-    tagline: 'Warehouse receiving software for document intake, purchase-order matching, batch checks, and ERP commit.',
+    tagline: 'Warehouse receiving software for document intake, purchase-order matching, batch checks, and SAP Business One commit.',
     imageUrl: '/projects/warehouse.jpg',
     thumbnailUrl: '/projects/warehouse.jpg',
-    category: 'Warehouse Automation & ERP Integration',
+    category: 'Warehouse Automation & SAP Integration',
     filterCategory: 'warehouse-sap',
     portfolioKind: 'selected',
     year: '2024',
     role: 'System integration and warehouse workflow engineering',
-    services: ['Document parsing', 'PO reconciliation', 'Batch and expiry checks', 'ERP integration'],
-    technologies: ['Node.js', 'Express', 'SQL Server', 'ERP document API', 'React'],
+    services: ['Document parsing', 'PO reconciliation', 'Batch and expiry checks', 'SAP B1 integration'],
+    technologies: ['Node.js', 'Express', 'SQL Server', 'SAP Business One DI API', 'React'],
     clientProblem:
-      'Receiving teams manually compared vendor Goods Receipt Notes (GRNs) and packing slips against open ERP purchase orders. Line-by-line checks slowed the dock, made lot and batch entry error-prone, and delayed stock visibility.',
+      'Receiving teams manually compared vendor Goods Receipt Notes (GRNs) and packing slips against open SAP Business One purchase orders. Line-by-line checks slowed the dock, made lot and batch entry error-prone, and delayed stock visibility.',
     usersAndContext:
       'Warehouse receiving staff, supervisors handling exceptions, and inventory or procurement roles reviewing mismatches before stock is committed.',
     developmentApproach:
-      'Tekmora built a receiving workflow that ingests delivery documents, matches lines to open purchase orders, highlights discrepancies, validates batch details when required, and commits verified receipts into ERP only after checks pass.',
+      'Tekmora Solutions built a receiving workflow that ingests delivery documents, matches lines to open purchase orders, highlights discrepancies, validates batch details when required, and commits verified receipts into SAP Business One only after checks pass.',
     technicalArchitecture: [
       'Document intake: Parsing pipeline for PDF and image delivery documents to extract vendor, PO, and line details.',
       'Reconciliation: Rule-based matching against open purchase orders with tolerance and exception flags.',
-      'ERP layer: Connector that creates Goods Receipt PO transactions after validation, with retry handling for busy periods.',
+      'SAP layer: Connector that creates Goods Receipt PO transactions after validation, with retry handling for busy periods.',
       'Receiving UI: Touch-friendly console that shows matches, mismatches, and what still needs a human decision.',
-      'Failure handling: Validated dock work is kept even when ERP is temporarily slow, so the team does not re-enter clean lines from scratch.',
+      'Failure handling: Validated dock work is kept even when SAP is temporarily slow, so the team does not re-enter clean lines from scratch.',
       'Partial acceptance: Clean shipment lines can progress while disputed SKUs or quantities stay in an exception path.'
     ],
     keyFeatures: [
@@ -264,8 +264,8 @@ export const PROJECTS: CaseStudy[] = [
         description: 'Capture and validate batch or expiry details when the warehouse process requires them.'
       },
       {
-        title: 'ERP commit',
-        description: 'Push verified receipts into ERP after checks pass, instead of re-keying from paper at the dock.'
+        title: 'SAP Business One commit',
+        description: 'Push verified receipts into SAP after checks pass, instead of re-keying from paper at the dock.'
       },
       {
         title: 'Exception handling',
@@ -279,7 +279,7 @@ export const PROJECTS: CaseStudy[] = [
           'Used templated extraction with fuzzy matching on SKU aliases so new vendors could be onboarded without rewriting the whole pipeline.'
       },
       {
-        challenge: 'ERP could lock or slow down during concurrent receiving activity.',
+        challenge: 'SAP could lock or slow down during concurrent receiving activity.',
         decision:
           'Queued commits with rate limits and retries so failed receipts could be reattempted without losing the validated dock work.'
       },
@@ -290,16 +290,16 @@ export const PROJECTS: CaseStudy[] = [
       }
     ],
     outcome:
-      'Receiving moved from paper-heavy, line-by-line ERP re-entry to a structured dock workflow with document intake, PO checks, exception review, and verified ERP commits. Quantified time savings are not published here without a verified before-and-after baseline from the operation.',
+      'Receiving moved from paper-heavy, line-by-line SAP re-entry to a structured dock workflow with document intake, PO checks, exception review, and verified SAP Business One commits. Quantified time savings are not published here without a verified before-and-after baseline from the operation.',
     lessonsOrImprovements:
       'Next useful extensions include pallet label triggers at confirmation and broader vendor template coverage as new document formats appear.',
     visualType: 'workflow-diagram',
     mockMetrics: [
       { label: 'Focus', value: 'Receiving' },
-      { label: 'Integration', value: 'ERP' },
+      { label: 'Integration', value: 'SAP B1' },
       { label: 'Workflow', value: 'GRN + PO match' }
     ],
-    highlights: ['Document intake', 'PO reconciliation', 'Batch checks', 'ERP integration']
+    highlights: ['Document intake', 'PO reconciliation', 'Batch checks', 'SAP B1 integration']
   },
   {
     id: 'shoestops',
@@ -468,26 +468,26 @@ export const PROJECTS: CaseStudy[] = [
     id: 'sap-b1-production-dashboard',
     slug: 'sap-b1-production-dashboard',
     number: '07',
-    title: 'Production Dashboard',
+    title: 'SAP Business One Production Dashboard',
     client: 'Industrial Manufacturing & Plant Operations',
-    tagline: 'Production intelligence covering manufacturing activity, inventory, machine performance and cost analysis.',
+    tagline: 'Production and inventory visibility pulled from SAP Business One into one operating view.',
     imageUrl: '/projects/sap-b1.jpg',
     thumbnailUrl: '/projects/sap-b1.jpg',
-    category: 'Manufacturing & ERP Integration',
+    category: 'Manufacturing & SAP Integration',
     filterCategory: 'warehouse-sap',
     year: '2023 — 2024',
     role: 'Full-Stack Architecture & Data Engineering',
-    services: ['Manufacturing Intelligence', 'Production Floor Monitor', 'ERP Data Warehouse', 'OEE & Yield Analytics'],
-    technologies: ['React', 'TypeScript', 'Node.js', 'SQL Server', 'ERP'],
-    clientProblem: 'Plant managers and production directors had no real-time visibility into active production orders, scrap percentages, machine idle time, or true bill-of-materials (BOM) cost variances until month-end ERP reports were compiled.',
+    services: ['Manufacturing Intelligence', 'Production Floor Monitor', 'SAP B1 Data Warehouse', 'OEE & Yield Analytics'],
+    technologies: ['React', 'TypeScript', 'Node.js', 'SQL Server', 'SAP Business One'],
+    clientProblem: 'Plant managers and production directors had no real-time visibility into active production orders, scrap percentages, machine idle time, or true bill-of-materials (BOM) cost variances until month-end SAP reports were compiled.',
     usersAndContext: 'Factory floor supervisors, manufacturing plant managers, quality assurance leads, and financial cost controllers needing live floor metrics on overhead monitors and tablets.',
-    developmentApproach: 'Tekmora engineered a real-time analytics portal backed by an optimized read-replica database connected to ERP, delivering instantaneous production KPIs and live bottleneck tracking.',
+    developmentApproach: 'Tekmora Solutions engineered a real-time analytics portal backed by an optimized read-replica database connected to SAP Business One, delivering production KPIs and live bottleneck tracking.',
     technicalArchitecture: [
-      'Data extraction: SQL reads against the ERP tables needed for production orders, issues, and receipts—kept off the interactive write path where possible.',
+      'Data extraction: SQL reads against the SAP Business One tables needed for production orders, issues, and receipts—kept off the interactive write path where possible.',
       'Aggregation layer: Node.js service that prepares shift and order status for the dashboard instead of forcing heavy joins in the browser.',
       'Frontend: Practical production and inventory views for plant monitors and tablets, focused on operating status rather than decorative charts.',
-      'Refresh model: Dashboard data refreshes on a controlled interval so managers see current status without hammering the live ERP transaction database.',
-      'Separation of concerns: Reporting reads are isolated from day-to-day ERP posting so visibility work does not compete with operational locks.'
+      'Refresh model: Dashboard data refreshes on a controlled interval so managers see current status without hammering the live SAP transaction database.',
+      'Separation of concerns: Reporting reads are isolated from day-to-day SAP posting so visibility work does not compete with operational locks.'
     ],
     keyFeatures: [
       {
@@ -505,24 +505,24 @@ export const PROJECTS: CaseStudy[] = [
     ],
     challengesAndDecisions: [
       {
-        challenge: 'Heavy queries directly against production ERP tables caused database lockups.',
+        challenge: 'Heavy queries directly against production SAP tables caused database lockups.',
         decision: 'Designed a lightweight read-replica sync mechanism with indexed materialized views for real-time dashboards.'
       },
       {
-        challenge: 'Managers still needed familiar ERP fields without learning a new reporting language.',
-        decision: 'Mapped dashboard tiles to the same production and inventory concepts already used in ERP, instead of inventing parallel metrics.'
+        challenge: 'Managers still needed familiar SAP fields without learning a new reporting language.',
+        decision: 'Mapped dashboard tiles to the same production and inventory concepts already used in SAP Business One, instead of inventing parallel metrics.'
       }
     ],
     outcome:
-      'Leadership could review production and inventory status from ERP in an operating dashboard instead of waiting on month-end exports. Quantified scrap or line-count improvements are not published here without a verified baseline from the plant.',
+      'Leadership could review production and inventory status from SAP Business One in an operating dashboard instead of waiting on month-end exports. Quantified scrap or line-count improvements are not published here without a verified baseline from the plant.',
     lessonsOrImprovements: 'Useful next steps include export views for maintenance planning based on machine operating hours.',
     visualType: 'analytics-board',
     mockMetrics: [
       { label: 'Focus', value: 'Visibility' },
-      { label: 'Source', value: 'ERP' },
+      { label: 'Source', value: 'SAP B1' },
       { label: 'Delivery', value: 'Dashboard' }
     ],
-    highlights: ['Production status', 'ERP data', 'Inventory view', 'Plant floor monitors']
+    highlights: ['Production status', 'SAP B1 data', 'Inventory view', 'Plant floor monitors']
   },
   {
     id: 'quran-ayat-app',

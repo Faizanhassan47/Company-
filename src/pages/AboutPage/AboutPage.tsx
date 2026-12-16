@@ -31,7 +31,7 @@ export const AboutPage: React.FC = () => {
     <main className="about-page" id="main-content">
       <SEOHead
         title="About Tekmora Solutions — Software Development Company"
-        description="Tekmora Solutions is a software development company that builds custom software, web apps, mobile apps, SaaS products, and operational systems. Official site: tekmorasolution.com."
+        description="Tekmora Solutions (www.tekmorasolution.com) builds warehouse automation, SAP Business One integrations, and custom software for operations teams."
         canonical="https://www.tekmorasolution.com/about"
         jsonLd={buildFaqSchema(ABOUT_FAQS)}
       />

@@ -38,15 +38,15 @@ export const COMPANY_CONTACT = {
 export const TRUST_QUOTES = [
   {
     quote:
-      'Receiving moved from paper-heavy, line-by-line re-entry to a structured dock workflow with document intake, PO checks, and verified ERP commits.',
+      'Receiving moved from paper-heavy, line-by-line SAP re-entry to a structured dock workflow with document intake, PO checks, and verified SAP Business One commits.',
     role: 'Warehouse operations project',
     project: 'Warehouse GRN'
   },
   {
     quote:
-      'Leadership could review production and inventory status in an operating dashboard instead of waiting on month-end exports.',
+      'Leadership could review production and inventory status from SAP Business One in an operating dashboard instead of waiting on month-end exports.',
     role: 'Manufacturing visibility project',
-    project: 'Production Dashboard'
+    project: 'SAP B1 Production Dashboard'
   },
   {
     quote:

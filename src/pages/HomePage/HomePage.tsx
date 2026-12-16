@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
@@ -8,12 +8,14 @@ import { ProjectPoster } from '../../components/studio/ProjectPosters';
 import { trackEvent } from '../../utils/analytics';
 import './HomePage.css';
 
+const VISIBLE_HOME_FAQS = HOME_FAQS.slice(0, 8);
+
 const FEATURED = [
   {
     slug: 'warehouse-grn-automation',
     name: 'Warehouse GRN',
-    line: 'Receiving workflow with document intake, PO matching, exceptions, and ERP commit.',
-    tag: 'Warehouse · ERP'
+    line: 'Receiving workflow with document intake, PO matching, exceptions, and SAP Business One commit.',
+    tag: 'Warehouse · SAP B1'
   },
   {
     slug: 'dome-enterprise',
@@ -23,9 +25,9 @@ const FEATURED = [
   },
   {
     slug: 'sap-b1-production-dashboard',
-    name: 'Production Dashboard',
-    line: 'Production and inventory visibility pulled from the plant ERP into one operating view.',
-    tag: 'Manufacturing'
+    name: 'SAP B1 Production Dashboard',
+    line: 'Production and inventory visibility pulled from SAP Business One into one operating view.',
+    tag: 'Manufacturing · SAP'
   },
   {
     slug: 'matrix-field-service',
@@ -50,10 +52,10 @@ const CAPABILITY_GROUPS = [
     title: 'Enterprise Solutions',
     text: 'Operational systems that centralize workflows, inventory, approvals, and reporting.',
     links: [
+      { label: 'Warehouse & GRN', to: '/services/warehouse-management-systems' },
+      { label: 'SAP Business One', to: '/services/sap-business-one-integration' },
       { label: 'ERP & Operations', to: '/services/erp-operations-software' },
-      { label: 'Warehouse Software', to: '/services/warehouse-management-systems' },
-      { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' },
-      { label: 'Integrations', to: '/services/api-integration' }
+      { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' }
     ]
   },
   {
@@ -107,25 +109,42 @@ const INSIGHTS = [
     text: 'What to ask when case studies and process matter more than star ratings.'
   },
   {
-    title: 'How to plan a warehouse management system',
-    href: '/insights/how-to-plan-a-warehouse-management-system',
-    text: 'Receiving, inventory accuracy, and the workflows a WMS has to support.'
+    title: 'SAP Business One integrations for operational apps',
+    href: '/insights/how-sap-business-one-integrations-connect-operational-applications',
+    text: 'Service Layer, DI API, and patterns that keep the live ERP responsive.'
   },
   {
-    title: 'How to plan a business dashboard',
-    href: '/insights/how-to-plan-a-business-dashboard',
-    text: 'Decide users, decisions, and data sources before building charts.'
+    title: 'How to build a dashboard from SQL Server data',
+    href: '/insights/building-operational-dashboards-with-sql-server-data',
+    text: 'Read replicas, views, and caching for live operational monitors.'
   }
 ] as const;
 
 export const HomePage: React.FC = () => {
+  useEffect(() => {
+    const href = '/images/marketing/hero/software-workspace-editorial-960.webp';
+    let link = document.head.querySelector<HTMLLinkElement>('link[data-home-lcp]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.type = 'image/webp';
+      link.setAttribute('data-home-lcp', 'true');
+      document.head.appendChild(link);
+    }
+    link.href = href;
+    return () => {
+      link?.remove();
+    };
+  }, []);
+
   return (
     <main className="home-page corp-home" id="main-content">
       <SEOHead
-        title="Tekmora Solutions | Custom Software Development Company"
-        description="Custom software development company for warehouse, field-service and operations teams. Web apps, mobile, SaaS, ERP systems and integrations."
+        title="Tekmora Solutions | Warehouse Automation & SAP B1 Integration"
+        description="Tekmora Solutions: warehouse GRN automation, SAP Business One integrations, and custom software for operations teams. www.tekmorasolution.com"
         canonical="https://www.tekmorasolution.com/"
-        jsonLd={buildFaqSchema(HOME_FAQS)}
+        jsonLd={buildFaqSchema(VISIBLE_HOME_FAQS)}
       />
 
       <section className="home-hero">
@@ -133,7 +152,7 @@ export const HomePage: React.FC = () => {
         <div className="home-hero-glow" aria-hidden="true" />
 
         <div className="container home-hero-center">
-          <p className="home-hero-brand" aria-label="Tekmora">
+          <p className="home-hero-brand" aria-label="Tekmora Solutions">
             tekmora<span>.</span>
           </p>
           <h1>
@@ -141,7 +160,7 @@ export const HomePage: React.FC = () => {
             <span className="home-hero-accent">warehouse, field-service and operations teams</span>
           </h1>
           <p className="home-hero-lede">
-            Tekmora designs and builds business systems, digital products and integrations around how your organisation actually works — from receiving floors and plant dashboards to field apps and SaaS platforms.
+            Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work — from dock floors and plant dashboards to field apps and SaaS platforms.
           </p>
           <div className="home-hero-actions">
             <Link
@@ -165,49 +184,40 @@ export const HomePage: React.FC = () => {
 
         <div className="home-hero-rail" aria-hidden="true">
           <div className="home-hero-rail-track">
-            <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
+            <figure className="home-hero-shot home-hero-shot--tall">
               <img
-                src="/images/marketing/hero/software-workspace-editorial.webp"
+                src="/images/marketing/hero/software-workspace-editorial-960.webp"
+                srcSet="/images/marketing/hero/software-workspace-editorial-640.webp 640w, /images/marketing/hero/software-workspace-editorial-960.webp 960w, /images/marketing/hero/software-workspace-editorial.webp 1200w"
+                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
                 alt=""
-                width={800}
-                height={1100}
+                width={960}
+                height={720}
                 fetchPriority="high"
-              />
-            </figure>
-            <figure className="home-hero-shot home-hero-shot--mid">
-              <img
-                src="/images/marketing/hero/engineering-team-collaboration.webp"
-                alt=""
-                width={1200}
-                height={900}
-                loading="lazy"
+                decoding="async"
               />
             </figure>
             <figure className="home-hero-shot home-hero-shot--center">
               <img
-                src="/images/marketing/hero/collaboration-planning-board.webp"
+                src="/images/marketing/hero/engineering-team-collaboration-960.webp"
+                srcSet="/images/marketing/hero/engineering-team-collaboration-640.webp 640w, /images/marketing/hero/engineering-team-collaboration-960.webp 960w, /images/marketing/hero/engineering-team-collaboration.webp 1200w"
+                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 34vw, 380px"
                 alt=""
-                width={1200}
-                height={900}
+                width={960}
+                height={720}
                 loading="lazy"
+                decoding="async"
               />
             </figure>
-            <figure className="home-hero-shot home-hero-shot--mid">
+            <figure className="home-hero-shot home-hero-shot--tall">
               <img
-                src="/images/marketing/hero/team-workspace-natural-light.webp"
+                src="/images/marketing/hero/team-workspace-natural-light-960.webp"
+                srcSet="/images/marketing/hero/team-workspace-natural-light-640.webp 640w, /images/marketing/hero/team-workspace-natural-light-960.webp 960w, /images/marketing/hero/team-workspace-natural-light.webp 1200w"
+                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
                 alt=""
-                width={1800}
-                height={1200}
+                width={960}
+                height={720}
                 loading="lazy"
-              />
-            </figure>
-            <figure className="home-hero-shot home-hero-shot--edge home-hero-shot--tall">
-              <img
-                src="/images/marketing/hero/workshop-collaboration.webp"
-                alt=""
-                width={1200}
-                height={900}
-                loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -479,7 +489,7 @@ export const HomePage: React.FC = () => {
           <p className="corp-kicker">Common questions</p>
           <h2 id="home-faq-title">What companies usually ask before starting.</h2>
           <div className="home-faq-list">
-            {HOME_FAQS.slice(0, 8).map(item => (
+            {VISIBLE_HOME_FAQS.map(item => (
               <details key={item.question} className="home-faq-item">
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
