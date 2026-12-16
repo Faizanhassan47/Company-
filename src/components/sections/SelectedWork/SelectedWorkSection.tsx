@@ -28,14 +28,14 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
     title: 'Centralized Logistics & Dispatch Portal',
     challenge: 'Operations were distributed across multiple disconnected departments and manual spreadsheets, resulting in delayed order dispatches and inventory discrepancies.',
     whatWeBuilt: 'A centralized operational platform for fleet dispatching, warehouse inventory intake, and real-time ledger management with sub-120ms database queries.',
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'AWS', 'Redis'],
+    technologies: ['React', 'Node.js', '', 'AWS', 'Redis'],
     outcomes: [
       { label: 'Depts Unified', val: '4 Branches' },
       { label: 'Query Speed', val: '< 120ms' },
       { label: 'Daily Volume', val: '14,800+ Txns' }
     ],
     slug: 'dome-enterprise',
-    imageSrc: '/projects/dome.jpg',
+    imageSrc: '/projects/dome.png',
     imageAlt: 'DOME digital office platform dashboard',
     visualPosition: 'right'
   },
@@ -46,7 +46,7 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
     title: 'Matrix Field Service & Inspection Suite',
     challenge: 'Field technicians operating in remote substations with zero internet connection suffered audit data loss, dragging customer billing turnaround out to 14 days.',
     whatWeBuilt: 'An offline-first mobile application featuring deterministic local SQLite persistence and cryptographic GPS-verified photographic sign-offs.',
-    technologies: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL', 'SQLite'],
+    technologies: ['React Native', 'TypeScript', 'Node.js', '', 'SQLite'],
     outcomes: [
       { label: 'Offline Sync', val: '100% Reliable' },
       { label: 'GPS Geotagging', val: 'Instant' },
@@ -64,7 +64,7 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
     title: 'Shoestops High-Performance Storefront',
     challenge: 'A legacy monolithic codebase suffered from slow initial load times (>4s) and high friction on mobile checkout flows.',
     whatWeBuilt: 'A modern, edge-rendered commercial storefront with instantaneous catalog search, multi-variant filtering, and streamlined checkout.',
-    technologies: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'Tailwind'],
+    technologies: ['Next.js', 'React', 'Node.js', '', 'Tailwind'],
     outcomes: [
       { label: 'PageSpeed Score', val: '98 / 100' },
       { label: 'Conversion Lift', val: '+42%' },

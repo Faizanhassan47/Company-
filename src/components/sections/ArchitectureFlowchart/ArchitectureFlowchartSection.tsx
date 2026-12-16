@@ -55,7 +55,7 @@ const flowchartData = [
     tier: "05",
     title: "PERSISTENCE",
     nodes: [
-      { icon: Database, title: "Primary Database", subtitle: "PostgreSQL (ACID)" },
+      { icon: Database, title: "Primary Database", subtitle: " (ACID)" },
       { icon: Layers, title: "Cache Layer", subtitle: "Redis" }
     ]
   },
@@ -105,9 +105,9 @@ socket.onmessage = (event) => {
 };`
   },
   sql: {
-    title: 'PostgreSQL ACID Ledger Lock',
+    title: ' ACID Ledger Lock',
     method: 'SQL',
-    endpoint: 'PostgreSQL 16 (Strict Atomicity)',
+    endpoint: ' 16 (Strict Atomicity)',
     status: 'COMMITTED • 4ms',
     code: `-- Zero-Drift Financial & Inventory Ledger Lock
 BEGIN;

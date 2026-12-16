@@ -63,7 +63,7 @@ export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     focus: 'ACID compliance, schema normalization, query indexing, and automated backups.',
     technologies: [
       { name: 'SQL Server', verifiedUse: 'Enterprise ERP tables, complex relational schemas', type: 'database' },
-      { name: 'PostgreSQL', verifiedUse: 'Transactional web applications & ledger storage', type: 'database' },
+      { name: '', verifiedUse: 'Transactional web applications & ledger storage', type: 'database' },
       { name: 'MongoDB', verifiedUse: 'Flexible document stores & telemetry logs', type: 'database' }
     ],
     responsibilities: [

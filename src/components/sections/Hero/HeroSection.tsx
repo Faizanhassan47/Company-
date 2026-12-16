@@ -10,7 +10,7 @@ const TECH_STACK = [
   'Node.js',
   'Python',
   'Flutter',
-  'PostgreSQL',
+  '',
   'AWS'
 ];
 
@@ -117,7 +117,7 @@ export const HeroSection: React.FC = () => {
                 <div className="canvas-header">
                   <div>
                     <h4 className="canvas-title">Operations & Fleet Dispatch Hub</h4>
-                    <span className="canvas-subtitle font-mono">Multi-Tenant PostgreSQL // Cluster: us-east-prod</span>
+                    <span className="canvas-subtitle font-mono">Multi-Tenant  // Cluster: us-east-prod</span>
                   </div>
                   <div className="canvas-badge font-mono">
                     <Zap size={13} className="text-orange" />

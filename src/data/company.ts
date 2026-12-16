@@ -75,7 +75,7 @@ export const TECH_EXPERTISE = [
     detail: 'Mobile and API work where the .NET stack fits the project.'
   },
   {
-    name: 'SQL Server & PostgreSQL',
+    name: 'SQL Server & ',
     detail: 'Relational data models for operations, reporting, and product data.'
   },
   {

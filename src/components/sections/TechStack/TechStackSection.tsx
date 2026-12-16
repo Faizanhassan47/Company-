@@ -53,7 +53,7 @@ const TECH_PILLARS: TechPillar[] = [
     categoryNumber: '04',
     icon: <Database size={18} className="text-orange" />,
     technologies: [
-      { name: 'PostgreSQL', role: 'Relational ACID Core' },
+      { name: '', role: 'Relational ACID Core' },
       { name: 'Redis', role: 'In-Memory Cache & Queues' },
       { name: 'MongoDB', role: 'Document Datastores' },
       { name: 'Row-Level Security', role: 'Tenant Data Isolation' },

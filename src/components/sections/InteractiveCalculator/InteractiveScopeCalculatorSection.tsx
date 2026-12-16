@@ -150,7 +150,7 @@ export const InteractiveScopeCalculatorSection: React.FC = () => {
     // Sum platforms
     if (platforms.web) { minCost += PRICING.platforms.web.min; maxCost += PRICING.platforms.web.max; baseWeeks += PRICING.platforms.web.weeks; stack.push('React 19', 'Next.js'); }
     if (platforms.mobile) { minCost += PRICING.platforms.mobile.min; maxCost += PRICING.platforms.mobile.max; baseWeeks += PRICING.platforms.mobile.weeks; stack.push('React Native'); }
-    if (platforms.erp) { minCost += PRICING.platforms.erp.min; maxCost += PRICING.platforms.erp.max; baseWeeks += PRICING.platforms.erp.weeks; stack.push('Node.js', 'PostgreSQL'); }
+    if (platforms.erp) { minCost += PRICING.platforms.erp.min; maxCost += PRICING.platforms.erp.max; baseWeeks += PRICING.platforms.erp.weeks; stack.push('Node.js', ''); }
     if (platforms.sap) { minCost += PRICING.platforms.sap.min; maxCost += PRICING.platforms.sap.max; baseWeeks += PRICING.platforms.sap.weeks; stack.push('ERP SL'); }
     if (platforms.wp) { minCost += PRICING.platforms.wp.min; maxCost += PRICING.platforms.wp.max; baseWeeks += PRICING.platforms.wp.weeks; stack.push('Headless WP'); }
 
