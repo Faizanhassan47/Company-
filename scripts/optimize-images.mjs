@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const images = ['dome', 'warehouse', 'sap-b1', 'matrix'];
+const images = ['warehouse', 'sap-b1', 'ems', 'service-manager', 'pms'];
 for (const name of images) {
   const source = new URL(`../public/projects/${name}.jpg`, import.meta.url);
   await access(source);

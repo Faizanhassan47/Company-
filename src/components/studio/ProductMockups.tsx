@@ -54,7 +54,7 @@ export const LogisticsScreen: React.FC = () => (
     </aside>
     <div className="dash-body">
       <div className="dash-top">
-        <strong>DOME · Live routes</strong>
+        <strong>EMS · Workforce</strong>
         <span>12 active</span>
       </div>
       <div className="route-layout">
@@ -88,7 +88,7 @@ export const PhonePair: React.FC = () => (
     </div>
     <div className="handset front">
       <div className="handset-bar" />
-      <div className="app-head">Matrix</div>
+      <div className="app-head">Service Manager</div>
       <div className="job"><b>4 jobs</b><span>Assigned to you</span></div>
       <div className="sign-pad">Signature captured</div>
       <div className="job on"><b>Sync</b><span>3 pending</span></div>
@@ -138,8 +138,8 @@ export const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children 
 
 export const STUDIO_PHOTOS = {
   hero: '/studio/hero-laptop.jpg',
-  dome: '/studio/dome-dashboard.jpg',
-  phones: '/studio/matrix-phones.jpg',
+  ems: '/studio/ems-dashboard.jpg',
+  phones: '/studio/service-manager-phones.jpg',
   store: '/studio/shoestops-store.jpg',
   office: '/studio/studio-office.jpg',
   engineers: '/studio/engineers.jpg'

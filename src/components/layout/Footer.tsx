@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { COMPANY_CONTACT } from '../../data/company';
@@ -96,13 +96,13 @@ export const Footer: React.FC = () => {
             <p className="footer-col-title">Work</p>
             <Link to="/work">Projects</Link>
             <Link to="/work/warehouse-grn-automation">Warehouse GRN</Link>
-            <Link to="/work/dome-enterprise">DOME</Link>
-            <Link to="/work/matrix-field-service">Matrix</Link>
+            <Link to="/work/ems-employee-management">EMS</Link>
+            <Link to="/work/service-manager-system">Service Manager</Link>
           </nav>
         </div>
 
         <div className="footer-bottom">
-          <p>© {year} Tekmora Solutions</p>
+          <p>Â© {year} Tekmora Solutions</p>
           <div className="footer-legal">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

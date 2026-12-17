@@ -1,4 +1,4 @@
-export interface ServiceDetail {
+﻿export interface ServiceDetail {
   ctaHeadline?: string;
   ctaDesc?: string;
   slug: string;
@@ -144,7 +144,7 @@ export const SERVICES_MARKET_MATRIX: ServiceMarketItem[] = [
     slug: 'production-hardening-code-rescue',
     attractivenessRating: 4,
     ratingType: 'fire',
-    recommendation: 'Add — big opportunity',
+    recommendation: 'Add big opportunity',
     badgeType: 'opportunity',
     strategicNote: 'Rescuing brittle AI-generated codebases, eliminating memory leaks, typing strict TypeScript contracts, and fixing CVE vulnerabilities.'
   },
@@ -277,7 +277,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'Potential savings depend on the current workflow, document quality, exception rate, and review controls. We establish a baseline and test cycle time and error handling before making a quantified business case.'
       }
     ],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'comments-fusion', 'dome-enterprise']
+    relevantProjectSlugs: ['warehouse-grn-automation', 'comments-fusion', 'ems-employee-management']
   },
 
   // 02: SaaS Development
@@ -298,7 +298,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'Subscription and account handling',
-        description: 'Subscription flows, plan changes, and related account operations planned around the product’s commercial model.'
+        description: 'Subscription flows, plan changes, and related account operations planned around the productâ€™s commercial model.'
       },
       {
         title: 'Application dashboards',
@@ -350,7 +350,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         description: 'New requests keep colliding with an architecture or interface that was never designed for ongoing product development.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'citi-books-platform']
+    relevantProjectSlugs: ['ems-employee-management', 'citi-books-platform']
   },
 
   // 03: AI Agents & Business Process Automation
@@ -413,7 +413,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'Yes. We expose secure REST or GraphQL tools with API tokens that allow agents to interact with your existing databases, ERP, Salesforce, or proprietary internal tools.'
       }
     ],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'matrix-field-service', 'dome-enterprise']
+    relevantProjectSlugs: ['warehouse-grn-automation', 'service-manager-system', 'ems-employee-management']
   },
 
   // 04: RAG / Private Company Data AI
@@ -426,7 +426,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     tagline: 'Transform your proprietary corporate archives into an instant, confidential intelligence engine.',
     primaryTopic: 'Enterprise Retrieval-Augmented Generation (RAG)',
     heroHeadline: 'QUERY PROPRIETARY DATA WITH EXPLICIT ACCESS AND DEPLOYMENT CONTROLS.',
-    overview: 'Tekmora builds Retrieval-Augmented Generation (RAG) systems that help authorized teams search internal PDFs, contracts, technical specifications, and historical records. The implementation can include permission checks, source citations, audit logging, and deployment controls selected for the project’s security requirements.',
+    overview: 'Tekmora builds Retrieval-Augmented Generation (RAG) systems that help authorized teams search internal PDFs, contracts, technical specifications, and historical records. The implementation can include permission checks, source citations, audit logging, and deployment controls selected for the projectâ€™s security requirements.',
     keyCapabilities: [
       {
         title: 'Hybrid Semantic & Keyword Search',
@@ -476,7 +476,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'Standard RAG systems fail on tables. We use specialized layout-aware extractors (Unstructured, Camelot) that convert tabular records into Markdown or structured JSON before embedding, preserving cell relationships and exact financial totals.'
       }
     ],
-    relevantProjectSlugs: ['citi-books-platform', 'dome-enterprise', 'transcend-healthcare']
+    relevantProjectSlugs: ['citi-books-platform', 'ems-employee-management', 'transcend-healthcare']
   },
 
   // 05: Security, Auth & Multi-Tenant Systems
@@ -519,7 +519,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { category: 'Compliance & Audit', items: ['OpenTelemetry', 'CloudWatch Logs', 'Structured Audit Tables'] }
     ],
     developmentProcess: [
-      { phase: '01', name: 'Threat Modeling & Matrix Audit', description: 'We map user roles, organizational hierarchies, API attack surfaces, and compliance requirements.' },
+      { phase: '01', name: 'Threat Modeling & Access Audit', description: 'We map user roles, organizational hierarchies, API attack surfaces, and compliance requirements.' },
       { phase: '02', name: 'Database Policy Architecture', description: 'We write declarative row-level security policies and cryptographic hashing safeguards.' },
       { phase: '03', name: 'SSO & Identity Layer Build', description: 'We implement SAML/OIDC handlers, SCIM user provisioning, and session tokens.' },
       { phase: '04', name: 'Penetration & Escalation Testing', description: 'We run automated fuzzing, IDOR vulnerability tests, and simulated privilege escalation.' },
@@ -539,7 +539,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'We use AWS KMS / HashiCorp Vault envelope encryption. Data is encrypted using unique data keys before storage, ensuring that even in the unlikely event of a raw database dump, customer secrets remain fully unreadable.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'grabzer-admin', 'leoedge-dashboard']
+    relevantProjectSlugs: ['ems-employee-management', 'grabzer-admin', 'leoedge-dashboard']
   },
 
   // 06: Production Hardening & AI-Code Rescue
@@ -602,7 +602,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'We offer emergency stabilization response. Within 48 hours, our senior engineers can profile your production environment, identify root-cause memory leaks or deadlocks, and deploy targeted hotfixes.'
       }
     ],
-    relevantProjectSlugs: ['comments-fusion', 'shoestops', 'dome-enterprise']
+    relevantProjectSlugs: ['comments-fusion', 'shoestops', 'ems-employee-management']
   },
 
   // 07: API & Stripe Integrations
@@ -679,7 +679,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Business dashboard and internal tools development',
     heroHeadline: 'Business dashboards and internal tools that replace spreadsheet chaos.',
     overview:
-      'When status lives in exports, shared drives, and chat threads, managers spend time assembling reports instead of acting on them. Tekmora builds custom business dashboards and internal tools that surface the right records, approvals, and metrics in one place—shaped around your roles, data sources, and operating cadence.',
+      'When status lives in exports, shared drives, and chat threads, managers spend time assembling reports instead of acting on them. Tekmora builds custom business dashboards and internal tools that surface the right records, approvals, and metrics in one placeâshaped around your roles, data sources, and operating cadence.',
     architectureApproach:
       'Identify the decisions people need to make, the source systems that hold the data, and the actions that should happen in the tool. Build a maintainable console with clear permissions and reporting before adding complexity.',
     keyCapabilities: [
@@ -754,7 +754,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       {
         question: 'What evidence do you have for this kind of work?',
         answer:
-          'Case studies such as DOME and related admin/dashboard projects show internal tools, permissions, and operational reporting. Review projects at tekmorasolution.com/work.'
+          'Case studies such as EMS and related admin/dashboard projects show internal tools, permissions, and operational reporting. Review projects at tekmorasolution.com/work.'
       },
       {
         question: 'How does a project start?',
@@ -777,7 +777,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       }
     ],
     industries: ['Operations', 'Services', 'Commerce', 'Healthcare'],
-    relevantProjectSlugs: ['dome-enterprise', 'grabzer-admin', 'leoedge-dashboard', 'sap-b1-production-dashboard'],
+    relevantProjectSlugs: ['ems-employee-management', 'grabzer-admin', 'leoedge-dashboard', 'sap-b1-production-dashboard'],
     ctaHeadline: 'Discuss a dashboard or internal tools project',
     ctaDesc: 'Tell us which reports or back-office workflows are manual today. We will review whether a focused dashboard or broader internal tool is the better path.'
   },
@@ -852,7 +852,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         description: 'A full rebuild is unnecessary, but recurring bugs, missing features, or fragile integrations are slowing daily work.'
       }
     ],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'dome-enterprise']
+    relevantProjectSlugs: ['warehouse-grn-automation', 'ems-employee-management']
   },
 
   // 10: Maintenance Retainers
@@ -915,7 +915,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'We offer flexible 3-month, 6-month, and 12-month agreements. We earn your continued partnership through consistent, high-velocity engineering delivery.'
       }
     ],
-    relevantProjectSlugs: ['seven-koncepts', 'transcend-healthcare', 'dome-enterprise']
+    relevantProjectSlugs: ['seven-koncepts', 'transcend-healthcare', 'ems-employee-management']
   },
 
   // 11: AI Customer Support & Chatbots
@@ -987,11 +987,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '12',
     category: 'saas-modernization',
     title: 'Web Application Development',
-    shortDesc: 'Custom web apps, portals, and dashboards for business workflows — not brochure sites.',
+    shortDesc: 'Custom web apps, portals, and dashboards for business workflows not brochure sites.',
     tagline: 'Web applications designed around repeatable business tasks.',
     primaryTopic: 'Custom web application development',
     heroHeadline: 'Custom web applications designed around real workflows.',
-    overview: 'We develop browser-based applications for customers, employees, and partners who need to complete ongoing tasks—not simply read marketing content. Typical scopes include account portals, dashboards, workflow applications, and secure operational interfaces with maintainable APIs and permissions.',
+    overview: 'We develop browser-based applications for customers, employees, and partners who need to complete ongoing tasksânot simply read marketing content. Typical scopes include account portals, dashboards, workflow applications, and secure operational interfaces with maintainable APIs and permissions.',
     keyCapabilities: [
       {
         title: 'Business websites',
@@ -1029,7 +1029,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: 'What’s the difference between a website and a web application?',
+        question: 'Whatâ€™s the difference between a website and a web application?',
         answer: 'A business website communicates information and helps visitors take action. A web application allows users to complete tasks, manage data, and interact with a system over time.'
       },
       {
@@ -1051,7 +1051,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         description: 'People avoid the tool, or every small change takes longer than it should because the interface and structure grew without a clear plan.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'citi-books-platform']
+    relevantProjectSlugs: ['ems-employee-management', 'citi-books-platform']
   },
 
   // 13: Mobile App Development
@@ -1064,7 +1064,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     tagline: 'Mobile apps that make everyday tasks easier.',
     primaryTopic: 'Mobile app development',
     heroHeadline: 'Mobile apps that make everyday tasks easier.',
-    overview: 'We develop mobile applications for businesses that want to reach customers, deliver services, or give teams access to tools while they’re on the move. Before building screens, we focus on what users need to do and which interactions should stay simple.',
+    overview: 'We develop mobile applications for businesses that want to reach customers, deliver services, or give teams access to tools while theyâ€™re on the move. Before building screens, we focus on what users need to do and which interactions should stay simple.',
     keyCapabilities: [
       {
         title: 'User accounts and profiles',
@@ -1124,7 +1124,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         description: 'An existing product has a website or back office, but the mobile journey users actually need is missing or unreliable.'
       }
     ],
-    relevantProjectSlugs: ['matrix-field-service', 'glucotrack-cgm', 'quran-ayat-app']
+    relevantProjectSlugs: ['service-manager-system', 'glucotrack-cgm', 'quran-ayat-app']
   },
 
   // 14: Enterprise Software Development (Existing)
@@ -1187,7 +1187,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'We utilize transactional database saves with rollback safeguards and client-side optimistic caching.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'leoedge-dashboard', 'grabzer-admin', 'sap-b1-production-dashboard']
+    relevantProjectSlugs: ['ems-employee-management', 'leoedge-dashboard', 'grabzer-admin', 'sap-b1-production-dashboard']
   },
 
   // 15: SAP Business One operational integration (primary SEO path)
@@ -1196,12 +1196,12 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '15',
     category: 'enterprise-cloud',
     title: 'SAP Business One Operational Integration',
-    shortDesc: 'Connect warehouse, manufacturing, and operational apps to SAP Business One — without slowing the live ERP.',
+    shortDesc: 'Connect warehouse, manufacturing, and operational apps to SAP Business One without slowing the live ERP.',
     tagline: 'Operational software connected to SAP Business One.',
     primaryTopic: 'SAP Business One operational integration',
     heroHeadline: 'Connect operational workflows to SAP Business One.',
     overview:
-      'Tekmora Solutions builds integration layers and operator-facing interfaces that talk to SAP Business One. Typical work includes warehouse scanners, goods-receipt commits, shop-floor monitors, and inventory visibility — so teams stop re-keying into SAP screens. For Service Layer / DI API middleware alone, see the technical SAP B1 automation page.',
+      'Tekmora Solutions builds integration layers and operator-facing interfaces that talk to SAP Business One. Typical work includes warehouse scanners, goods-receipt commits, shop-floor monitors, and inventory visibility so teams stop re-keying into SAP screens. For Service Layer / DI API middleware alone, see the technical SAP B1 automation page.',
     keyCapabilities: [
       {
         title: 'Service Layer & DI API connectivity',
@@ -1256,10 +1256,10 @@ export const SERVICES_DATA: ServiceDetail[] = [
       {
         question: 'How is this different from the Service Layer automation page?',
         answer:
-          'This page covers operational outcomes — warehouse, manufacturing, and operator workflows on SAP Business One. The Service Layer & DI API page focuses on technical middleware, document automation, and portal data access.'
+          'This page covers operational outcomes warehouse, manufacturing, and operator workflows on SAP Business One. The Service Layer & DI API page focuses on technical middleware, document automation, and portal data access.'
       }
     ],
-    relevantProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'dome-enterprise']
+    relevantProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'ems-employee-management']
   },
 
   // 16: Warehouse Management Systems
@@ -1273,7 +1273,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Warehouse management software and GRN automation',
     heroHeadline: 'Warehouse management software and GRN automation for receiving teams.',
     overview:
-      'Many warehouses still rely on paper GRNs, spreadsheets, and re-keying into an ERP such as SAP Business One. Tekmora Solutions builds warehouse management software focused on receiving, purchase-order checks, inventory visibility, labeling, and dock-to-stock workflows — so floor data stays consistent without buying a full packaged WMS when you only need the pieces that matter. For broader ERP-connected warehouse execution platforms, see the ERP-connected WMS page.',
+      'Many warehouses still rely on paper GRNs, spreadsheets, and re-keying into an ERP such as SAP Business One. Tekmora Solutions builds warehouse management software focused on receiving, purchase-order checks, inventory visibility, labeling, and dock-to-stock workflows so floor data stays consistent without buying a full packaged WMS when you only need the pieces that matter. For broader ERP-connected warehouse execution platforms, see the ERP-connected WMS page.',
     architectureApproach:
       'Start with the dock and floor process: documents, SKUs, exceptions, and where data must land in ERP or inventory systems. Build the first release around receiving and visibility, then expand to put-away, transfers, or labeling as the operation proves the workflow.',
     keyCapabilities: [
@@ -1371,7 +1371,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       }
     ],
     industries: ['Warehouse', 'Distribution', 'Manufacturing', 'Logistics'],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard', 'dome-enterprise'],
+    relevantProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard', 'ems-employee-management'],
     ctaHeadline: 'Discuss a warehouse software project',
     ctaDesc: 'Tell us how receiving and inventory work today. We will review whether focused warehouse software or an ERP-connected workflow is the better path.'
   },
@@ -1387,7 +1387,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'WordPress development',
     heroHeadline: 'WordPress development for business sites and online stores.',
     overview:
-      'Tekmora builds and improves WordPress sites when a CMS-driven website or WooCommerce store is the right fit. Work can include custom themes, Gutenberg blocks, plugins, WooCommerce setup, migrations, performance cleanup, and integrations with forms, CRMs, or payment tools—without inventing unnecessary complexity.',
+      'Tekmora builds and improves WordPress sites when a CMS-driven website or WooCommerce store is the right fit. Work can include custom themes, Gutenberg blocks, plugins, WooCommerce setup, migrations, performance cleanup, and integrations with forms, CRMs, or payment toolsâwithout inventing unnecessary complexity.',
     architectureApproach:
       'Start from content structure, editing needs, and any commerce or integration requirements. Prefer maintainable themes and focused plugins over heavy page-builder stacks when performance and long-term ownership matter.',
     keyCapabilities: [
@@ -1532,9 +1532,9 @@ export const SERVICES_DATA: ServiceDetail[] = [
         answer: 'When teams rely on spreadsheets, disconnected systems, or repetitive manual tasks, purpose-built software can help bring the work into a more structured process.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'warehouse-grn-automation'],
+    relevantProjectSlugs: ['ems-employee-management', 'warehouse-grn-automation'],
     businessProblems: [
-      { title: 'Off-the-shelf tools don’t fit', description: 'Important work is spread across spreadsheets and disconnected systems.' },
+      { title: 'Off-the-shelf tools donâ€™t fit', description: 'Important work is spread across spreadsheets and disconnected systems.' },
       { title: 'Manual handoffs slow things down', description: 'Teams re-enter the same information or chase approvals outside a shared system.' }
     ],
     industries: ['Operations', 'Services', 'Healthcare', 'Commerce']
@@ -1624,7 +1624,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       {
         question: 'What evidence do you have for this kind of work?',
         answer:
-          'The DOME case study documents an internal operations product involving workflows, permissions, audit trails, and reporting. Review it at tekmorasolution.com/work/dome-enterprise.'
+          'The EMS case study documents an employee management product involving workflows, permissions, audit trails, and reporting. Review it at tekmorasolution.com/work/ems-employee-management.'
       },
       {
         question: 'How does a project start?',
@@ -1647,7 +1647,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       }
     ],
     industries: ['Operations', 'Distribution', 'Manufacturing', 'Services'],
-    relevantProjectSlugs: ['dome-enterprise', 'warehouse-grn-automation', 'sap-b1-production-dashboard'],
+    relevantProjectSlugs: ['ems-employee-management', 'warehouse-grn-automation', 'sap-b1-production-dashboard'],
     ctaHeadline: 'Discuss an operations software project',
     ctaDesc: 'Tell us which workflows are manual today. We will review whether a focused custom system or an ERP extension is the better path.'
   },
@@ -1689,7 +1689,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         question: 'Can design work support an existing product?',
-        answer: 'Yes. Design can improve an existing application’s workflows and screens as well as shape a new product.'
+        answer: 'Yes. Design can improve an existing applicationâ€™s workflows and screens as well as shape a new product.'
       }
     ],
     businessProblems: [
@@ -1702,7 +1702,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
         description: 'Engineering is ready to build, but user flows, states, and expected behavior are still too ambiguous to implement confidently.'
       }
     ],
-    relevantProjectSlugs: ['dome-enterprise', 'citi-books-platform', 'glucotrack-cgm']
+    relevantProjectSlugs: ['ems-employee-management', 'citi-books-platform', 'glucotrack-cgm']
   },
   {
     slug: 'web-development',
@@ -1746,12 +1746,12 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C03',
     category: 'enterprise-cloud',
     title: 'ERP-Connected Warehouse Execution',
-    shortDesc: 'Full warehouse execution layers — scanning, put-away, transfers, and dispatch — wired to an existing ERP.',
+    shortDesc: 'Full warehouse execution layers scanning, put-away, transfers, and dispatch wired to an existing ERP.',
     tagline: 'Warehouse-floor execution connected to ERP inventory and dispatch.',
     primaryTopic: 'ERP-connected warehouse execution systems',
     heroHeadline: 'Warehouse execution platforms connected to ERP workflows.',
     overview:
-      'Use this page when you need a broader warehouse execution layer — barcode put-away, transfers, picking, and dispatch — coordinated with an existing ERP. Receiving and GRN automation alone belong on the Warehouse Management Software page. SAP Business One-specific operator apps and commits are covered on the SAP Business One operational integration page.',
+      'Use this page when you need a broader warehouse execution layer barcode put-away, transfers, picking, and dispatch coordinated with an existing ERP. Receiving and GRN automation alone belong on the Warehouse Management Software page. SAP Business One-specific operator apps and commits are covered on the SAP Business One operational integration page.',
     architectureApproach: 'Event-driven architecture to handle high-volume inventory movements, coupled with offline-first mobile scanning applications for warehouse floor staff.',
     keyCapabilities: [
       { title: 'Inventory Management', description: 'Real-time stock visibility and location tracking.' },
@@ -1772,7 +1772,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { question: 'Can you replace an existing warehouse system?', answer: 'Yes, we specialize in migrating from legacy or paper-based systems to modern digital platforms.' },
       { question: 'Can you build modules incrementally?', answer: 'Yes. We often start with Goods Receipt and incrementally roll out Dispatch, Returns, and cycle counting.' }
     ],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'matrix-field-service'],
+    relevantProjectSlugs: ['warehouse-grn-automation', 'service-manager-system'],
     businessProblems: [
       { title: 'Lost inventory', description: 'Items are in the warehouse but cannot be located in the system.' },
       { title: 'Manual data entry errors', description: 'Paper-based picking leads to shipping the wrong items.' }
@@ -1784,7 +1784,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C04',
     category: 'enterprise-cloud',
     title: 'SAP B1 Service Layer & DI API Automation',
-    shortDesc: 'Technical middleware for SAP Business One Service Layer and DI API — document posting, sync, and portals.',
+    shortDesc: 'Technical middleware for SAP Business One Service Layer and DI API document posting, sync, and portals.',
     tagline: 'Controlled SAP Business One data flows through Service Layer and DI API.',
     primaryTopic: 'SAP B1 Service Layer and DI API automation',
     heroHeadline: 'Technical SAP Business One middleware and document automation.',
@@ -1859,7 +1859,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { question: 'Do you build native or cross-platform?', answer: 'We primarily use React Native to deliver iOS and Android apps faster, but we write native code when hardware performance demands it.' },
       { question: 'Can you integrate with mobile device management (MDM)?', answer: 'Yes, we can build apps designed for enterprise deployment via Jamf, Intune, or AirWatch.' }
     ],
-    relevantProjectSlugs: ['matrix-field-service', 'quran-ayat-app', 'shoestops'],
+    relevantProjectSlugs: ['service-manager-system', 'quran-ayat-app', 'shoestops'],
     businessProblems: [
       { title: 'Field workers lack connectivity', description: 'Staff in remote locations cannot access or submit data because they have no cell service.' },
       { title: 'Clunky mobile experiences', description: 'Your current mobile app is just a wrapped website and feels slow.' }
@@ -1930,7 +1930,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { phase: '04', name: 'Stress Testing', description: 'Simulating outages to ensure the system recovers gracefully.' }
     ],
     faqs: [
-      { question: 'What happens if the receiving API goes down?', answer: 'A suitable integration can queue requests, retry with bounded exponential backoff, surface exhausted attempts, and support reconciliation. Recovery behavior is tested against the receiving system’s constraints.' },
+      { question: 'What happens if the receiving API goes down?', answer: 'A suitable integration can queue requests, retry with bounded exponential backoff, surface exhausted attempts, and support reconciliation. Recovery behavior is tested against the receiving systemâ€™s constraints.' },
       { question: 'Can you integrate with SOAP APIs?', answer: 'Yes, we regularly integrate with legacy SOAP, XML, and even flat-file FTP drops.' }
     ],
     relevantProjectSlugs: ['api-stripe-integrations', 'citi-books-platform'],
@@ -1950,7 +1950,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Shopify development',
     heroHeadline: 'Shopify development for stores that need to sell cleanly.',
     overview:
-      'Tekmora builds and improves Shopify stores when ecommerce is the priority. Work can include theme customization, product and collection setup, checkout improvements, Shopify apps, migrations, and integrations with shipping, inventory, or marketing tools—shaped around how the store actually needs to operate.',
+      'Tekmora builds and improves Shopify stores when ecommerce is the priority. Work can include theme customization, product and collection setup, checkout improvements, Shopify apps, migrations, and integrations with shipping, inventory, or marketing toolsâshaped around how the store actually needs to operate.',
     architectureApproach:
       'Start from the catalog, checkout path, and operational tools the store depends on. Customize the theme and add apps or integrations only where they support conversion or operations, keeping the store maintainable.',
     keyCapabilities: [

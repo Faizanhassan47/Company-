@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
@@ -18,8 +18,8 @@ const GROUP_META: Record<
     image: '/images/marketing/hero/software-workspace-editorial.jpg',
     imageAlt: 'Developer workstation used for application engineering',
     related: [
-      { label: 'DOME', to: '/work/dome-enterprise' },
-      { label: 'Matrix', to: '/work/matrix-field-service' }
+      { label: 'EMS', to: '/work/ems-employee-management' },
+      { label: 'Service Manager', to: '/work/service-manager-system' }
     ]
   },
   enterprise: {
@@ -114,7 +114,7 @@ export const ServicesPage: React.FC = () => {
   return (
     <main className="services-page corp-services" id="main-content">
       <SEOHead
-        title="Software Development Services — Tekmora Solutions"
+        title="Software Development Services Tekmora Solutions"
         description="Custom software, ERP, warehouse software, business dashboards, web apps, mobile apps, SaaS, WordPress, Shopify, and integrations from Tekmora Solutions."
         canonical="https://www.tekmorasolution.com/services"
         jsonLd={buildServicesItemListSchema()}

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { PROJECTS } from '../../data/projects';
 import './ProjectPosters.css';
 
@@ -14,11 +14,11 @@ type PosterSpec = {
 };
 
 const POSTERS: Record<string, PosterSpec> = {
-  'dome-enterprise': {
-    src: '/projects/dome.png',
-    alt: 'DOME digital office platform dashboard',
-    kicker: 'Enterprise',
-    title: 'DOME',
+  'ems-employee-management': {
+    src: '/projects/ems.png',
+    alt: 'EMS Employee Management System web dashboard and mobile self-service',
+    kicker: 'Employee management',
+    title: 'EMS',
     className: 'poster-wide'
   },
   'citi-books-platform': {
@@ -30,16 +30,16 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'glucotrack-cgm': {
     src: '/projects/glucotrack-phones.png',
-    alt: 'GlucoTrack app showing a live glucose reading, sensor connection and device settings',
-    kicker: 'Healthcare',
-    title: 'GlucoTrack',
+    alt: 'Circle CGM patient app with live glucose reading, sensor connection and wellness dashboard',
+    kicker: 'Healthcare· IoT',
+    title: 'Circle CGM',
     className: 'poster-app'
   },
-  'matrix-field-service': {
-    src: '/projects/matrix.png',
-    alt: 'Matrix field service app with jobs, live tracking and equipment scan',
-    kicker: 'Field service',
-    title: 'Matrix',
+  'service-manager-system': {
+    src: '/projects/service-manager.png',
+    alt: 'Service Manager System mobile app for field visits, tickets and QR scan',
+    kicker: 'Field service· Mobile',
+    title: 'Service Manager',
     className: 'poster-wide'
   },
   'quran-ayat-app': {
@@ -58,9 +58,9 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'warehouse-grn-automation': {
     src: '/projects/warehouse.png',
-    alt: 'Warehouse production system with scan and track and a ERP dashboard',
-    kicker: 'Operations',
-    title: 'WPS',
+    alt: 'WMS warehouse management system with inventory, GRN and SAP Business One operations',
+    kicker: 'Warehouse· SAP B1',
+    title: 'WMS',
     className: 'poster-wide'
   },
   shoestops: {
@@ -85,10 +85,10 @@ const POSTERS: Record<string, PosterSpec> = {
     className: 'poster-wide'
   },
   'sap-b1-production-dashboard': {
-    src: '/projects/sap-b1.png',
-    alt: 'ERP production analytics dashboard',
-    kicker: 'Manufacturing',
-    title: 'ERP',
+    src: '/projects/pms.png',
+    alt: 'PMS production management system with orders, planning and machine efficiency',
+    kicker: 'Manufacturing· SAP B1',
+    title: 'PMS',
     className: 'poster-wide'
   },
   'leoedge-dashboard': {
@@ -142,8 +142,8 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'islamabad-prime-builders': {
     src: '/projects/islamabad-prime-builders.png',
-    alt: 'Islamabad Prime Builders real estate site and payments dashboard',
-    kicker: 'Real estate',
+    alt: 'Islamabad Prime Builders public website and property sales installment management system',
+    kicker: 'Real estate ERP',
     title: 'Prime Builders',
     className: 'poster-wide'
   }
@@ -178,7 +178,7 @@ const TypePoster: React.FC<{ title: string; category: string; stack: string[] }>
       <strong>{title}</strong>
     </figcaption>
     <p>{category}</p>
-    {stack.length > 0 && <div className="poster-stack">{stack.join('  ·  ')}</div>}
+    {stack.length > 0 && <div className="poster-stack">{stack.join(' ·  ')}</div>}
   </figure>
 );
 
