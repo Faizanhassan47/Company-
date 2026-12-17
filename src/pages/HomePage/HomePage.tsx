@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
@@ -13,29 +13,139 @@ const VISIBLE_HOME_FAQS = HOME_FAQS.slice(0, 8);
 const FEATURED = [
   {
     slug: 'warehouse-grn-automation',
-    name: 'Warehouse GRN',
-    line: 'Receiving workflow with document intake, PO matching, exceptions, and SAP Business One commit.',
-    tag: 'Warehouse · SAP B1'
+    name: 'WMS',
+    line: 'Warehouse & inventory: GRN, transfers, dispatch, reports, SAP B1.',
+    tag: 'Warehouse· SAP B1'
   },
   {
-    slug: 'dome-enterprise',
-    name: 'DOME',
-    line: 'Internal product: operations workflows, permissions, audit trails, and reporting.',
-    tag: 'Internal product'
+    slug: 'ems-employee-management',
+    name: 'EMS',
+    line: 'Employee management: attendance, leave, departments, mobile self-service.',
+    tag: 'HR· Web + Mobile'
   },
   {
     slug: 'sap-b1-production-dashboard',
-    name: 'SAP B1 Production Dashboard',
-    line: 'Production and inventory visibility pulled from SAP Business One into one operating view.',
-    tag: 'Manufacturing · SAP'
+    name: 'PMS',
+    line: 'Production orders, demand planning, BOM, machine efficiency SAP Business One.',
+    tag: 'Manufacturing· SAP B1'
   },
   {
-    slug: 'matrix-field-service',
-    name: 'Matrix',
-    line: 'Offline-first field service app for jobs, evidence capture, and sync.',
-    tag: 'Field service'
+    slug: 'service-manager-system',
+    name: 'Service Manager',
+    line: 'Field visits, service tickets, equipment QR scan, complete visit.',
+    tag: 'Field service· Mobile'
   }
 ] as const;
+
+type FeaturedProject = (typeof FEATURED)[number];
+
+const HomeSelectedWork: React.FC = () => {
+  const [activeSlug, setActiveSlug] = useState<FeaturedProject['slug']>(FEATURED[0].slug);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const offsetRef = useRef(0);
+
+  const active = useMemo(
+    () => FEATURED.find(item => item.slug === activeSlug) ?? FEATURED[0],
+    [activeSlug]
+  );
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let frame = 0;
+    let last = 0;
+
+    const tick = (now: number) => {
+      if (!last) last = now;
+      const delta = Math.min(now - last, 32);
+      last = now;
+
+      if (!pausedRef.current) {
+        const speed = window.matchMedia('(max-width: 640px)').matches ? 0.32 : 0.45;
+        offsetRef.current += speed * (delta / 16.67);
+        const loopWidth = track.scrollWidth / 2;
+        if (loopWidth > 0 && offsetRef.current >= loopWidth) {
+          offsetRef.current -= loopWidth;
+        }
+        track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+      }
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const renderRailSet = (setKey: string, hidden?: boolean) => (
+    <div
+      key={setKey}
+      className="home-work-rail-set"
+      aria-hidden={hidden ? true : undefined}
+    >
+      {FEATURED.map(item => (
+        <button
+          key={`${setKey}-${item.slug}`}
+          type="button"
+          className={`home-work-card${item.slug === activeSlug ? ' is-active' : ''}`}
+          onClick={() => setActiveSlug(item.slug)}
+          aria-pressed={item.slug === activeSlug}
+          tabIndex={hidden ? -1 : undefined}
+        >
+          <div className="home-work-media">
+            <ProjectPoster slug={item.slug} />
+          </div>
+          <span>{item.tag}</span>
+          <h3>{item.name}</h3>
+          <p>{item.line}</p>
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="home-selected-work">
+      <Link to={`/work/${active.slug}`} className="home-feature" key={active.slug}>
+        <div className="home-feature-media">
+          <ProjectPoster slug={active.slug} priority />
+        </div>
+        <div className="home-feature-copy">
+          <span>{active.tag}</span>
+          <h3>{active.name}</h3>
+          <p>{active.line}</p>
+          <em>
+            View case study
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </em>
+        </div>
+      </Link>
+
+      <div
+        className="home-work-rail"
+        aria-label="Browse all selected projects"
+        onMouseEnter={() => {
+          pausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          pausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          pausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          pausedRef.current = false;
+        }}
+      >
+        <div className="home-work-rail-track" ref={trackRef}>
+          {renderRailSet('a')}
+          {renderRailSet('b', true)}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const CAPABILITY_GROUPS = [
   {
@@ -87,7 +197,7 @@ const INDUSTRIES = [
 
 const STANDARDS = [
   { title: 'Maintainable architecture', text: 'Clear module boundaries and data models that support change after launch.' },
-  { title: 'Software security', text: 'Authentication, roles, and access controls designed into the product—not bolted on later.' },
+  { title: 'Software security', text: 'Authentication, roles, and access controls designed into the productânot bolted on later.' },
   { title: 'Performance', text: 'Practical budgets for load times, queries, and high-traffic workflows.' },
   { title: 'Integration reliability', text: 'Idempotent APIs, retries, and failure handling when systems exchange data.' },
   { title: 'Testing', text: 'Validation against real operating scenarios, permissions, and edge cases.' },
@@ -95,7 +205,7 @@ const STANDARDS = [
 ] as const;
 
 const PROCESS = [
-  { title: 'Discovery', text: 'Review the problem, users, current tools, and what “done” means for the first release.' },
+  { title: 'Discovery', text: 'Review the problem, users, current tools, and what€œdoneâ€ means for the first release.' },
   { title: 'Planning', text: 'Agree features, integrations, milestones, and decision ownership before build expands.' },
   { title: 'Design & development', text: 'Build in visible increments with technical decisions tied to agreed requirements.' },
   { title: 'Testing', text: 'Validate workflows, permissions, edge cases, and integrations against operating scenarios.' },
@@ -160,7 +270,7 @@ export const HomePage: React.FC = () => {
             <span className="home-hero-accent">warehouse, field-service and operations teams</span>
           </h1>
           <p className="home-hero-lede">
-            Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work — from dock floors and plant dashboards to field apps and SaaS platforms.
+            Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work from dock floors and plant dashboards to field apps and SaaS platforms.
           </p>
           <div className="home-hero-actions">
             <Link
@@ -238,33 +348,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <Link to={`/work/${FEATURED[0].slug}`} className="home-feature">
-            <div className="home-feature-media">
-              <ProjectPoster slug={FEATURED[0].slug} priority />
-            </div>
-            <div className="home-feature-copy">
-              <span>{FEATURED[0].tag}</span>
-              <h3>{FEATURED[0].name}</h3>
-              <p>{FEATURED[0].line}</p>
-              <em>
-                View case study
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </em>
-            </div>
-          </Link>
-
-          <div className="home-work-grid">
-            {FEATURED.slice(1).map(item => (
-              <Link key={item.slug} to={`/work/${item.slug}`} className="home-work-card">
-                <div className="home-work-media">
-                  <ProjectPoster slug={item.slug} />
-                </div>
-                <span>{item.tag}</span>
-                <h3>{item.name}</h3>
-                <p>{item.line}</p>
-              </Link>
-            ))}
-          </div>
+          <HomeSelectedWork />
         </div>
       </section>
 
@@ -275,7 +359,7 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Engineering capabilities</p>
               <h2>What we design and build.</h2>
               <p className="section-lede">
-                Organised by the kind of product or system you need—not by buzzwords.
+                Organised by the kind of product or system you needânot by buzzwords.
               </p>
             </div>
             <Link to="/services" className="corp-text-link">
@@ -329,14 +413,14 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Trust signals</p>
               <h2>What delivery looks like in practice.</h2>
               <p className="section-lede">
-                Short notes drawn from shipped project write-ups — not invented star ratings.
+                Short notes drawn from shipped project write-ups not invented star ratings.
               </p>
             </div>
           </div>
           <div className="home-trust-grid">
             {TRUST_QUOTES.map(item => (
               <blockquote key={item.project} className="home-trust-card">
-                <p>“{item.quote}”</p>
+                <p>â€œ{item.quote}â€</p>
                 <footer>
                   <cite>{item.role}</cite>
                   <span>{item.project}</span>
@@ -370,7 +454,7 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Engagement models</p>
               <h2>How teams usually work with us.</h2>
               <p className="section-lede">
-                Fixed-scope projects, ongoing retainers, and white-label capacity for agencies — pick the model that matches the work.
+                Fixed-scope projects, ongoing retainers, and white-label capacity for agencies pick the model that matches the work.
               </p>
             </div>
             <Link to="/agency-partners" className="corp-text-link">
@@ -440,7 +524,7 @@ export const HomePage: React.FC = () => {
             <p className="corp-kicker">Company</p>
             <h2>Software engineering for how the business actually runs.</h2>
             <p>
-              Tekmora Solutions designs and develops custom software for organisations that need systems fitted to their processes—operations platforms, warehouse workflows, field apps, SaaS products, and the integrations that connect them.
+              Tekmora Solutions designs and develops custom software for organisations that need systems fitted to their processesâoperations platforms, warehouse workflows, field apps, SaaS products, and the integrations that connect them.
             </p>
             <Link to="/about" className="corp-text-link">
               About Tekmora

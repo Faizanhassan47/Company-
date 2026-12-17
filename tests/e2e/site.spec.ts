@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+﻿import { expect, test } from '@playwright/test';
 
 const publicPages = ['/', '/about', '/services', '/work', '/industries', '/insights', '/contact', '/privacy', '/terms'];
 const seoPages = [
@@ -6,7 +6,7 @@ const seoPages = [
   '/about',
   '/services',
   '/services/custom-software-development',
-  '/work/dome-enterprise',
+  '/work/ems-employee-management',
   '/industries/manufacturing',
   '/insights/how-sap-business-one-integrations-connect-operational-applications',
   '/contact'

@@ -195,7 +195,7 @@ export const HOME_FAQS = [
   {
     question: 'Where can I see Tekmora’s work?',
     answer:
-      'Selected projects and case studies are published at https://www.tekmorasolution.com/work, including warehouse GRN automation with SAP Business One commit, the DOME internal operations product, and the SAP B1 production dashboard.'
+      'Selected projects and case studies are published at https://www.tekmorasolution.com/work, including warehouse GRN automation with SAP Business One commit, the EMS employee management product, and the SAP B1 production dashboard.'
   },
   {
     question: 'Do you have client reviews or references?',

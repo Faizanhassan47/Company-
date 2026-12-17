@@ -1,4 +1,4 @@
-export interface IndustryDetail {
+﻿export interface IndustryDetail {
   slug: string;
   number: string;
   title: string;
@@ -62,7 +62,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       }
     ],
     relatedServiceSlugs: ['sap-business-one-integration', 'enterprise-software-development', 'warehouse-management-systems'],
-    relatedProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'dome-enterprise'],
+    relatedProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'ems-employee-management'],
     faqs: [
       {
         question: 'Can your software run on existing industrial touch monitors on the factory floor?',
@@ -115,7 +115,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       }
     ],
     relatedServiceSlugs: ['warehouse-management-systems', 'sap-business-one-integration', 'enterprise-software-development'],
-    relatedProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard', 'dome-enterprise'],
+    relatedProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard', 'ems-employee-management'],
     faqs: [
       {
         question: 'Can you integrate with our existing thermal barcode printers?',
@@ -168,7 +168,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       }
     ],
     relatedServiceSlugs: ['mobile-app-development', 'web-application-development', 'enterprise-software-development'],
-    relatedProjectSlugs: ['matrix-field-service', 'citi-books-platform', 'dome-enterprise'],
+    relatedProjectSlugs: ['service-manager-system', 'citi-books-platform', 'ems-employee-management'],
     faqs: [
       {
         question: 'How do you prevent battery drain with background GPS tracking?',
@@ -191,7 +191,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     title: 'E-Commerce & Digital Retail',
     tagline: 'High-speed custom storefronts, bespoke inventory management, and conversion-focused architectures.',
     heroHeadline: 'HIGH-PERFORMANCE E-COMMERCE FOR SCALING RETAIL BRANDS.',
-    overview: 'Standard e-commerce templates can accumulate plugins, slow checkout paths, and rigid inventory models. Tekmora builds custom MERN and Next.js e-commerce platforms and WooCommerce systems with performance budgets, dynamic product routing, and administrative workflows selected for the store’s needs.',
+    overview: 'Standard e-commerce templates can accumulate plugins, slow checkout paths, and rigid inventory models. Tekmora builds custom MERN and Next.js e-commerce platforms and WooCommerce systems with performance budgets, dynamic product routing, and administrative workflows selected for the storeâ€™s needs.',
     commonProblems: [
       {
         problem: 'Slow Category Page Filtering & High Bounce Rates',

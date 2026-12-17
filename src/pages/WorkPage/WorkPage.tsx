@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO_KIND_LABEL, PROJECTS, type CaseStudy } from '../../data/projects';
@@ -17,10 +17,10 @@ const FILTERS = [
 
 const FEATURED = [
   'islamabad-prime-builders',
-  'dome-enterprise',
+  'ems-employee-management',
   'citi-books-platform',
   'glucotrack-cgm',
-  'matrix-field-service',
+  'service-manager-system',
   'quran-ayat-app',
   'fitness-mobile-app',
   'warehouse-grn-automation'
@@ -59,7 +59,7 @@ export const WorkPage: React.FC = () => {
   return (
     <main className="work-page" id="main-content">
       <SEOHead
-        title="Software Projects & Case Studies — Tekmora"
+        title="Software Projects & Case Studies Tekmora"
         description="Browse software projects from Tekmora Solutions, including the problems they address, features developed, and technical decisions involved."
         canonical="https://www.tekmorasolution.com/work"
       />
@@ -127,8 +127,8 @@ export const WorkPage: React.FC = () => {
 
           <div className="work-glow">
             <div>
-              <h2>Tell us what you’re planning.</h2>
-              <p>Whether you’re starting a new product or improving an existing one, share what you need.</p>
+              <h2>Tell us what youâ€™re planning.</h2>
+              <p>Whether youâ€™re starting a new product or improving an existing one, share what you need.</p>
             </div>
             <Link to="/contact" className="studio-btn">Discuss Your Project <ArrowRight size={16} /></Link>
           </div>

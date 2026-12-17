@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { PORTFOLIO_KIND_LABEL, PROJECTS, type CaseStudy, type PortfolioKind } from '../../data/projects';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -29,7 +29,7 @@ const CASE_STUDY_RESOURCES: Record<string, Array<{ to: string; label: string }>>
     { to: '/services/data-bi-analytics', label: 'Business intelligence and data analytics' },
     { to: '/insights/building-operational-dashboards-with-sql-server-data', label: 'How to build a dashboard from SQL Server data' }
   ],
-  'dome-enterprise': [
+  'ems-employee-management': [
     { to: '/services/custom-software-development', label: 'Custom software development services' },
     { to: '/services/erp-operations-software', label: 'ERP-style operations software' },
     { to: '/insights/common-mistakes-in-internal-business-software', label: 'Common mistakes in internal business software' }
@@ -100,7 +100,7 @@ export const CaseStudyPage: React.FC = () => {
   return (
     <main className="case-page" id="main-content">
       <SEOHead
-        title={`${project.title} — Case Study | Tekmora Solutions`}
+        title={`${project.title} Case Study | Tekmora Solutions`}
         description={clipMetaDescription(`${project.title}: ${project.tagline}`)}
         canonical={`https://www.tekmorasolution.com/work/${project.slug}`}
         image={project.imageUrl}
@@ -114,7 +114,7 @@ export const CaseStudyPage: React.FC = () => {
             <span>/</span>
             {name}
           </p>
-          <p className="studio-kicker">Case study · {kindLabel}</p>
+          <p className="studio-kicker">Case study· {kindLabel}</p>
           <h1>{name}</h1>
           <p className="case-category">{category}</p>
           <p className="studio-lead">{summary}</p>
@@ -126,45 +126,9 @@ export const CaseStudyPage: React.FC = () => {
               <span className="soft-tag" key={tech}>{tech}</span>
             ))}
           </div>
-          {project.liveUrl ? (
-            <p className="case-kind-note">
-              Live site:{' '}
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                {project.liveUrl.replace(/^https?:\/\//, '')}
-              </a>
-            </p>
-          ) : null}
           <div className="case-hero-visual">
             <ProjectVisual slug={project.slug} />
           </div>
-          {project.slug === 'glucotrack-cgm' && (
-            <div className="cgm-gallery">
-              <img src="/projects/glucotrack-desk.jpg" alt="GlucoTrack on a phone and a dashboard" />
-              <img src="/projects/glucotrack-sensor.jpg" alt="GlucoTrack pairing with a CGM sensor" />
-              <img src="/projects/glucotrack-platform.jpg" alt="GlucoTrack mobile app, API and Bluetooth platform" />
-            </div>
-          )}
-          {project.slug === 'dome-enterprise' && (
-            <div className="dome-evidence">
-              <p className="case-kind-note">
-                DOME is an internal product case study. The visuals below document the product concept and presentation materials.
-              </p>
-              <div className="cgm-gallery dome-gallery">
-                <figure>
-                  <img src="/projects/dome-landing.jpg" alt="DOME product presentation showing connected business operations" />
-                  <figcaption>Product presentation — operations overview</figcaption>
-                </figure>
-                <figure>
-                  <img src="/projects/dome.png" alt="DOME digital office platform visual" />
-                  <figcaption>Product visual — digital office system</figcaption>
-                </figure>
-                <figure>
-                  <img src="/projects/dome-logo.png" alt="DOME product mark" />
-                  <figcaption>Product mark</figcaption>
-                </figure>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
@@ -351,7 +315,7 @@ export const CaseStudyPage: React.FC = () => {
           <div className="band-cta">
             <div>
               <h2>Build something similar</h2>
-              <p>If you need a comparable system, tell us about the workflow, users, and constraints. We’ll review the requirements and discuss next steps.</p>
+              <p>If you need a comparable system, tell us about the workflow, users, and constraints. Weâ€™ll review the requirements and discuss next steps.</p>
             </div>
             <div className="case-cta-actions">
               <Link

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { SERVICES_DATA, type ServiceDetail } from '../../data/services';
 import { PROJECTS } from '../../data/projects';
@@ -38,7 +38,7 @@ const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = 
   'erp-operations-software': [
     { to: '/services/custom-software-development', label: 'Custom software development for business workflows' },
     { to: '/insights/when-company-needs-custom-software-vs-saas', label: 'When custom operations software is a better fit than SaaS' },
-    { to: '/work/dome-enterprise', label: 'DOME business operations case study' }
+    { to: '/work/ems-employee-management', label: 'EMS employee management case study' }
   ],
   'internal-tools-dashboards': [
     { to: '/services/data-bi-analytics', label: 'Business intelligence and data analytics services' },
@@ -51,7 +51,7 @@ const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = 
   ],
   'custom-software-development': [
     { to: '/insights/custom-software-vs-off-the-shelf', label: 'Custom software versus off-the-shelf systems' },
-    { to: '/work/dome-enterprise', label: 'Business operations software case study' },
+    { to: '/work/ems-employee-management', label: 'Employee management software case study' },
     { to: '/services/erp-operations-software', label: 'ERP-style operations software' }
   ]
 };
@@ -149,7 +149,7 @@ export const ServiceDetailPage: React.FC = () => {
   return (
     <main className="service-detail-page" id="main-content">
       <SEOHead
-        title={`${service.title} — Tekmora Solutions`}
+        title={`${service.title} Tekmora Solutions`}
         description={clipMetaDescription(service.shortDesc)}
         canonical={`https://www.tekmorasolution.com/services/${service.slug}`}
         type="service"
@@ -389,7 +389,7 @@ export const ServiceDetailPage: React.FC = () => {
             </h2>
             <p className="sd-cta-sub">
               {service.ctaDesc ||
-                'Tell us about your product requirements, operational constraints, or system goals. We’ll provide direct architectural advice and a realistic delivery plan.'}
+                'Tell us about your product requirements, operational constraints, or system goals. Weâ€™ll provide direct architectural advice and a realistic delivery plan.'}
             </p>
           </div>
           <div className="sd-cta-action">

@@ -52,7 +52,7 @@ export const TRUST_QUOTES = [
     quote:
       'Field teams capture jobs and evidence offline, then sync when connectivity returns — without losing work mid-shift.',
     role: 'Field service project',
-    project: 'Matrix'
+    project: 'Service Manager'
   }
 ] as const;
 

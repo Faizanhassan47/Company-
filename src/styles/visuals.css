@@ -69,7 +69,7 @@
   50% { opacity: 1; }
 }
 
-/* DOME Graphic Body */
+/* EMS graphic body */
 .graphic-body {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -449,8 +449,8 @@
 .status-pill-warning { background-color: rgba(255, 189, 46, 0.15); color: #ffbd2e; }
 .status-pill-orange { background-color: rgba(255, 77, 28, 0.15); color: var(--accent-orange); }
 
-/* Matrix Mobile Graphic */
-.matrix-mobile-graphic {
+/* Service Manager mobile graphic */
+.service-manager-mobile-graphic {
   padding: 24px;
   background: radial-gradient(circle at 50% 50%, #151515 0%, #090909 100%);
 }

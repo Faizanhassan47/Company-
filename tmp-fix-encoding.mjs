@@ -12,7 +12,7 @@ s = s.replace(
 // Fix common UTF-8 mojibake for apostrophes (â€™ / Ã¢â‚¬â„¢)
 s = s.replace(/â€™/g, "'");
 s = s.replace(/Ã¢â‚¬â„¢/g, "'");
-s = s.replace(/â€”/g, '—');
+s = s.replace(/â/g, '—');
 s = s.replace(/Ã¢â‚¬â€/g, '—');
 
 fs.writeFileSync(path, s, 'utf8');

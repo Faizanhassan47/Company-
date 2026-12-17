@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -22,39 +22,39 @@ interface ProjectFeature {
 
 const FEATURED_PROJECTS: ProjectFeature[] = [
   {
-    id: 'dome-enterprise',
+    id: 'ems-employee-management',
     number: '01',
-    category: 'Operations & Logistics Platform',
-    title: 'Centralized Logistics & Dispatch Portal',
-    challenge: 'Operations were distributed across multiple disconnected departments and manual spreadsheets, resulting in delayed order dispatches and inventory discrepancies.',
-    whatWeBuilt: 'A centralized operational platform for fleet dispatching, warehouse inventory intake, and real-time ledger management with sub-120ms database queries.',
-    technologies: ['React', 'Node.js', '', 'AWS', 'Redis'],
+    category: 'Enterprise Management· SAP Business One',
+    title: 'EMS Employee Management System',
+    challenge: 'HR and managers needed one place for workforce overview, attendance, leave approvals, and department reporting with mobile self-service for employees.',
+    whatWeBuilt: 'A React web admin console and React Native mobile self-service app for employees, attendance, leave workflows, departments, and reports.',
+    technologies: ['React', 'React Native', 'Node.js', 'Express', 'SQL Server'],
     outcomes: [
-      { label: 'Depts Unified', val: '4 Branches' },
-      { label: 'Query Speed', val: '< 120ms' },
-      { label: 'Daily Volume', val: '14,800+ Txns' }
+      { label: 'Platforms', val: 'Web + Mobile' },
+      { label: 'Focus', val: 'Attendance· Leave' },
+      { label: 'Users', val: 'HR· Employees' }
     ],
-    slug: 'dome-enterprise',
-    imageSrc: '/projects/dome.png',
-    imageAlt: 'DOME digital office platform dashboard',
+    slug: 'ems-employee-management',
+    imageSrc: '/projects/ems.png',
+    imageAlt: 'EMS Employee Management System dashboard and mobile self-service',
     visualPosition: 'right'
   },
   {
-    id: 'matrix-field-service',
+    id: 'service-manager-system',
     number: '02',
-    category: 'Mobile Application',
-    title: 'Matrix Field Service & Inspection Suite',
-    challenge: 'Field technicians operating in remote substations with zero internet connection suffered audit data loss, dragging customer billing turnaround out to 14 days.',
-    whatWeBuilt: 'An offline-first mobile application featuring deterministic local SQLite persistence and cryptographic GPS-verified photographic sign-offs.',
-    technologies: ['React Native', 'TypeScript', 'Node.js', '', 'SQLite'],
+    category: 'Field Service· Mobile',
+    title: 'Service Manager System',
+    challenge: 'Field technicians needed a mobile home for todayâ€™s visits, service tickets, equipment QR scan, and completing on-site work.',
+    whatWeBuilt: 'A React Native/Expo app for field plans, service tickets with timelines, equipment QR scanning, and complete-visit actions.',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Vision Camera'],
     outcomes: [
-      { label: 'Offline Sync', val: '100% Reliable' },
-      { label: 'GPS Geotagging', val: 'Instant' },
-      { label: 'Billing Cycle', val: 'Same-Day' }
+      { label: 'Platforms', val: 'Android· iOS' },
+      { label: 'Focus', val: 'Visits· Tickets' },
+      { label: 'Field ops', val: 'QR· Complete visit' }
     ],
-    slug: 'matrix-field-service',
-    imageSrc: '/images/projects/matrix-field.jpg',
-    imageAlt: 'Matrix Field Service Mobile Application screens',
+    slug: 'service-manager-system',
+    imageSrc: '/projects/service-manager.png',
+    imageAlt: 'Service Manager System mobile field service application',
     visualPosition: 'left'
   },
   {
