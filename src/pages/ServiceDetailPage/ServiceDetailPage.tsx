@@ -389,7 +389,7 @@ export const ServiceDetailPage: React.FC = () => {
             </h2>
             <p className="sd-cta-sub">
               {service.ctaDesc ||
-                'Tell us about your product requirements, operational constraints, or system goals. Weâ€™ll provide direct architectural advice and a realistic delivery plan.'}
+                'Tell us about your product requirements, operational constraints, or system goals. Well provide direct architectural advice and a realistic delivery plan.'}
             </p>
           </div>
           <div className="sd-cta-action">

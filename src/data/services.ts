@@ -298,7 +298,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         title: 'Subscription and account handling',
-        description: 'Subscription flows, plan changes, and related account operations planned around the productâ€™s commercial model.'
+        description: 'Subscription flows, plan changes, and related account operations planned around the products commercial model.'
       },
       {
         title: 'Application dashboards',
@@ -426,7 +426,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     tagline: 'Transform your proprietary corporate archives into an instant, confidential intelligence engine.',
     primaryTopic: 'Enterprise Retrieval-Augmented Generation (RAG)',
     heroHeadline: 'QUERY PROPRIETARY DATA WITH EXPLICIT ACCESS AND DEPLOYMENT CONTROLS.',
-    overview: 'Tekmora builds Retrieval-Augmented Generation (RAG) systems that help authorized teams search internal PDFs, contracts, technical specifications, and historical records. The implementation can include permission checks, source citations, audit logging, and deployment controls selected for the projectâ€™s security requirements.',
+    overview: 'Tekmora builds Retrieval-Augmented Generation (RAG) systems that help authorized teams search internal PDFs, contracts, technical specifications, and historical records. The implementation can include permission checks, source citations, audit logging, and deployment controls selected for the projects security requirements.',
     keyCapabilities: [
       {
         title: 'Hybrid Semantic & Keyword Search',
@@ -679,7 +679,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Business dashboard and internal tools development',
     heroHeadline: 'Business dashboards and internal tools that replace spreadsheet chaos.',
     overview:
-      'When status lives in exports, shared drives, and chat threads, managers spend time assembling reports instead of acting on them. Tekmora builds custom business dashboards and internal tools that surface the right records, approvals, and metrics in one placeâshaped around your roles, data sources, and operating cadence.',
+      'When status lives in exports, shared drives, and chat threads, managers spend time assembling reports instead of acting on them. Tekmora builds custom business dashboards and internal tools that surface the right records, approvals, and metrics in one place—shaped around your roles, data sources, and operating cadence.',
     architectureApproach:
       'Identify the decisions people need to make, the source systems that hold the data, and the actions that should happen in the tool. Build a maintainable console with clear permissions and reporting before adding complexity.',
     keyCapabilities: [
@@ -991,7 +991,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     tagline: 'Web applications designed around repeatable business tasks.',
     primaryTopic: 'Custom web application development',
     heroHeadline: 'Custom web applications designed around real workflows.',
-    overview: 'We develop browser-based applications for customers, employees, and partners who need to complete ongoing tasksânot simply read marketing content. Typical scopes include account portals, dashboards, workflow applications, and secure operational interfaces with maintainable APIs and permissions.',
+    overview: 'We develop browser-based applications for customers, employees, and partners who need to complete ongoing tasks—not simply read marketing content. Typical scopes include account portals, dashboards, workflow applications, and secure operational interfaces with maintainable APIs and permissions.',
     keyCapabilities: [
       {
         title: 'Business websites',
@@ -1029,7 +1029,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: 'Whatâ€™s the difference between a website and a web application?',
+        question: 'Whats the difference between a website and a web application?',
         answer: 'A business website communicates information and helps visitors take action. A web application allows users to complete tasks, manage data, and interact with a system over time.'
       },
       {
@@ -1064,7 +1064,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     tagline: 'Mobile apps that make everyday tasks easier.',
     primaryTopic: 'Mobile app development',
     heroHeadline: 'Mobile apps that make everyday tasks easier.',
-    overview: 'We develop mobile applications for businesses that want to reach customers, deliver services, or give teams access to tools while theyâ€™re on the move. Before building screens, we focus on what users need to do and which interactions should stay simple.',
+    overview: 'We develop mobile applications for businesses that want to reach customers, deliver services, or give teams access to tools while theyre on the move. Before building screens, we focus on what users need to do and which interactions should stay simple.',
     keyCapabilities: [
       {
         title: 'User accounts and profiles',
@@ -1387,7 +1387,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'WordPress development',
     heroHeadline: 'WordPress development for business sites and online stores.',
     overview:
-      'Tekmora builds and improves WordPress sites when a CMS-driven website or WooCommerce store is the right fit. Work can include custom themes, Gutenberg blocks, plugins, WooCommerce setup, migrations, performance cleanup, and integrations with forms, CRMs, or payment toolsâwithout inventing unnecessary complexity.',
+      'Tekmora builds and improves WordPress sites when a CMS-driven website or WooCommerce store is the right fit. Work can include custom themes, Gutenberg blocks, plugins, WooCommerce setup, migrations, performance cleanup, and integrations with forms, CRMs, or payment tools—without inventing unnecessary complexity.',
     architectureApproach:
       'Start from content structure, editing needs, and any commerce or integration requirements. Prefer maintainable themes and focused plugins over heavy page-builder stacks when performance and long-term ownership matter.',
     keyCapabilities: [
@@ -1534,7 +1534,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     relevantProjectSlugs: ['ems-employee-management', 'warehouse-grn-automation'],
     businessProblems: [
-      { title: 'Off-the-shelf tools donâ€™t fit', description: 'Important work is spread across spreadsheets and disconnected systems.' },
+      { title: 'Off-the-shelf tools dont fit', description: 'Important work is spread across spreadsheets and disconnected systems.' },
       { title: 'Manual handoffs slow things down', description: 'Teams re-enter the same information or chase approvals outside a shared system.' }
     ],
     industries: ['Operations', 'Services', 'Healthcare', 'Commerce']
@@ -1689,7 +1689,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         question: 'Can design work support an existing product?',
-        answer: 'Yes. Design can improve an existing applicationâ€™s workflows and screens as well as shape a new product.'
+        answer: 'Yes. Design can improve an existing applications workflows and screens as well as shape a new product.'
       }
     ],
     businessProblems: [
@@ -1930,7 +1930,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { phase: '04', name: 'Stress Testing', description: 'Simulating outages to ensure the system recovers gracefully.' }
     ],
     faqs: [
-      { question: 'What happens if the receiving API goes down?', answer: 'A suitable integration can queue requests, retry with bounded exponential backoff, surface exhausted attempts, and support reconciliation. Recovery behavior is tested against the receiving systemâ€™s constraints.' },
+      { question: 'What happens if the receiving API goes down?', answer: 'A suitable integration can queue requests, retry with bounded exponential backoff, surface exhausted attempts, and support reconciliation. Recovery behavior is tested against the receiving systems constraints.' },
       { question: 'Can you integrate with SOAP APIs?', answer: 'Yes, we regularly integrate with legacy SOAP, XML, and even flat-file FTP drops.' }
     ],
     relevantProjectSlugs: ['api-stripe-integrations', 'citi-books-platform'],
@@ -1950,7 +1950,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     primaryTopic: 'Shopify development',
     heroHeadline: 'Shopify development for stores that need to sell cleanly.',
     overview:
-      'Tekmora builds and improves Shopify stores when ecommerce is the priority. Work can include theme customization, product and collection setup, checkout improvements, Shopify apps, migrations, and integrations with shipping, inventory, or marketing toolsâshaped around how the store actually needs to operate.',
+      'Tekmora builds and improves Shopify stores when ecommerce is the priority. Work can include theme customization, product and collection setup, checkout improvements, Shopify apps, migrations, and integrations with shipping, inventory, or marketing tools—shaped around how the store actually needs to operate.',
     architectureApproach:
       'Start from the catalog, checkout path, and operational tools the store depends on. Customize the theme and add apps or integrations only where they support conversion or operations, keeping the store maintainable.',
     keyCapabilities: [

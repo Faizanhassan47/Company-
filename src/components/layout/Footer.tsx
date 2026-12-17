@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>Â© {year} Tekmora Solutions</p>
+          <p>© {year} Tekmora Solutions</p>
           <div className="footer-legal">
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

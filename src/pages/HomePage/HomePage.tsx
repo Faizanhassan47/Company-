@@ -197,7 +197,7 @@ const INDUSTRIES = [
 
 const STANDARDS = [
   { title: 'Maintainable architecture', text: 'Clear module boundaries and data models that support change after launch.' },
-  { title: 'Software security', text: 'Authentication, roles, and access controls designed into the productânot bolted on later.' },
+  { title: 'Software security', text: 'Authentication, roles, and access controls designed into the product—not bolted on later.' },
   { title: 'Performance', text: 'Practical budgets for load times, queries, and high-traffic workflows.' },
   { title: 'Integration reliability', text: 'Idempotent APIs, retries, and failure handling when systems exchange data.' },
   { title: 'Testing', text: 'Validation against real operating scenarios, permissions, and edge cases.' },
@@ -205,7 +205,7 @@ const STANDARDS = [
 ] as const;
 
 const PROCESS = [
-  { title: 'Discovery', text: 'Review the problem, users, current tools, and what€œdoneâ€ means for the first release.' },
+  { title: 'Discovery', text: 'Review the problem, users, current tools, and what€œdone means for the first release.' },
   { title: 'Planning', text: 'Agree features, integrations, milestones, and decision ownership before build expands.' },
   { title: 'Design & development', text: 'Build in visible increments with technical decisions tied to agreed requirements.' },
   { title: 'Testing', text: 'Validate workflows, permissions, edge cases, and integrations against operating scenarios.' },
@@ -359,7 +359,7 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Engineering capabilities</p>
               <h2>What we design and build.</h2>
               <p className="section-lede">
-                Organised by the kind of product or system you needânot by buzzwords.
+                Organised by the kind of product or system you need—not by buzzwords.
               </p>
             </div>
             <Link to="/services" className="corp-text-link">
@@ -420,7 +420,7 @@ export const HomePage: React.FC = () => {
           <div className="home-trust-grid">
             {TRUST_QUOTES.map(item => (
               <blockquote key={item.project} className="home-trust-card">
-                <p>â€œ{item.quote}â€</p>
+                <p>œ{item.quote}</p>
                 <footer>
                   <cite>{item.role}</cite>
                   <span>{item.project}</span>
@@ -524,7 +524,7 @@ export const HomePage: React.FC = () => {
             <p className="corp-kicker">Company</p>
             <h2>Software engineering for how the business actually runs.</h2>
             <p>
-              Tekmora Solutions designs and develops custom software for organisations that need systems fitted to their processesâoperations platforms, warehouse workflows, field apps, SaaS products, and the integrations that connect them.
+              Tekmora Solutions designs and develops custom software for organisations that need systems fitted to their processes—operations platforms, warehouse workflows, field apps, SaaS products, and the integrations that connect them.
             </p>
             <Link to="/about" className="corp-text-link">
               About Tekmora

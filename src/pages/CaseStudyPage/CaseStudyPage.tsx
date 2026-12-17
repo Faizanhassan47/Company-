@@ -315,7 +315,7 @@ export const CaseStudyPage: React.FC = () => {
           <div className="band-cta">
             <div>
               <h2>Build something similar</h2>
-              <p>If you need a comparable system, tell us about the workflow, users, and constraints. Weâ€™ll review the requirements and discuss next steps.</p>
+              <p>If you need a comparable system, tell us about the workflow, users, and constraints. Well review the requirements and discuss next steps.</p>
             </div>
             <div className="case-cta-actions">
               <Link

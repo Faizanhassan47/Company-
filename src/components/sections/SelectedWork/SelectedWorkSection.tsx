@@ -44,7 +44,7 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
     number: '02',
     category: 'Field Service· Mobile',
     title: 'Service Manager System',
-    challenge: 'Field technicians needed a mobile home for todayâ€™s visits, service tickets, equipment QR scan, and completing on-site work.',
+    challenge: 'Field technicians needed a mobile home for todays visits, service tickets, equipment QR scan, and completing on-site work.',
     whatWeBuilt: 'A React Native/Expo app for field plans, service tickets with timelines, equipment QR scanning, and complete-visit actions.',
     technologies: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Vision Camera'],
     outcomes: [

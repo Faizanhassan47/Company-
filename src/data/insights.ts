@@ -34,14 +34,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'Start with the work, not the tool',
         paragraphs: [
-          'The useful question is not€œShould we build software?â€ It is€œWhat work needs to happen, who does it, and where does the current process break?â€ Off-the-shelf software is often the right answer when the workflow is common and the product already covers most of it.',
+          'The useful question is not€œShould we build software? It is€œWhat work needs to happen, who does it, and where does the current process break? Off-the-shelf software is often the right answer when the workflow is common and the product already covers most of it.',
           'Custom software becomes relevant when the process itself is part of how the business competes, when people spend too much time moving data between tools, or when an existing product cannot support required permissions, reporting, or integrations without awkward workarounds.'
         ]
       },
       {
         heading: 'Signals that off-the-shelf may be enough',
         paragraphs: [
-          'The workflow is standard across many companies. You can accept the productâ€™s defaults with light configuration. Your team can live with its reporting and permission model. Integrations exist for the systems you already use. The total subscription cost is acceptable for the number of people who need access.',
+          'The workflow is standard across many companies. You can accept the products defaults with light configuration. Your team can live with its reporting and permission model. Integrations exist for the systems you already use. The total subscription cost is acceptable for the number of people who need access.',
           'In those cases, buying a product is usually faster and cheaper than commissioning a custom build.'
         ]
       },
@@ -178,7 +178,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         paragraphs: [
           'The most resilient approach to SAP Business One connectivity is an independent Node.js API middleware layer between client applications and the SAP Service Layer or DI API.',
           'Instead of client applications committing transactions directly to ERP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies ERP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
-          'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operatorâ€™s touchscreen interface.'
+          'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operators touchscreen interface.'
         ],
         callout: 'Never execute heavy analytical reporting queries directly against the primary transactional ERP SQL or HANA database. Always route analytics through a synchronized read-replica.'
       },
@@ -254,7 +254,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'Code Reusability and Business Logic Parity',
         paragraphs: [
-          'In operational toolsâsuch as field technician apps, mobile inventory scanners, or financial ledgersâa substantial portion of the implementation can consist of data models, offline caching, calculation logic, and validation rules.',
+          'In operational tools—such as field technician apps, mobile inventory scanners, or financial ledgers—a substantial portion of the implementation can consist of data models, offline caching, calculation logic, and validation rules.',
           'With React Native, this core operational logic is written and tested once. Bug fixes and workflow improvements apply simultaneously to both iOS and Android releases, eliminating divergent platform bugs and synchronization discrepancies.'
         ]
       },
@@ -292,9 +292,9 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         paragraphs: [
           'A scalable enterprise architecture decouples users from direct permissions by introducing a three-tier model: User -> Roles -> Permissions.',
           'Permissions represent atomic actions on specific resources (e.g., `inventory:read`, `purchase_order:approve`, `salary:update`). Roles are curated collections of permissions (e.g., Warehouse Supervisor, Regional Sales Lead).',
-          'Scopes provide row-level filtering, restricting a userâ€™s granted permissions to specific departments, warehouse locations, or company subsidiaries.'
+          'Scopes provide row-level filtering, restricting a users granted permissions to specific departments, warehouse locations, or company subsidiaries.'
         ],
-        callout: 'Never rely on frontend UI hiding for security. Every API endpoint must independently validate the userâ€™s tokenized permissions against the requested resource and scope.'
+        callout: 'Never rely on frontend UI hiding for security. Every API endpoint must independently validate the users tokenized permissions against the requested resource and scope.'
       },
       {
         heading: 'Immutable Audit Logging of Permission Changes',
@@ -349,7 +349,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     category: 'Architecture & UX',
     title: 'Common Mistakes in Internal Business Software',
     tagline: 'Why internal tools fail their users and how to design software that employees actually rely on.',
-    summary: 'An exploration of common UX and architectural missteps in internal enterprise toolsâfrom excessive clicks to hidden errors.',
+    summary: 'An exploration of common UX and architectural missteps in internal enterprise tools—from excessive clicks to hidden errors.',
     readingTime: '5 min read',
     publishDate: 'January 25, 2024',
     updatedDate: 'May 30, 2024',
@@ -457,7 +457,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'The SaaS Sprawl Dilemma',
         paragraphs: [
-          'Many growing companies find themselves paying tens of thousands of dollars monthly for five different SaaS toolsâone for CRM, one for inventory, one for ticketing, one for billing, and one for reporting. None of them talk to each other seamlessly, forcing staff to manually paste data across browser tabs.'
+          'Many growing companies find themselves paying tens of thousands of dollars monthly for five different SaaS tools—one for CRM, one for inventory, one for ticketing, one for billing, and one for reporting. None of them talk to each other seamlessly, forcing staff to manually paste data across browser tabs.'
         ]
       },
       {
@@ -533,7 +533,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'Signals that reduce delivery risk',
         paragraphs: [
-          '1. Detailed case studies: Look for challenge, approach, decisions, and outcomeânot just a logo wall or vague claim.',
+          '1. Detailed case studies: Look for challenge, approach, decisions, and outcome—not just a logo wall or vague claim.',
           '2. Technical decisions: Ask why a system was structured a certain way, how failures are handled, and what was left out of the first release.',
           '3. Process clarity: Discovery, scope, build, test, and handover should be explicit. Ambiguous process usually becomes ambiguous delivery.',
           '4. Code ownership: Confirm who owns source code and deliverables after handover.',
@@ -554,8 +554,8 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'What to avoid',
         paragraphs: [
-          'Do not treat invented testimonials, unverified percentage gains, or vague€œtrusted by many companiesâ€ claims as proof.',
-          'Prefer concrete operating contextâwarehouse receiving, ERP-connected workflows, dashboards, offline field appsâover generic marketing language.'
+          'Do not treat invented testimonials, unverified percentage gains, or vague€œtrusted by many companies claims as proof.',
+          'Prefer concrete operating context—warehouse receiving, ERP-connected workflows, dashboards, offline field apps—over generic marketing language.'
         ]
       }
     ],
