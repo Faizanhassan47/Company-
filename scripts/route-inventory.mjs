@@ -37,8 +37,14 @@ export async function getRouteInventory() {
     }
   }
 
+  const buildLastmod = new Date().toISOString().slice(0, 10);
+
   return [...base, ...details.filter(detail => !base.some(route => route.path === detail.path))]
-    .map(route => ({ ...route, url: `${SITE_URL}${route.path === '/' ? '/' : route.path}` }));
+    .map(route => ({
+      ...route,
+      lastmod: route.lastmod || buildLastmod,
+      url: `${SITE_URL}${route.path === '/' ? '/' : route.path}`
+    }));
 }
 
 export { SITE_URL };
