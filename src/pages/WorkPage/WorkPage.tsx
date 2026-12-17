@@ -127,8 +127,8 @@ export const WorkPage: React.FC = () => {
 
           <div className="work-glow">
             <div>
-              <h2>Tell us what youâ€™re planning.</h2>
-              <p>Whether youâ€™re starting a new product or improving an existing one, share what you need.</p>
+              <h2>Tell us what youre planning.</h2>
+              <p>Whether youre starting a new product or improving an existing one, share what you need.</p>
             </div>
             <Link to="/contact" className="studio-btn">Discuss Your Project <ArrowRight size={16} /></Link>
           </div>

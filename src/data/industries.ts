@@ -191,7 +191,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     title: 'E-Commerce & Digital Retail',
     tagline: 'High-speed custom storefronts, bespoke inventory management, and conversion-focused architectures.',
     heroHeadline: 'HIGH-PERFORMANCE E-COMMERCE FOR SCALING RETAIL BRANDS.',
-    overview: 'Standard e-commerce templates can accumulate plugins, slow checkout paths, and rigid inventory models. Tekmora builds custom MERN and Next.js e-commerce platforms and WooCommerce systems with performance budgets, dynamic product routing, and administrative workflows selected for the storeâ€™s needs.',
+    overview: 'Standard e-commerce templates can accumulate plugins, slow checkout paths, and rigid inventory models. Tekmora builds custom MERN and Next.js e-commerce platforms and WooCommerce systems with performance budgets, dynamic product routing, and administrative workflows selected for the stores needs.',
     commonProblems: [
       {
         problem: 'Slow Category Page Filtering & High Bounce Rates',
