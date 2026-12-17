@@ -63,6 +63,8 @@ const AnimatedRoutes = () => {
           <Route path="/terms" element={<PageTransition><TermsPage /></PageTransition>} />
           <Route path="/case-study" element={<Navigate to="/work" replace />} />
           <Route path="/case-studies" element={<Navigate to="/work" replace />} />
+          {/* Google discovered this bad path; real page is /workflow */}
+          <Route path="/work/workflow" element={<Navigate to="/workflow" replace />} />
           <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
         </Routes>
       </AnimatePresence>
