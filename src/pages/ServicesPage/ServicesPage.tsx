@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { buildServicesItemListSchema } from '../../data/aiSeo';
 import { SERVICES_DATA } from '../../data/services';
+import { FadeIn } from '../../components/motion/Motion';
 import './ServicesPage.css';
 
 type GroupId = 'product' | 'enterprise' | 'digital' | 'specialist';
@@ -120,29 +121,33 @@ export const ServicesPage: React.FC = () => {
         jsonLd={buildServicesItemListSchema()}
       />
 
-      <section className="svc-hero">
-        <div className="container svc-hero-grid">
-          <div>
-            <p className="corp-kicker">Services</p>
-            <h1>Software development for products, operations, and connected systems.</h1>
+      <FadeIn>
+        <section className="svc-hero">
+          <div className="container svc-hero-grid">
+            <div>
+              <p className="corp-kicker">Services</p>
+              <h1>Software development for products, operations, and connected systems.</h1>
+            </div>
+            <p className="svc-hero-lede">
+              Browse the full offering by capability area. Each page describes what Tekmora actually delivers for that kind of work.
+            </p>
           </div>
-          <p className="svc-hero-lede">
-            Browse the full offering by capability area. Each page describes what Tekmora actually delivers for that kind of work.
-          </p>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
 
-      <nav className="svc-jump container" aria-label="Service groups">
-        {grouped.map(group => (
-          <a key={group.id} href={`#${group.id}`}>
-            {group.title}
-          </a>
-        ))}
-      </nav>
+      <FadeIn delay={0.06}>
+        <nav className="svc-jump container" aria-label="Service groups">
+          {grouped.map(group => (
+            <a key={group.id} href={`#${group.id}`}>
+              {group.title}
+            </a>
+          ))}
+        </nav>
+      </FadeIn>
 
       {grouped.map((group, index) => (
+        <FadeIn key={group.id} delay={0.04}>
         <section
-          key={group.id}
           id={group.id}
           className={`svc-group section${index % 2 === 1 ? ' svc-group--tint' : ''}`}
         >
@@ -187,23 +192,26 @@ export const ServicesPage: React.FC = () => {
             </ul>
           </div>
         </section>
+        </FadeIn>
       ))}
 
-      <section className="svc-cta section">
-        <div className="container svc-cta-inner">
-          <div>
-            <p className="corp-kicker corp-kicker--on-dark">Next step</p>
-            <h2>Not sure which service fits?</h2>
-            <p>
-              Describe the problem, the users, and the systems involved. We will help map that to a practical delivery path.
-            </p>
+      <FadeIn>
+        <section className="svc-cta section">
+          <div className="container svc-cta-inner">
+            <div>
+              <p className="corp-kicker corp-kicker--on-dark">Next step</p>
+              <h2>Not sure which service fits?</h2>
+              <p>
+                Describe the problem, the users, and the systems involved. We will help map that to a practical delivery path.
+              </p>
+            </div>
+            <Link to="/contact?type=Not%20sure%20yet" className="corp-btn corp-btn--light">
+              Discuss Your Project
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
-          <Link to="/contact?type=Not%20sure%20yet" className="corp-btn corp-btn--light">
-            Discuss Your Project
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
     </main>
   );
 };
