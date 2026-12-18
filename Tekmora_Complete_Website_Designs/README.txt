@@ -1,1 +1,0 @@
-Tekmora enterprise website redesign: 10 original high-resolution concept boards. Use the actual Tekmora logo, project screenshots, existing service and article content, and verified contact details in implementation. Case studies and articles use shared templates.

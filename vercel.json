@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    { "source": "/work/matrix-field-service", "destination": "/work/service-manager-system", "statusCode": 301 },
+    { "source": "/work/dome-enterprise", "destination": "/work/ems-employee-management", "statusCode": 301 },
     { "source": "/case-study", "destination": "/work", "permanent": true },
     { "source": "/case-studies", "destination": "/work", "permanent": true }
   ],
