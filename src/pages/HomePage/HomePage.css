@@ -4,6 +4,24 @@
   padding-top: var(--header-height);
 }
 
+/* Motion helpers — no layout change */
+.home-feature-media,
+.home-work-media {
+  will-change: clip-path, transform;
+}
+
+.home-hero-shot img {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-feature-media,
+  .home-work-media,
+  .home-hero-shot img {
+    will-change: auto;
+  }
+}
+
 .corp-kicker {
   margin: 0 0 0.75rem;
   font-size: 0.72rem;
@@ -269,6 +287,7 @@
 .home-hero-shot img {
   width: 100%;
   height: 100%;
+  min-height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -573,32 +592,62 @@
   gap: 1px;
   background: var(--border-subtle);
   border: 1px solid var(--border-subtle);
-  margin-top: 1.75rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
 }
 
 .home-industry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
   background: #fff;
-  padding: 1.35rem 1.2rem;
+  padding: 1.5rem 1.25rem 1.35rem;
   text-decoration: none;
   color: inherit;
-  transition: background var(--transition-fast);
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .home-industry:hover {
-  background: var(--bg-hover);
+  background: #f7f7f5;
 }
 
 .home-industry h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
 .home-industry p {
   margin: 0;
+  flex: 1;
   color: var(--text-secondary);
   font-size: 0.92rem;
   line-height: 1.5;
+}
+
+.home-industry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--accent-orange);
+  opacity: 0.85;
+  transition: opacity 0.2s ease, gap 0.2s ease;
+}
+
+.home-industry:hover .home-industry-link {
+  opacity: 1;
+  gap: 0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-industry:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Trust + engagement */

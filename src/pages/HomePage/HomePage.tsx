@@ -5,6 +5,7 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { buildFaqSchema, HOME_FAQS } from '../../data/aiSeo';
 import { COMPANY_CONTACT, ENGAGEMENT_MODELS, TECH_EXPERTISE, TRUST_QUOTES } from '../../data/company';
 import { ProjectPoster } from '../../components/studio/ProjectPosters';
+import { ClipReveal, Enter, FadeIn, Magnetic, Parallax } from '../../components/motion/Motion';
 import { trackEvent } from '../../utils/analytics';
 import './HomePage.css';
 
@@ -107,20 +108,22 @@ const HomeSelectedWork: React.FC = () => {
 
   return (
     <div className="home-selected-work">
-      <Link to={`/work/${active.slug}`} className="home-feature" key={active.slug}>
-        <div className="home-feature-media">
-          <ProjectPoster slug={active.slug} priority />
-        </div>
-        <div className="home-feature-copy">
-          <span>{active.tag}</span>
-          <h3>{active.name}</h3>
-          <p>{active.line}</p>
-          <em>
-            View case study
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </em>
-        </div>
-      </Link>
+      <FadeIn>
+        <Link to={`/work/${active.slug}`} className="home-feature" key={active.slug}>
+          <ClipReveal className="home-feature-media">
+            <ProjectPoster slug={active.slug} priority />
+          </ClipReveal>
+          <div className="home-feature-copy">
+            <span>{active.tag}</span>
+            <h3>{active.name}</h3>
+            <p>{active.line}</p>
+            <em>
+              View case study
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </em>
+          </div>
+        </Link>
+      </FadeIn>
 
       <div
         className="home-work-rail"
@@ -205,7 +208,7 @@ const STANDARDS = [
 ] as const;
 
 const PROCESS = [
-  { title: 'Discovery', text: 'Review the problem, users, current tools, and what€œdone means for the first release.' },
+  { title: 'Discovery', text: 'Review the problem, users, current tools, and what "done" means for the first release.' },
   { title: 'Planning', text: 'Agree features, integrations, milestones, and decision ownership before build expands.' },
   { title: 'Design & development', text: 'Build in visible increments with technical decisions tied to agreed requirements.' },
   { title: 'Testing', text: 'Validate workflows, permissions, edge cases, and integrations against operating scenarios.' },
@@ -262,73 +265,91 @@ export const HomePage: React.FC = () => {
         <div className="home-hero-glow" aria-hidden="true" />
 
         <div className="container home-hero-center">
-          <p className="home-hero-brand" aria-label="Tekmora Solutions">
-            tekmora<span>.</span>
-          </p>
-          <h1>
-            Custom software development company for{' '}
-            <span className="home-hero-accent">warehouse, field-service and operations teams</span>
-          </h1>
-          <p className="home-hero-lede">
-            Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work from dock floors and plant dashboards to field apps and SaaS platforms.
-          </p>
-          <div className="home-hero-actions">
-            <Link
-              to="/contact?type=Not%20sure%20yet"
-              className="corp-btn"
-              onClick={() => trackEvent('home_cta_click', 'conversion', 'discuss_project')}
-            >
-              Start a Project
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link
-              to="/contact"
-              className="corp-btn-ghost home-hero-ghost"
-              onClick={() => trackEvent('home_cta_click', 'conversion', 'contact_us')}
-            >
-              Contact Us
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+          <Enter delay={0.05}>
+            <p className="home-hero-brand" aria-label="Tekmora Solutions">
+              tekmora<span>.</span>
+            </p>
+          </Enter>
+          <Enter delay={0.16}>
+            <h1>
+              Custom software development company for{' '}
+              <span className="home-hero-accent">warehouse, field-service and operations teams</span>
+            </h1>
+          </Enter>
+          <Enter delay={0.28}>
+            <p className="home-hero-lede">
+              Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work from dock floors and plant dashboards to field apps and SaaS platforms.
+            </p>
+          </Enter>
+          <Enter delay={0.38}>
+            <div className="home-hero-actions">
+              <Magnetic>
+                <Link
+                  to="/contact?type=Not%20sure%20yet"
+                  className="corp-btn"
+                  onClick={() => trackEvent('home_cta_click', 'conversion', 'discuss_project')}
+                >
+                  Start a Project
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  to="/contact"
+                  className="corp-btn-ghost home-hero-ghost"
+                  onClick={() => trackEvent('home_cta_click', 'conversion', 'contact_us')}
+                >
+                  Contact Us
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </Magnetic>
+            </div>
+          </Enter>
         </div>
 
         <div className="home-hero-rail" aria-hidden="true">
           <div className="home-hero-rail-track">
             <figure className="home-hero-shot home-hero-shot--tall">
-              <img
-                src="/images/marketing/hero/software-workspace-editorial-960.webp"
-                srcSet="/images/marketing/hero/software-workspace-editorial-640.webp 640w, /images/marketing/hero/software-workspace-editorial-960.webp 960w, /images/marketing/hero/software-workspace-editorial.webp 1200w"
-                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
-                alt=""
-                width={960}
-                height={720}
-                fetchPriority="high"
-                decoding="async"
-              />
+              <Parallax strength={36}>
+                <img
+                  src="/images/marketing/hero/software-workspace-editorial-960.webp"
+                  srcSet="/images/marketing/hero/software-workspace-editorial-640.webp 640w, /images/marketing/hero/software-workspace-editorial-960.webp 960w, /images/marketing/hero/software-workspace-editorial.webp 1200w"
+                  sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
+                  alt=""
+                  width={960}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </Parallax>
             </figure>
             <figure className="home-hero-shot home-hero-shot--center">
-              <img
-                src="/images/marketing/hero/engineering-team-collaboration-960.webp"
-                srcSet="/images/marketing/hero/engineering-team-collaboration-640.webp 640w, /images/marketing/hero/engineering-team-collaboration-960.webp 960w, /images/marketing/hero/engineering-team-collaboration.webp 1200w"
-                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 34vw, 380px"
-                alt=""
-                width={960}
-                height={720}
-                loading="lazy"
-                decoding="async"
-              />
+              <Parallax strength={24}>
+                <img
+                  src="/images/marketing/hero/engineering-team-collaboration-960.webp"
+                  srcSet="/images/marketing/hero/engineering-team-collaboration-640.webp 640w, /images/marketing/hero/engineering-team-collaboration-960.webp 960w, /images/marketing/hero/engineering-team-collaboration.webp 1200w"
+                  sizes="(max-width: 640px) 58vw, (max-width: 1100px) 34vw, 380px"
+                  alt=""
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Parallax>
             </figure>
             <figure className="home-hero-shot home-hero-shot--tall">
-              <img
-                src="/images/marketing/hero/team-workspace-natural-light-960.webp"
-                srcSet="/images/marketing/hero/team-workspace-natural-light-640.webp 640w, /images/marketing/hero/team-workspace-natural-light-960.webp 960w, /images/marketing/hero/team-workspace-natural-light.webp 1200w"
-                sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
-                alt=""
-                width={960}
-                height={720}
-                loading="lazy"
-                decoding="async"
-              />
+              <Parallax strength={40}>
+                <img
+                  src="/images/marketing/hero/team-workspace-natural-light-960.webp"
+                  srcSet="/images/marketing/hero/team-workspace-natural-light-640.webp 640w, /images/marketing/hero/team-workspace-natural-light-960.webp 960w, /images/marketing/hero/team-workspace-natural-light.webp 1200w"
+                  sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
+                  alt=""
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Parallax>
             </figure>
           </div>
           <div className="home-hero-rail-fade" />
@@ -337,16 +358,18 @@ export const HomePage: React.FC = () => {
 
       <section className="home-work section">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <p className="corp-kicker">Selected work</p>
-              <h2>Projects that show how the software is used.</h2>
+          <FadeIn>
+            <div className="section-head">
+              <div>
+                <p className="corp-kicker">Selected work</p>
+                <h2>Projects that show how the software is used.</h2>
+              </div>
+              <Link to="/work" className="corp-text-link">
+                View all projects
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-            <Link to="/work" className="corp-text-link">
-              View all projects
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+          </FadeIn>
 
           <HomeSelectedWork />
         </div>
@@ -354,38 +377,42 @@ export const HomePage: React.FC = () => {
 
       <section className="home-capabilities section section-border-top">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <p className="corp-kicker">Engineering capabilities</p>
-              <h2>What we design and build.</h2>
-              <p className="section-lede">
-                Organised by the kind of product or system you need—not by buzzwords.
-              </p>
+          <FadeIn>
+            <div className="section-head">
+              <div>
+                <p className="corp-kicker">Engineering capabilities</p>
+                <h2>What we design and build.</h2>
+                <p className="section-lede">
+                  Organised by the kind of product or system you need—not by buzzwords.
+                </p>
+              </div>
+              <Link to="/services" className="corp-text-link">
+                All services
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-            <Link to="/services" className="corp-text-link">
-              All services
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+          </FadeIn>
 
           <div className="home-cap-list">
             {CAPABILITY_GROUPS.map((group, index) => (
-              <article key={group.title} className={`home-cap-row${index % 2 === 1 ? ' home-cap-row--alt' : ''}`}>
-                <div className="home-cap-intro">
-                  <h3>{group.title}</h3>
-                  <p>{group.text}</p>
-                </div>
-                <ul>
-                  {group.links.map(link => (
-                    <li key={link.to}>
-                      <Link to={link.to}>
-                        {link.label}
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <FadeIn key={group.title} delay={index * 0.06}>
+                <article className={`home-cap-row${index % 2 === 1 ? ' home-cap-row--alt' : ''}`}>
+                  <div className="home-cap-intro">
+                    <h3>{group.title}</h3>
+                    <p>{group.text}</p>
+                  </div>
+                  <ul>
+                    {group.links.map(link => (
+                      <li key={link.to}>
+                        <Link to={link.to}>
+                          {link.label}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -393,16 +420,33 @@ export const HomePage: React.FC = () => {
 
       <section className="home-industries section section-border-top">
         <div className="container">
-          <p className="corp-kicker">Industries</p>
-          <h2>Sectors supported by shipped work.</h2>
-          <div className="home-industries-grid">
-            {INDUSTRIES.map(item => (
-              <Link key={item.to} to={item.to} className="home-industry">
-                <h3>{item.label}</h3>
-                <p>{item.text}</p>
+          <FadeIn>
+            <div className="section-head">
+              <div>
+                <p className="corp-kicker">Industries</p>
+                <h2>Sectors supported by shipped work.</h2>
+              </div>
+              <Link to="/industries" className="corp-text-link">
+                All industries
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
-            ))}
-          </div>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.08}>
+            <div className="home-industries-grid">
+              {INDUSTRIES.map(item => (
+                <Link key={item.to} to={item.to} className="home-industry">
+                  <h3>{item.label}</h3>
+                  <p>{item.text}</p>
+                  <span className="home-industry-link">
+                    Explore
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -418,14 +462,16 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
           <div className="home-trust-grid">
-            {TRUST_QUOTES.map(item => (
-              <blockquote key={item.project} className="home-trust-card">
-                <p>œ{item.quote}</p>
-                <footer>
-                  <cite>{item.role}</cite>
-                  <span>{item.project}</span>
-                </footer>
-              </blockquote>
+            {TRUST_QUOTES.map((item, index) => (
+              <FadeIn key={item.project} delay={index * 0.06}>
+                <blockquote className="home-trust-card">
+                  <p>"{item.quote}"</p>
+                  <footer>
+                    <cite>{item.role}</cite>
+                    <span>{item.project}</span>
+                  </footer>
+                </blockquote>
+              </FadeIn>
             ))}
           </div>
           <ul className="home-trust-contact">
@@ -463,11 +509,13 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
           <div className="home-engagement-grid">
-            {ENGAGEMENT_MODELS.map(item => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
+            {ENGAGEMENT_MODELS.map((item, index) => (
+              <FadeIn key={item.title} delay={index * 0.06}>
+                <article>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -482,11 +530,13 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
           <div className="home-standards-grid">
-            {STANDARDS.map(item => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
+            {STANDARDS.map((item, index) => (
+              <FadeIn key={item.title} delay={index * 0.05}>
+                <article>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -506,13 +556,13 @@ export const HomePage: React.FC = () => {
           </div>
           <ol className="home-process-list">
             {PROCESS.map((step, index) => (
-              <li key={step.title}>
+              <FadeIn key={step.title} as="li" delay={index * 0.05}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </div>
-              </li>
+              </FadeIn>
             ))}
           </ol>
         </div>

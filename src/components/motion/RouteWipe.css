@@ -1,0 +1,8 @@
+.route-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  background: #ff4d1c;
+  will-change: transform;
+}

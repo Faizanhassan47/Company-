@@ -5,6 +5,7 @@ import { PORTFOLIO_KIND_LABEL, PROJECTS, type CaseStudy } from '../../data/proje
 import { SEOHead } from '../../components/seo/SEOHead';
 import { ProjectVisual } from '../../components/studio/ProductMockups';
 import { Reveal } from '../../components/studio/StudioMotion';
+import { FadeIn } from '../../components/motion/Motion';
 import './WorkPage.css';
 
 const FILTERS = [
@@ -100,27 +101,29 @@ export const WorkPage: React.FC = () => {
             {filteredProjects.map((project, index) => {
               const card = present(project);
               return (
-                <article className="work-case" key={project.slug}>
-                  <Link to={`/work/${project.slug}`} className="work-case-link">
-                    <div className="work-case-media">
-                      <ProjectVisual slug={project.slug} priority={index === 0} />
-                    </div>
-                    <div className="work-case-copy">
-                      <p className="work-case-sub">
-                        <span className="work-kind-badge">{PORTFOLIO_KIND_LABEL[project.portfolioKind ?? 'selected']}</span>
-                        {card.category}
-                      </p>
-                      <h2>{card.name}</h2>
-                      <p>{card.summary}</p>
-                      <div className="tag-row">
-                        {card.tags.map(tech => (
-                          <span className="soft-tag" key={tech}>{tech}</span>
-                        ))}
+                <FadeIn key={project.slug} delay={Math.min(index, 5) * 0.06}>
+                  <article className="work-case">
+                    <Link to={`/work/${project.slug}`} className="work-case-link">
+                      <div className="work-case-media">
+                        <ProjectVisual slug={project.slug} priority={index === 0} />
                       </div>
-                      <span className="text-link">View Case Study <ArrowRight size={16} /></span>
-                    </div>
-                  </Link>
-                </article>
+                      <div className="work-case-copy">
+                        <p className="work-case-sub">
+                          <span className="work-kind-badge">{PORTFOLIO_KIND_LABEL[project.portfolioKind ?? 'selected']}</span>
+                          {card.category}
+                        </p>
+                        <h2>{card.name}</h2>
+                        <p>{card.summary}</p>
+                        <div className="tag-row">
+                          {card.tags.map(tech => (
+                            <span className="soft-tag" key={tech}>{tech}</span>
+                          ))}
+                        </div>
+                        <span className="text-link">View Case Study <ArrowRight size={16} /></span>
+                      </div>
+                    </Link>
+                  </article>
+                </FadeIn>
               );
             })}
           </div>
