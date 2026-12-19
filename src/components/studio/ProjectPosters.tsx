@@ -30,9 +30,9 @@ const POSTERS: Record<string, PosterSpec> = {
   },
   'glucotrack-cgm': {
     src: '/projects/glucotrack-phones.png',
-    alt: 'Circle CGM patient app with live glucose reading, sensor connection and wellness dashboard',
+    alt: 'CGM patient app with live glucose reading, sensor connection and wellness dashboard',
     kicker: 'Healthcare· IoT',
-    title: 'Circle CGM',
+    title: 'CGM',
     className: 'poster-app'
   },
   'service-manager-system': {

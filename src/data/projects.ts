@@ -44,7 +44,7 @@ export const PROJECTS: CaseStudy[] = [
     id: 'glucotrack-cgm',
     slug: 'glucotrack-cgm',
     number: '00',
-    title: 'Circle CGM — Continuous Glucose Monitoring',
+    title: 'CGM — Continuous Glucose Monitoring',
     client: 'Digital Healthcare & IoT',
     tagline:
       'IoT healthcare platform: Flutter patient app, BLE CGM sensor SDK, Node.js/Express API, MySQL, Socket.IO realtime, Family Circle sharing, and a React admin portal — replacing the legacy .NET MAUI stack.',
@@ -80,7 +80,7 @@ export const PROJECTS: CaseStudy[] = [
     usersAndContext:
       'Patients on Android/iOS (package aima_cgm) monitoring sensors and wellness; authorized Family Circle contacts receiving shared glucose; administrators using the web portal for users, sensors, live monitor, analytics, and logs.',
     developmentApproach:
-      'Built Circle CGM as a unified IoT platform: Flutter app + local cgm_sdk for BLE/FFF0 protocol, QR onboarding, warm-up and 14-day sessions; Node.js/Express REST + Socket.IO hubs; MySQL for users, sessions, measurements, alerts, family links, and wellness; React/Vite portal; FCM for alerts. Optimized the home screen to a single aggregated dashboard API with TTL cache, and hardened BLE reconnection (Android foreground service, iOS bluetooth-central restoration, progressive retry, 0xD3 historical backfill).',
+      'Built CGM as a unified IoT platform: Flutter app + local cgm_sdk for BLE/FFF0 protocol, QR onboarding, warm-up and 14-day sessions; Node.js/Express REST + Socket.IO hubs; MySQL for users, sessions, measurements, alerts, family links, and wellness; React/Vite portal; FCM for alerts. Optimized the home screen to a single aggregated dashboard API with TTL cache, and hardened BLE reconnection (Android foreground service, iOS bluetooth-central restoration, progressive retry, 0xD3 historical backfill).',
     technicalArchitecture: [
       'Patient app: Flutter/Dart (aima_cgm) — home dashboard, sensor management, history, reports, alerts/rules, Family Circle, wellness (meals/water/activity), profile and settings; local encrypted storage and offline sync queue.',
       'CGM SDK: BLE scan/pair/activate, QR parameter parse (sendSn, deviceName, receiveSn, slope, intercept, l3–l5, g3–g5), FFF0 glucose service, warm-up tracking, live reception, historical recovery, background collection, auto-reconnect.',
@@ -172,7 +172,7 @@ export const PROJECTS: CaseStudy[] = [
       }
     ],
     outcome:
-      'Circle CGM is an active IoT healthcare platform combining wearable BLE sensors with a Flutter patient app, Node.js/MySQL backend, Socket.IO realtime, Family Circle sharing, wellness tracking, and a React admin portal. Physical sensor end-to-end reliability and clinical validation remain verification items.',
+      'CGM is an active IoT healthcare platform combining wearable BLE sensors with a Flutter patient app, Node.js/MySQL backend, Socket.IO realtime, Family Circle sharing, wellness tracking, and a React admin portal. Physical sensor end-to-end reliability and clinical validation remain verification items.',
     lessonsOrImprovements:
       'Pending focus: full BLE lifecycle testing on real devices, Family Circle E2E, report/PDF acceptance, 2 GB device performance validation, and medical/regulatory review before clinical reliance.',
     visualType: 'clean-mobile',

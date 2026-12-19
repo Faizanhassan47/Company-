@@ -15,7 +15,7 @@ const VISIBLE_HOME_FAQS = HOME_FAQS.slice(0, 8);
 const FEATURED_ALL = [
   {
     slug: 'glucotrack-cgm',
-    name: 'Circle CGM',
+    name: 'CGM',
     line: 'CGM patient app, BLE sensors, Family Circle sharing, and admin portal.',
     tag: 'Healthcare · IoT'
   },

@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
               {/* Hidden from showcase: Warehouse GRN, EMS, Service Manager */}
               <Link to="/work/islamabad-prime-builders">Islamabad Prime Builders</Link>
               <Link to="/work/citi-books-platform">Citi Books</Link>
-              <Link to="/work/glucotrack-cgm">Circle CGM</Link>
+              <Link to="/work/glucotrack-cgm">CGM</Link>
             </nav>
           </div>
         </FadeIn>
