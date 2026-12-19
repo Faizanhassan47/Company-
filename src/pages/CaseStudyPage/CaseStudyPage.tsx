@@ -1,6 +1,7 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { PORTFOLIO_KIND_LABEL, PROJECTS, type CaseStudy, type PortfolioKind } from '../../data/projects';
+import { isHiddenFromShowcase } from '../WorkPage/showcase';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { ProjectVisual } from '../../components/studio/ProductMockups';
@@ -43,7 +44,9 @@ export const CaseStudyPage: React.FC = () => {
 
   const currentIdx = PROJECTS.findIndex(p => p.slug === slug);
   const project: CaseStudy | undefined = PROJECTS[currentIdx];
-  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const visibleProjects = PROJECTS.filter(p => !isHiddenFromShowcase(p.slug));
+  const visibleIdx = visibleProjects.findIndex(p => p.slug === slug);
+  const nextProject = visibleProjects[(Math.max(visibleIdx, 0) + 1) % Math.max(visibleProjects.length, 1)] ?? PROJECTS[(currentIdx + 1) % PROJECTS.length];
 
   useEffect(() => {
     window.scrollTo(0, 0);

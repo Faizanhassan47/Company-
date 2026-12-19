@@ -2,6 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO_KIND_LABEL, PROJECTS, type CaseStudy } from '../../data/projects';
+import { isShownInShowcase } from './showcase';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { ProjectVisual } from '../../components/studio/ProductMockups';
 import { Reveal } from '../../components/studio/StudioMotion';
@@ -18,13 +19,10 @@ const FILTERS = [
 
 const FEATURED = [
   'islamabad-prime-builders',
-  'ems-employee-management',
   'citi-books-platform',
   'glucotrack-cgm',
-  'service-manager-system',
   'quran-ayat-app',
-  'fitness-mobile-app',
-  'warehouse-grn-automation'
+  'fitness-mobile-app'
 ];
 
 const matches = (project: CaseStudy, filter: string) => {
@@ -46,7 +44,7 @@ export const WorkPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<(typeof FILTERS)[number]['id']>('all');
 
   const filteredProjects = useMemo(() => {
-    const list = PROJECTS.filter(project => matches(project, activeFilter));
+    const list = PROJECTS.filter(project => isShownInShowcase(project.slug) && matches(project, activeFilter));
     return [...list].sort((a, b) => {
       const ai = FEATURED.indexOf(a.slug);
       const bi = FEATURED.indexOf(b.slug);

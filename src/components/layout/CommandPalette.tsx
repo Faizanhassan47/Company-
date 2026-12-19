@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, X, Layers, Cpu, Globe, BookOpen, ArrowRight, CornerDownLeft, Mail, Calculator, Check } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
+import { isShownInShowcase } from '../../pages/WorkPage/showcase';
 import { SERVICES_DATA } from '../../data/services';
 import { INDUSTRIES_DATA } from '../../data/industries';
 import { INSIGHTS_DATA } from '../../data/insights';
@@ -64,7 +65,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     const q = query.trim().toLowerCase();
     if (!q) {
       return {
-        projects: PROJECTS.slice(0, 4),
+        projects: PROJECTS.filter(project => isShownInShowcase(project.slug)).slice(0, 4),
         services: SERVICES_DATA.slice(0, 3),
         industries: INDUSTRIES_DATA.slice(0, 2),
         insights: INSIGHTS_DATA.slice(0, 3)
@@ -73,7 +74,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
     return {
       projects: PROJECTS.filter(
-        p => p.title.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.technologies.some(t => t.toLowerCase().includes(q))
+        p => isShownInShowcase(p.slug) && (p.title.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.technologies.some(t => t.toLowerCase().includes(q)))
       ),
       services: SERVICES_DATA.filter(
         s => s.title.toLowerCase().includes(q) || s.overview.toLowerCase().includes(q)
