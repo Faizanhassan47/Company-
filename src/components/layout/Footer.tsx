@@ -99,9 +99,10 @@ export const Footer: React.FC = () => {
             <nav className="footer-col" aria-label="Footer work">
               <p className="footer-col-title">Work</p>
               <Link to="/work">Projects</Link>
-              <Link to="/work/warehouse-grn-automation">Warehouse GRN</Link>
-              <Link to="/work/ems-employee-management">EMS</Link>
-              <Link to="/work/service-manager-system">Service Manager</Link>
+              {/* Hidden from showcase: Warehouse GRN, EMS, Service Manager */}
+              <Link to="/work/islamabad-prime-builders">Islamabad Prime Builders</Link>
+              <Link to="/work/citi-books-platform">Citi Books</Link>
+              <Link to="/work/glucotrack-cgm">Circle CGM</Link>
             </nav>
           </div>
         </FadeIn>

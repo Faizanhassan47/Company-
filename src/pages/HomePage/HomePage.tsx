@@ -7,41 +7,44 @@ import { COMPANY_CONTACT, ENGAGEMENT_MODELS, TECH_EXPERTISE, TRUST_QUOTES } from
 import { ProjectPoster } from '../../components/studio/ProjectPosters';
 import { ClipReveal, Enter, FadeIn, Magnetic, Parallax } from '../../components/motion/Motion';
 import { trackEvent } from '../../utils/analytics';
+import { isShownInShowcase } from '../WorkPage/showcase';
 import './HomePage.css';
 
 const VISIBLE_HOME_FAQS = HOME_FAQS.slice(0, 8);
 
-const FEATURED = [
+const FEATURED_ALL = [
   {
-    slug: 'warehouse-grn-automation',
-    name: 'WMS',
-    line: 'Warehouse & inventory: GRN, transfers, dispatch, reports, SAP B1.',
-    tag: 'Warehouse· SAP B1'
+    slug: 'glucotrack-cgm',
+    name: 'Circle CGM',
+    line: 'CGM patient app, BLE sensors, Family Circle sharing, and admin portal.',
+    tag: 'Healthcare · IoT'
   },
   {
-    slug: 'ems-employee-management',
-    name: 'EMS',
-    line: 'Employee management: attendance, leave, departments, mobile self-service.',
-    tag: 'HR· Web + Mobile'
+    slug: 'citi-books-platform',
+    name: 'Citi Books',
+    line: 'Bookstore catalog, search, cart, checkout, and responsive storefront.',
+    tag: 'Ecommerce · WordPress'
   },
   {
-    slug: 'sap-b1-production-dashboard',
-    name: 'PMS',
-    line: 'Production orders, demand planning, BOM, machine efficiency SAP Business One.',
-    tag: 'Manufacturing· SAP B1'
+    slug: 'islamabad-prime-builders',
+    name: 'Islamabad Prime Builders',
+    line: 'Public real-estate site plus installment and collections operations system.',
+    tag: 'Real estate · ERP'
   },
   {
-    slug: 'service-manager-system',
-    name: 'Service Manager',
-    line: 'Field visits, service tickets, equipment QR scan, complete visit.',
-    tag: 'Field service· Mobile'
+    slug: 'quran-ayat-app',
+    name: 'Ayat',
+    line: 'Quran reading, recitation, and prayer times in a mobile application.',
+    tag: 'Mobile · Lifestyle'
   }
 ] as const;
 
-type FeaturedProject = (typeof FEATURED)[number];
+const FEATURED = FEATURED_ALL.filter(item => isShownInShowcase(item.slug));
+
+type FeaturedProject = (typeof FEATURED_ALL)[number];
 
 const HomeSelectedWork: React.FC = () => {
-  const [activeSlug, setActiveSlug] = useState<FeaturedProject['slug']>(FEATURED[0].slug);
+  const [activeSlug, setActiveSlug] = useState<FeaturedProject['slug']>(FEATURED[0]?.slug ?? FEATURED_ALL[0].slug);
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const offsetRef = useRef(0);
