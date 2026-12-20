@@ -8,7 +8,7 @@
  * Case study pages still open if someone visits the URL directly.
  */
 export const SHOWCASE_URLS = [
-  '/work/glucotrack-cgm',
+  // '/work/glucotrack-cgm',
   // '/work/ems-employee-management',          // EMS
   // '/work/service-manager-system',           // Service Manager
   // '/work/warehouse-grn-automation',         // WMS
