@@ -36,31 +36,11 @@ test('site uses the permanent black theme', async ({ page }) => {
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 9, 9)');
 });
 
-test('homepage plays the opening animation after prerender hydration', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'no-preference' });
-  const page = await context.newPage();
+test('homepage loads without a welcome overlay', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('dialog', { name: /software engineering introduction/i })).toBeVisible();
-  await expect(page.locator('.site-wrapper')).toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.site-wrapper')).toHaveAttribute('inert', '');
-  await expect(page.getByRole('button', { name: 'Skip Intro' })).toBeFocused();
-  await page.getByRole('button', { name: 'Skip Intro' }).click({ force: true });
+  await expect(page.getByRole('dialog', { name: /tekmora welcome/i })).toHaveCount(0);
   await expect(page.locator('.site-wrapper')).toBeVisible();
-  await expect(page.locator('.site-wrapper')).not.toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.site-wrapper')).not.toHaveAttribute('inert', '');
-  await expect(page.locator('#main-content')).toBeFocused();
-  await expect(page.locator('.skip-link')).not.toBeFocused();
-  await context.close();
-});
-
-test('homepage opening animation is skippable under reduced motion preference', async ({ page }) => {
-  await page.goto('/');
-  // Full cinematic still plays; Skip Intro is the accessibility exit
-  await expect(page.getByRole('dialog', { name: /software engineering introduction/i })).toBeVisible();
-  await expect(page.locator('.site-wrapper')).toHaveAttribute('aria-hidden', 'true');
-  await page.getByRole('button', { name: 'Skip Intro' }).click({ force: true });
-  await expect(page.locator('.site-wrapper')).not.toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.skip-link')).not.toBeFocused();
+  await expect(page.locator('main#main-content')).toBeVisible();
 });
 
 test('homepage dashboard preview does not overflow a phone viewport', async ({ page }) => {
