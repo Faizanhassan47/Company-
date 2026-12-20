@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useCallback } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { StaticRouter } from 'react-router';
 import { initAnalytics, trackPageView } from './utils/analytics';
@@ -17,7 +17,6 @@ import { KeyboardShortcutsModal } from './components/ui/KeyboardShortcutsModal';
 import { useSecretCode } from './hooks/useSecretCode';
 import { useSpotlight } from './utils/useSpotlight';
 import { HomePage } from '@/pages/HomePage';
-import { BrandIntro } from './components/opening/BrandIntro';
 import { RouteWipe } from './components/motion/RouteWipe';
 
 const WorkPage = lazy(() => import('@/pages/WorkPage').then(module => ({ default: module.WorkPage })));
@@ -77,14 +76,6 @@ const AnimatedRoutes = () => {
 };
 
 const AppShell: React.FC = () => {
-  const [introActive, setIntroActive] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      return sessionStorage.getItem('tekmora-intro-seen') !== '1';
-    } catch {
-      return true;
-    }
-  });
   const [searchOpen, setSearchOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
@@ -108,33 +99,14 @@ const AppShell: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (introActive) return;
     document.documentElement.dataset.intro = 'done';
     document.dispatchEvent(new Event('tekmora-intro-done'));
-  }, [introActive]);
-
-  const finishIntro = useCallback(() => {
-    setIntroActive(false);
-    document.documentElement.dataset.intro = 'done';
-    try {
-      sessionStorage.setItem('tekmora-intro-seen', '1');
-    } catch {
-      /* private mode */
-    }
-    document.dispatchEvent(new Event('tekmora-intro-done'));
-    window.requestAnimationFrame(() => {
-      const main = document.querySelector<HTMLElement>('#main-content');
-      main?.setAttribute('tabindex', '-1');
-      main?.focus({ preventScroll: true });
-    });
   }, []);
 
   return (
     <SmoothScroll>
       <ScrollToTop />
       <RouteWipe />
-
-      {introActive && <BrandIntro onComplete={finishIntro} />}
 
       {searchOpen && (
         <Suspense fallback={null}>
@@ -157,10 +129,10 @@ const AppShell: React.FC = () => {
         {terminalOpen && <TerminalEasterEgg onClose={closeTerminal} />}
       </AnimatePresence>
 
-      {!introActive && <CookieBanner />}
-      {!introActive && <LiveChat />}
+      <CookieBanner />
+      <LiveChat />
 
-      <div className="site-wrapper" aria-hidden={introActive ? 'true' : undefined} inert={introActive ? true : undefined}>
+      <div className="site-wrapper">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
