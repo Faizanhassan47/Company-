@@ -8,14 +8,14 @@
  * Case study pages still open if someone visits the URL directly.
  */
 export const SHOWCASE_URLS = [
-  // '/work/glucotrack-cgm',
-  // '/work/ems-employee-management',          // EMS
-  // '/work/service-manager-system',           // Service Manager
-  // '/work/warehouse-grn-automation',         // WMS
+  '/work/glucotrack-cgm',
+  '/work/ems-employee-management',          // EMS
+  '/work/service-manager-system',           // Service Manager
+  '/work/warehouse-grn-automation',         // WMS
   '/work/shoestops',
   '/work/comments-fusion',
   '/work/transcend-healthcare',
-  // '/work/sap-b1-production-dashboard',      // PMS
+  '/work/sap-b1-production-dashboard',      // PMS
   '/work/quran-ayat-app',
   '/work/citi-books-platform',
   '/work/fitness-mobile-app',
